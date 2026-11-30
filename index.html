@@ -916,6 +916,22 @@ header.lt { display: flex; align-items: center; }
 .easy { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 10px; } .easy .btn { justify-content: flex-start; gap: 12px; min-height: 56px; text-decoration: none; }
 .easy .en { width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.25); display: grid; place-items: center; font-weight: 800; flex: none; }
 .easy details summary { cursor: pointer; color: var(--accent); }
+/* song sheet */
+.ch-facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 12px; } .ch-facts div { background: var(--panel); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; } .ch-facts b { font-size: 18px; } .ch-facts span { color: var(--muted); font-size: 12px; }
+.ch-shapes { display: flex; gap: 10px; overflow-x: auto; padding: 10px 0; } .ch-shape { flex: none; display: flex; flex-direction: column; align-items: center; background: var(--panel); border-radius: 12px; padding: 8px 10px; } .ch-shape svg { width: 64px; height: 76px; } .ch-shape b { font-size: 15px; }
+.ch-sec { background: var(--panel); border-radius: 16px; padding: 14px; margin: 10px 0; scroll-margin-top: 70px; }
+.ch-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .ch-h b { font-size: 18px; } .ch-h span { color: var(--muted); font-size: 13px; }
+.ch-note { color: var(--muted); font-size: 14px; margin: 6px 0 10px; line-height: 1.45; }
+.ch-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.ch-bar { border: 1px solid var(--line, rgba(127,127,127,.25)); border-radius: 10px; padding: 10px 8px; display: flex; flex-direction: column; gap: 2px; transition: background .15s; } .ch-bar b { font-size: 20px; } .ch-bar span { color: var(--muted); font-size: 12px; letter-spacing: .2em; }
+.ch-bar.on { background: var(--accent); color: #fff; } .ch-bar.on span { color: rgba(255,255,255,.8); }
+.ch-strum { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; } .ch-strum small { color: var(--muted); font-size: 13px; }
+.ch-btns { margin-top: 10px; gap: 8px; flex-wrap: wrap; }
+.sgrid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin-top: 8px; } .sg { display: flex; flex-direction: column; align-items: center; border-radius: 8px; padding: 6px 0; background: var(--panel-2, rgba(127,127,127,.12)); } .sg b { font-size: 20px; line-height: 1; } .sg small { color: var(--muted); font-size: 11px; margin-top: 2px; }
+.sg.d b, .sg.u b { color: var(--accent); } .sg.r b { opacity: .35; }
+.ch-t { font-size: 22px; margin: 22px 0 6px; } .ch-road { display: flex; flex-wrap: wrap; gap: 6px; } .ch-road .chip { text-decoration: none; }
+.ch-cta { display: flex; flex-direction: column; gap: 10px; margin: 22px 0 30px; }
+.knowbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--panel); border-radius: 12px; padding: 10px 12px; margin: 6px 0 10px; font-size: 14px; }
 </style>
 <div class="app">
   <nav class="tabs" id="tabs" aria-label="Main">
@@ -5963,7 +5979,7 @@ The app can't see the hands and the voice/guitar separation is approximate. Give
   { name: 'F#m', frets: [2, 4, 4, 2, 2, 2], fingers: [1, 3, 4, 1, 1, 1], barre: 2, group: 'Barre chords', tip: 'The Em shape barred at fret 2. Index flat across all six strings, ring and pinky on fret 4.' },
   { name: 'F#m7', frets: [2, -1, 2, 2, 2, 0], fingers: [1, 0, 2, 3, 4, 0], group: 'Colour chords', tip: 'An easier stand-in for F#m: thumb or index on string 1, mute string 2 with the same finger, three fingers on fret 2.', easyFor: 'F#m' },
   { name: 'Bm7', frets: [-1, 2, 0, 2, 0, 2], fingers: [0, 1, 0, 2, 0, 3], group: 'Colour chords', tip: 'An easy stand-in for the Bm barre chord: three fingers on fret 2, two open strings.', easyFor: 'Bm' },
-  { name: 'D/F#', frets: [2, 0, 0, 2, 3, 2], fingers: [1, 0, 0, 2, 4, 3], group: 'Colour chords', tip: 'A D chord with F# in the bass: index (or thumb) on string 1 fret 2, then middle on string 4 fret 2, pinky on string 5 fret 3, ring on string 6 fret 2. Too hard for now? Play a plain D.', detectAs: 'D', easyFor: 'D' },
+  { name: 'D/F#', frets: [2, 0, 0, 2, 3, 2], fingers: [1, 0, 0, 2, 3, 4], group: 'Colour chords', tip: 'A D chord with F# in the bass: index on string 1 fret 2, middle on string 4 fret 2, ring on string 5 fret 3, pinky on string 6 fret 2. Too hard for now? Play a plain D.', detectAs: 'D', easyFor: 'D' },
   { name: 'Cadd9', frets: [-1, 3, 2, 0, 3, 3], fingers: [0, 2, 1, 0, 3, 4], group: 'Colour chords', tip: 'Ring and pinky stay on fret 3 of strings 5 and 6; middle and index form the C bass.', detectAs: 'C' },
   { name: 'A7sus4', frets: [-1, 0, 2, 0, 3, 3], fingers: [0, 0, 1, 0, 3, 4], group: 'Colour chords', tip: 'Ring and pinky on fret 3 of strings 5 and 6, index on string 3 fret 2.', detectAs: 'Asus4' },
 ].forEach((c) => { if (!CHORD[c.name]) { GTR_CHORDS.push(c); CHORD[c.name] = c; } });
@@ -5998,7 +6014,20 @@ const SONGS = [
     form: ['intro', 'verse', 'pre', 'chorus', 'verse', 'pre', 'chorus', 'outro'],
     guitar: 'An acoustic arrangement written for you. The record is a hip-hop track built on one loop in G (G – D/F# – Am – D); this version slows it to 76 BPM and gives each section its own energy. Verse: one down-strum per bar and let it ring so the rap has room. Pre-chorus: Em7 swaps in for G (same notes underneath, softer colour). Chorus: the full folk strum. D/F# is just a D with your index (or thumb) on fret 2 of string 1 – play a plain D until it’s comfortable.',
     voice: 'Rap over an acoustic groove: keep the words in the pocket by locking your phrases to the strum on beats 2 and 4, and breathe at the end of each 4-bar loop. Sing the hook a little softer than the record; the space is what makes the acoustic version feel intimate.',
-    tags: { guitar: ['One loop, 4 chords', 'Dynamics by section', 'D/F# bass walk'], voice: ['Rap in the pocket', 'Soft hook'] } },
+    tags: { guitar: ['One loop, 4 chords', 'Dynamics by section', 'D/F# bass walk'], voice: ['Rap in the pocket', 'Soft hook'] },
+    sectionNotes: { intro: 'Soft and open. Let each chord ring for the whole bar.', verse: 'Leave room for the rap: quiet, steady, not busy.', pre: 'Start building: a little louder each bar.', chorus: 'Full and warm: this is where the strum opens up.', outro: 'Slow down over the last two bars and finish on one G, let it ring.' },
+    sectionStrum: {
+      intro: { pattern: 'q', text: 'One soft down-strum per beat, or just one strum on beat 1 and let it ring.' },
+      verse: { pattern: 'q', text: 'Down-strums on the beat, quiet. For the hip-hop feel, “chuck” on beats 2 and 4 (see the tricks).' },
+      pre: { pattern: 'e', text: 'Eighth notes, down-up, getting louder bar by bar into the chorus.' },
+      chorus: { pattern: 'folk', text: 'The full folk strum: down, down-up, up-down-up.' },
+      outro: { pattern: 'q', text: 'Down-strums, slowing down; last G is a single strum.' } },
+    tricks: [
+      { t: 'G → D/F#: walk the bass down', b: 'Play G with middle on string 1 fret 3, index on string 2 fret 2, ring on string 5 fret 3 and pinky on string 6 fret 3. For D/F#: the ring finger stays planted, the pinky slides down to fret 2, and the bass on string 1 steps down from fret 3 to fret 2. That G-to-F# bass walk is what makes this sound acoustic.' },
+      { t: 'The hip-hop “chuck” on 2 and 4', b: 'Instead of a normal strum on beats 2 and 4, slap the strings lightly with the side of your strumming hand so they go “chk”. It replaces the snare drum from the original beat. Down-strum on 1 and 3, chuck on 2 and 4.' },
+      { t: 'Am7 is easier than Am here', b: 'Am7 is Am with your ring finger lifted (string 4 open), so it’s one finger fewer, and it rings softer under the vocal.' },
+      { t: 'Pre-chorus: Em7 instead of G', b: 'Em7 uses the same notes as G plus E in the bass, so the vocal still fits, but it feels like the song is holding its breath before the chorus.' },
+      { t: 'Let the rap lead the tempo', b: 'If the words feel rushed, slow the tempo slider down. The arrangement is yours to fit the flow.' }] },
   { id: 'let-it-be', vlevel: 'Beginner', title: 'Let It Be', artist: 'The Beatles', year: 1970, capo: 0, bpm: 72, feel: '4/4', pattern: 'q', genre: 'Rock', colors: ['#2B2D42', '#8D99AE', '#EDF2F4'],
     sections: [
       { id: 'verse', name: 'Verse', bars: ['C', 'G', 'Am', 'F', 'C', 'G', 'F', 'C'] },
@@ -10529,6 +10558,119 @@ document.addEventListener('click', (e) => {
   VIEWS.practice = (el, params) => { prevP(el, params); if (focus() === 'guitar') return; const g = $('.group', el); if (g) g.insertAdjacentHTML('afterbegin', `<button class="grow" data-mv><span class="ico" style="background:#5E5CE6">${icon('mic')}</span><span>Capture My Voice</span><small>${MyVoice.has() ? 'Your voice is saved: hear it or redo' : 'Hear guide notes in your own voice'}</small>${icon('chev')}</button>`); };
   const prevSP = VIEWS.spsong;
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
+}
+
+// ===================== Song sheet: for players who already know their chords =====================
+// What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
+// String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
+
+// Fingers that can stay planted between two chords (same string, same fret) – real, computed from the shapes.
+function chordAnchors(a, b) {
+  const A = CHORD[a], B = CHORD[b]; if (!A || !B) return [];
+  const out = [];
+  for (let s = 0; s < 6; s++) if (A.frets[s] > 0 && A.frets[s] === B.frets[s]) out.push({ string: s + 1, fret: A.frets[s] });
+  return out;
+}
+function songTricks(song, arr) {
+  const out = (song.tricks || []).slice();
+  const seq = song.form && song.form.length ? song.form.flatMap((id) => (song.sections.find((s) => s.id === id) || { bars: [] }).bars) : song.sections.flatMap((s) => s.bars);
+  const pairs = new Map();
+  seq.map((c) => arr.map[c] || c).forEach((c, i, a) => { const n = a[i + 1]; if (n && n !== c) pairs.set(c + '→' + n, [c, n]); });
+  for (const [a, b] of pairs.values()) {
+    const an = chordAnchors(a, b);
+    if (an.length) out.push({ t: `${a} → ${b}: keep ${an.length > 1 ? 'those fingers' : 'that finger'} down`, b: `${an.map((x) => `string ${x.string}, fret ${x.fret}`).join(' and ')} ${an.length > 1 ? 'stay' : 'stays'} exactly where ${an.length > 1 ? 'they are' : 'it is'}. Move only the other fingers, and pivot around the anchor.` });
+  }
+  out.push({ t: 'Change early, not late', b: 'Start moving to the next chord on the last “and” of the bar. Letting the last up-strum hit open strings is fine. Being late on beat 1 isn’t.' });
+  return out;
+}
+function strumGridHTML(pat) {
+  const counts = ['1', '&', '2', '&', '3', '&', '4', '&'];
+  return `<div class="sgrid">${[...pat.grid].map((c, i) => `<div class="sg ${c === 'D' ? 'd' : c === 'U' ? 'u' : 'r'}"><b>${c === 'D' ? '↓' : c === 'U' ? '↑' : '·'}</b><small>${counts[i]}</small></div>`).join('')}</div>`;
+}
+
+VIEWS.chart = (el, params) => {
+  const song = findSong(params.id); if (!song) return go('songs');
+  App.nowSong = song.id;
+  const st = songState(song.id), arrs = songArrangements(song);
+  let arr = arrOf(song);
+  const draw = () => {
+    const pat = GTR_PATTERNS.find((p) => p.id === arr.pattern) || GTR_PATTERNS[0];
+    const order = song.form && song.form.length ? song.form : song.sections.map((s) => s.id);
+    const shapes = [...new Set(song.sections.flatMap((s) => s.bars).map((c) => arr.map[c] || c))];
+    const secs = song.sections.map((s, i) => {
+      const bars = s.bars.map((c) => arr.map[c] || c);
+      const sp = (song.sectionStrum || {})[s.id];
+      const spPat = sp && GTR_PATTERNS.find((p) => p.id === sp.pattern);
+      return `<section class="ch-sec" id="sec-${s.id}">
+        <div class="ch-h"><b>${esc(s.name)}</b><span>${order.filter((x) => x === s.id).length > 1 ? `×${order.filter((x) => x === s.id).length} in the song` : ''}</span></div>
+        ${(song.sectionNotes || {})[s.id] ? `<p class="ch-note">${esc(song.sectionNotes[s.id])}</p>` : ''}
+        <div class="ch-bars">${bars.map((c) => `<div class="ch-bar"><b>${esc(c)}</b><span>/ / /</span></div>`).join('')}</div>
+        ${sp ? `<div class="ch-strum"><span class="eyebrow">Strum here</span>${spPat && arr.id !== 'easy' ? strumGridHTML(spPat) : ''}<small>${esc(arr.id === 'easy' ? 'Easier version: one down-strum per beat.' : sp.text)}</small></div>` : ''}
+        <div class="row ch-btns"><button class="pill sm" data-loop="${i}">${icon('play')}Hear it</button><button class="pill sm" data-try="${s.id}">${icon('mic')}Play it, I’ll listen</button></div>
+      </section>`;
+    }).join('');
+    el.innerHTML = `<button class="btn ghost small hub-back" data-back>${icon('back')}${esc(song.title)}</button>
+      <header class="lt"><h1>Song Sheet</h1></header>
+      <p class="lede-sm">${esc(song.title)} · ${esc(song.artist)}</p>
+      <div class="ch-facts"><div><b>${SP_SPELL_UI[songKey(song).root]}${songKey(song).minor ? 'm' : ''}</b><span>Key</span></div><div><b>${arr.capo ? 'Capo ' + arr.capo : 'No capo'}</b><span>Capo</span></div><div><b>${song.bpm}</b><span>BPM</span></div><div><b>${esc(song.feel)}</b><span>Time</span></div></div>
+      <div class="seg" id="arrs">${arrs.slice(0, 3).map((a) => `<button data-arr="${a.id}" aria-pressed="${a.id === arr.id}">${esc(a.name)}</button>`).join('')}</div>
+      <div class="ch-shapes">${shapes.map((c) => CHORD[c] ? `<div class="ch-shape">${chordSVG(CHORD[c])}<b>${esc(c)}</b></div>` : `<div class="ch-shape"><b>${esc(c)}</b></div>`).join('')}</div>
+      <section class="ch-sec ch-main"><div class="ch-h"><b>Main strum: ${esc(pat.name)}</b><span>${song.bpm} BPM</span></div>${strumGridHTML(pat)}<p class="ch-note">${esc(pat.text)}</p></section>
+      <h2 class="ch-t">Roadmap</h2>
+      <div class="ch-road">${order.map((id, k) => { const s = song.sections.find((x) => x.id === id); return `<a href="#sec-${id}" class="chip" data-jump="${id}">${k + 1}. ${esc(s ? s.name.replace(/ \(.*\)$/, '') : id)}</a>`; }).join('')}</div>
+      <h2 class="ch-t">Sections</h2>${secs}
+      <h2 class="ch-t">Tricks for this song</h2>
+      <div class="miy-l">${songTricks(song, arr).map((t) => `<div class="miy-i"><b>${esc(t.t)}</b><span>${esc(t.b)}</span></div>`).join('')}</div>
+      <div class="ch-cta"><button class="btn primary big" data-whole>${icon('play')}Play the whole song</button><button class="btn ghost" data-coach>${icon('mic')}Coach, check my playing</button></div>`;
+  };
+  draw();
+  el.addEventListener('click', (e) => {
+    const b = e.target.closest('button, a'); if (!b) return;
+    if (b.matches('[data-back]')) { Engine.stopAll(); return go('track', { id: song.id }); }
+    if (b.dataset.arr) { st.arr = b.dataset.arr; Store.save(); arr = arrOf(song); Engine.stopAll(); return draw(); }
+    if (b.dataset.jump) { e.preventDefault(); const t = $('#sec-' + b.dataset.jump, el); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (b.dataset.loop != null) {
+      AudioUnlock.run(); Engine.ensure().then(() => {
+        Engine.stopAll(); const s = song.sections[+b.dataset.loop], spb = 60 / song.bpm, t0 = Engine.ctx.currentTime + 0.15;
+        s.bars.forEach((c, i) => { for (let k = 0; k < 4; k++) spPlayChord(arr.map[c] || c, arr.capo, t0 + (i * 4 + k) * spb, spb * 1.5); });
+        const cells = $$(`#sec-${s.id} .ch-bar`, el); const start = performance.now();
+        const tick = () => { const i = Math.floor((performance.now() - start) / 1000 / (4 * spb)); cells.forEach((c, k) => c.classList.toggle('on', k === i)); if (i < cells.length) requestAnimationFrame(tick); else cells.forEach((c) => c.classList.remove('on')); };
+        tick();
+      });
+      return;
+    }
+    if (b.dataset.try) { Engine.stopAll(); const i = song.sections.findIndex((s) => s.id === b.dataset.try); return go('player', { id: song.id, sec: i, mode: 'guitar' }); }
+    if (b.matches('[data-whole]')) { Engine.stopAll(); return go('singalong', { id: song.id }); }
+    if (b.matches('[data-coach]')) { Engine.stopAll(); return go('player', { id: song.id, mode: 'guitar' }); }
+  });
+  onCleanup(() => Engine.stopAll());
+};
+PARENT.chart = 'songs';
+
+// "I already know these chords": mark them known so lessons skip the basics.
+function markChordsKnown(song) {
+  const g = G_(), arr = arrOf(song); g.chords = g.chords || {};
+  songShapes(song, arr).forEach((c) => { const v = g.chords[c]; if (!v || typeof v !== 'object') g.chords[c] = { best: 90, self: true }; else v.best = Math.max(v.best || 0, 90); });
+  Store.save();
+}
+{
+  const prev = VIEWS.track;
+  VIEWS.track = (el, params) => {
+    prev(el, params);
+    const song = findSong(params.id); if (!song || focus() === 'sing') return;
+    const put = () => {
+      const btns = $('.al-btns', el); if (!btns || $('[data-sheet]', btns)) return;
+      btns.insertAdjacentHTML('afterbegin', `<button class="pill on" data-sheet>${icon('songs')}Song Sheet</button>`);
+      const known = knownChords(), shapes = songShapes(song, arrOf(song)), missing = shapes.filter((c) => !known.has(c));
+      const tracks = $('.tracks', el);
+      if (missing.length && tracks && !$('.knowbar', el)) tracks.insertAdjacentHTML('beforebegin', `<div class="knowbar"><span>Already play ${esc(missing.join(', '))}?</span><button class="pill sm" data-know>I know these chords</button></div>`);
+    };
+    put(); new MutationObserver(put).observe(el, { childList: true });
+    el.addEventListener('click', (e) => {
+      if (e.target.closest('[data-sheet]')) { e.stopPropagation(); return go('chart', { id: song.id }); }
+      if (e.target.closest('[data-know]')) { e.stopPropagation(); markChordsKnown(song); toast('Got it. Skipping the chord basics.'); return go('chart', { id: song.id }); }
+    }, true);
+  };
 }
 
 // boot last, after every view is defined
