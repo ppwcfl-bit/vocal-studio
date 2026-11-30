@@ -3313,6 +3313,7 @@ const chordMidis = (c, tuning) => c.frets.map((f, s) => (f >= 0 ? (tuning || GTR
 const GTR_PATTERNS = [
   { id: 'q', name: 'Quarter notes', grid: 'D-D-D-D-', level: 1, text: 'One down-strum per beat. Count “1, 2, 3, 4”.' },
   { id: 'e', name: 'Eighth notes', grid: 'DUDUDUDU', level: 2, text: 'Down on the numbers, up on the “ands”. Keep the arm moving like a pendulum.' },
+  { id: 'waltz', name: 'Waltz strum', grid: 'D-DUDU', level: 2, text: 'Three beats a bar: a strong down on 1, then down-up on 2 and 3. Think “boom, chick-a, chick-a”.' },
   { id: 'folk', name: 'Folk strum', grid: 'D-DU-UDU', level: 3, text: 'The classic “down, down-up, up-down-up”. The arm never stops; it just misses the strings on beat 3.' },
   { id: 'rock', name: 'Driving rock', grid: 'D-D-DUDU', level: 3, text: 'Two downs then four eighths. Accent beats 2 and 4.' },
   { id: 'reggae', name: 'Off-beat', grid: '-U-U-U-U', level: 4, text: 'Only the “ands”. Mute between strums by relaxing the fretting hand.' },
@@ -5089,7 +5090,7 @@ function runStrum(box, L, key, finish) {
     <div class="status-line gstat"></div><div id="tl"></div><button class="btn primary big" id="go">${icon('mic')}Start</button><div class="gmsg"></div></section>`;
   $('#ch', box).addEventListener('change', (e) => { chord = e.target.value; });
   const expected = [];
-  for (let b = 0; b < bars; b++) for (let i = 0; i < 8; i++) if (pt.grid[i] !== '-') expected.push({ t: (b * 8 + i) * e8, slot: i, dir: pt.grid[i] });
+  for (let b = 0; b < bars; b++) for (let i = 0; i < pt.grid.length; i++) if (pt.grid[i] !== '-') expected.push({ t: (b * pt.grid.length + i) * e8, slot: i, dir: pt.grid[i] });
   $('#demo', box).addEventListener('click', async () => {
     await Engine.ensure(); Engine.stopAll();
     const t0 = Engine.ctx.currentTime + 0.2;
@@ -5102,7 +5103,7 @@ function runStrum(box, L, key, finish) {
     $('#go', box).disabled = true;
     const sig = { aborted: false }; App.abort = sig;
     try {
-      const out = await gRun({ bpm, beats: bars * 4, countIn: 4, clicks: true, sig, status: (k, n) => { statusEl(box).innerHTML = k === 'count' ? `<span class="countdown">${n}</span>` : 'Strum'; } });
+      const out = await gRun({ bpm, beats: bars * pt.grid.length / 2, countIn: pt.grid.length / 2, clicks: true, sig, status: (k, n) => { statusEl(box).innerHTML = k === 'count' ? `<span class="countdown">${n}</span>` : 'Strum'; } });
       Engine.stopMic();
       const lat = Engine.latency();
       const ons = gOnsets(out.frames, clicksLeak()).map((t) => t - lat);
@@ -5129,7 +5130,7 @@ function runStrum(box, L, key, finish) {
       const tl = strumTimeline(pt.grid, bars, [...got.map((h) => ({ t: h.on, cls: Math.abs(h.off) <= 0.05 ? 'ok' : 'off' })), ...extras.map((t) => ({ t, cls: 'extra' }))], e8);
       G_().strum.push({ ts: Date.now(), pattern: pt.id, bpm, hit: Math.round(hitRate * 100), offMs: offs.length ? Math.round(mean(offs) * 1000) : null, sdMs: Math.round(sd * 1000) });
       statusEl(box).textContent = '';
-      finish(score, { headline: `${got.length} of ${expected.length} strums on the beat grid · ±${Math.round(sd * 1000)} ms`, tips: tips.slice(0, 4), seconds: Math.round(bars * 8 * e8 + 5),
+      finish(score, { headline: `${got.length} of ${expected.length} strums on the beat grid · ±${Math.round(sd * 1000)} ms`, tips: tips.slice(0, 4), seconds: Math.round(bars * pt.grid.length * e8 + 5),
         detail: `<section class="panel stack"><span class="eyebrow">Your strums vs the pattern</span>${tl}<div class="graph-legend"><span><i style="background:var(--ok)"></i>Within 50 ms</span><span><i style="background:var(--flat)"></i>Early or late</span><span><i style="background:var(--sharp)"></i>Extra strum</span></div></section>`,
         save: { hit: Math.round(hitRate * 100), sdMs: Math.round(sd * 1000) },
         ai: { pattern: pt.grid, bpm, hitRatePct: Math.round(hitRate * 100), meanOffsetMs: offs.length ? Math.round(mean(offs) * 1000) : null, timingSpreadMs: Math.round(sd * 1000), downbeatMeanMs: onBeat.length ? Math.round(mean(onBeat) * 1000) : null, offbeatMeanMs: offBeat.length ? Math.round(mean(offBeat) * 1000) : null, extraStrums: extras.length, chordMatchPct: Math.round(chordRate * 100) } });
@@ -5245,7 +5246,7 @@ function runProg(box, L, key, finish) {
     <div class="row" style="gap:14px;align-items:center"><div class="note-big" id="big" style="font-size:64px;min-width:3ch">${pg.bars[0]}</div><span class="muted" id="nxt">then ${pg.bars[1 % bars]}</span></div>
     <div class="status-line gstat"></div><button class="btn primary big" id="go">${icon('mic')}Start</button><div class="gmsg"></div></section>`;
   const expected = [];
-  for (let b = 0; b < bars; b++) for (let i = 0; i < 8; i++) if (pt.grid[i] !== '-') expected.push({ t: (b * 8 + i) * e8, bar: b, slot: i, dir: pt.grid[i] });
+  for (let b = 0; b < bars; b++) for (let i = 0; i < pt.grid.length; i++) if (pt.grid[i] !== '-') expected.push({ t: (b * pt.grid.length + i) * e8, bar: b, slot: i, dir: pt.grid[i] });
   $('#demo', box).addEventListener('click', async () => {
     await Engine.ensure(); Engine.stopAll();
     const t0 = Engine.ctx.currentTime + 0.2;
@@ -5257,9 +5258,9 @@ function runProg(box, L, key, finish) {
     $('#go', box).disabled = true;
     const sig = { aborted: false }; App.abort = sig;
     let raf = 0, T0 = 0;
-    const tick = () => { const b = Math.floor((Engine.ctx.currentTime - T0) / (8 * e8)); if (b >= 0 && b < bars) { $('#big', box).textContent = pg.bars[b]; $('#nxt', box).textContent = b + 1 < bars ? 'then ' + pg.bars[b + 1] : 'last bar'; $$('#pbars span', box).forEach((s) => s.classList.toggle('on', +s.dataset.i === b)); } raf = requestAnimationFrame(tick); };
+    const tick = () => { const b = Math.floor((Engine.ctx.currentTime - T0) / (pt.grid.length * e8)); if (b >= 0 && b < bars) { $('#big', box).textContent = pg.bars[b]; $('#nxt', box).textContent = b + 1 < bars ? 'then ' + pg.bars[b + 1] : 'last bar'; $$('#pbars span', box).forEach((s) => s.classList.toggle('on', +s.dataset.i === b)); } raf = requestAnimationFrame(tick); };
     try {
-      const out = await gRun({ bpm, beats: bars * 4, countIn: 4, clicks: true, sig, onStart: (t) => { T0 = t; raf = requestAnimationFrame(tick); }, status: (k, n) => { statusEl(box).innerHTML = k === 'count' ? `<span class="countdown">${n}</span>` : 'Play'; } });
+      const out = await gRun({ bpm, beats: bars * pt.grid.length / 2, countIn: pt.grid.length / 2, clicks: true, sig, onStart: (t) => { T0 = t; raf = requestAnimationFrame(tick); }, status: (k, n) => { statusEl(box).innerHTML = k === 'count' ? `<span class="countdown">${n}</span>` : 'Play'; } });
       cancelAnimationFrame(raf); Engine.stopMic();
       const lat = Engine.latency(), ons = gOnsets(out.frames, clicksLeak()).map((t) => t - lat);
       const { hits, extras } = scoreStrums(ons, expected, e8);
@@ -5729,7 +5730,7 @@ function spNumber(name, keyRoot) {
 }
 function spData(id) {
   const cs = typeof findSong === 'function' && findSong(id);
-  if (cs) return { song: id, catalog: true, src: cs, key: SP_SPELL[songKey(cs).root], chords: Object.fromEntries(cs.sections.map((x) => [x.id, x.bars.map((c) => [spTransposeName(c, cs.capo || 0), 4])])), songObj: { id, title: cs.title, credit: cs.artist + (cs.year ? ' · ' + cs.year : ''), bpm: cs.bpm, sections: cs.sections.map((x) => ({ id: x.id, name: x.name, notes: [] })) } };
+  if (cs) return { song: id, catalog: true, src: cs, key: SP_SPELL[songKey(cs).root], chords: Object.fromEntries(cs.sections.map((x) => [x.id, x.bars.map((c) => [spTransposeName(c, cs.capo || 0), songBPB(cs)])])), songObj: { id, title: cs.title, credit: cs.artist + (cs.year ? ' · ' + cs.year : ''), bpm: cs.bpm, sections: cs.sections.map((x) => ({ id: x.id, name: x.name, notes: [] })) } };
   const S2 = SP_SONGS.find((x) => x.song === id); const song = allSongs().find((s) => s.id === id); return S2 && song ? { ...S2, songObj: song } : null; }
 function spState() { const g = G_(); g.sp = g.sp || {}; return g.sp; }
 function spSongState(id) { const s = spState(); s[id] = s[id] || { lvl: 1, best: {}, shift: null, hist: [] }; return s[id]; }
@@ -6039,6 +6040,32 @@ const SONGS = [
     guitar: 'Ring and pinky stay anchored on fret 3 of the two thinnest strings through almost every chord, so the changes are smaller than they look. The busy 16th-note strum is the real work.',
     voice: 'A steady, repetitive melody in a comfortable middle range: great for locking your singing to a strong strumming rhythm.',
     tags: { guitar: ['Anchor fingers', 'Capo', 'Busy strum'], voice: ['Rhythmic phrasing', 'Mid range'] } },
+  { id: 'bleed', vlevel: 'Intermediate', title: 'Bleed', artist: 'The Kid LAROI', year: 2023, key: 'Bbm', capo: 1, bpm: 88, feel: '3/4', pattern: 'waltz', genre: 'Pop rock', colors: ['#2B0A0A', '#8C1C13', '#E8C4A0'],
+    sections: [
+      { id: 'intro', name: 'Intro', bars: ['F', 'Am', 'Em', 'F', 'Am', 'Em'] },
+      { id: 'verse', name: 'Verse', bars: ['F', 'Am', 'Em', 'F', 'Am', 'Em', 'F', 'F', 'Am', 'Em', 'F', 'Am'] },
+      { id: 'pre', name: 'Pre-chorus', bars: ['Em', 'F'] },
+      { id: 'chorus', name: 'Chorus', bars: ['F', 'Am', 'Em', 'F', 'Am', 'Em', 'F', 'Am', 'Em', 'F', 'Am', 'Em'] },
+      { id: 'bridge', name: 'Bridge', bars: ['F', 'Am7', 'Em', 'F', 'Am7', 'Em'] },
+      { id: 'outro', name: 'Outro', bars: ['F', 'Am', 'Em', 'F'] }],
+    form: ['intro', 'verse', 'pre', 'chorus', 'verse', 'pre', 'chorus', 'bridge', 'chorus', 'outro'],
+    guitar: 'A pop-rock ballad in waltz time (count 1-2-3), capo 1 so you’re in the record’s key of B♭ minor. The whole song is three chords, F → Am → Em, going round. F is a barre chord. Play Fmaj7 until it’s comfortable (the Easier chords version does this). The bridge softens Am to Am7.',
+    voice: 'Big, emotional and a little raw, but the verses sit soft and close. Save the push for the chorus, and let the waltz rhythm carry your phrasing rather than rushing the words. Sing it your way: move the capo if the key doesn’t suit you.',
+    tags: { guitar: ['3 chords', 'Waltz time (3/4)', 'Capo 1'], voice: ['Soft verses', 'Big chorus'] },
+    sectionNotes: { intro: 'The loop, gently, to set the waltz feel. (If you’re playing with the record, start at the verse if it comes in sooner.)', verse: 'Soft. One strum per bar is plenty at first.', pre: 'Two bars to lift: Em then F, a bit louder.', chorus: 'Full waltz strum, more energy.', bridge: 'Pull back: Am7 is softer than Am. Build over the last bars.', outro: 'Slow down and let the last F ring.' },
+    sectionStrum: {
+      intro: { pattern: 'waltz', text: 'Boom, chick-a, chick-a: down on 1, down-up on 2 and 3. Gently.' },
+      verse: { pattern: 'waltz', text: 'Light waltz strum, or just one down-strum on beat 1 of each bar.' },
+      pre: { pattern: 'waltz', text: 'Waltz strum, getting louder.' },
+      chorus: { pattern: 'waltz', text: 'Full waltz strum: hit beat 1 harder than 2 and 3.' },
+      bridge: { pattern: 'waltz', text: 'Softer: down-strums on 1, 2, 3, building at the end.' },
+      outro: { pattern: 'waltz', text: 'Slowing down; the last F is one strum.' } },
+    tricks: [
+      { t: 'Count in threes', b: 'It’s a waltz: every bar is “1-2-3”, not “1-2-3-4”. Make beat 1 a strong bass-heavy strum and 2 and 3 lighter. If your strumming feels like it’s tripping, you’re probably counting four.' },
+      { t: 'F → Am: keep your index on fret 1', b: 'Using Fmaj7 (or the F barre), your index is on string 5, fret 1. Am uses that exact spot too. Leave it there and just reshape the other fingers.' },
+      { t: 'Am → Em: slide the shape over', b: 'Am’s middle and ring fingers (strings 3 and 4, fret 2) move one string thicker for Em (strings 2 and 3, fret 2), and the index lifts off. Same shape, one string over.' },
+      { t: 'Am7 in the bridge', b: 'Am7 is Am with your ring finger lifted off string 4. One finger less, and it sounds softer, which is exactly what the bridge wants.' },
+      { t: 'F barre too hard? Fmaj7', b: 'Fmaj7 (strings 3–5: frets 3, 2, 1, with string 6 open) fits this song well. Switch to Easier chords at the top of the page and it’s swapped in everywhere.' }] },
   { id: 'glimpse-of-us', vlevel: 'Intermediate', title: 'Glimpse of Us', artist: 'Joji', year: 2022, key: 'Ab', capo: 1, bpm: 57, feel: '12/8', pattern: 'q', genre: 'Pop ballad', colors: ['#0B0B12', '#3A4A6B', '#C9D6EA'],
     sections: [
       { id: 'intro', name: 'Intro', bars: ['Am7', 'D7', 'G', 'Em', 'Am7', 'D7', 'G', 'Em'] },
@@ -6277,6 +6304,8 @@ function songArrangements(song) {
   return out;
 }
 function songChordsRaw(song) { return [...new Set(song.sections.flatMap((s) => s.bars))]; }
+// Beats in a bar: 3 for waltzes (3/4, 6/8 counted in three), otherwise 4.
+function songBPB(song) { return song && (song.beats || (/^(3\/4|6\/8)$/.test(song.feel || '') ? 3 : 4)) || 4; }
 function songKey(song) {
   if (song.key) { const p = spParse(song.key); return { root: p.root, minor: /^m(?!aj)/.test(p.q) }; } // stated key (sounding)
   // Key guess from the chords: the major/minor key whose diatonic chords cover the most bars, first chord as tiebreak.
@@ -9883,7 +9912,7 @@ document.addEventListener('click', (e) => {
 function lyricsOf(id) { const d = Store.data; d.lyrics = d.lyrics || {}; return d.lyrics[id] || null; }
 function saveLyrics(id, text, lines) { const d = Store.data; d.lyrics = d.lyrics || {}; d.lyrics[id] = { text, lines, synced: lines.every((l) => l.synced) }; Store.save(); }
 function parseLyrics(text) { return text.split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !/^\[[^\]]*\]$/.test(s) && !/^(verse|chorus|bridge|intro|outro|pre-chorus)\s*\d*:?$/i.test(s)); }
-function autoTime(lines, startBeat) { return lines.map((t, i) => ({ t, at: (startBeat || 0) + i * 8, synced: false })); }
+function autoTime(lines, startBeat, step) { return lines.map((t, i) => ({ t, at: (startBeat || 0) + i * (step || 8), synced: false })); }
 
 // The song laid out bar by bar in performance order, repeated until it covers `minBars`.
 function songBarsFor(song, minBars) {
@@ -9903,8 +9932,9 @@ VIEWS.singalong = (el, params) => {
   const capo = () => arr.capo + (st.shift || 0);
   const spb = () => 60 / (song.bpm * tempo / 100);
   const lines = () => (lyr && lyr.lines) || [];
-  const lastBeat = () => { const L = lines(); return L.length ? L[L.length - 1].at + 8 : song.sections.reduce((a, s) => a + s.bars.length, 0) * 4; };
-  const bars = () => songBarsFor(song, Math.ceil(lastBeat() / 4) + 1);
+  const NB = songBPB(song);
+  const lastBeat = () => { const L = lines(); return L.length ? L[L.length - 1].at + 2 * NB : song.sections.reduce((a, s) => a + s.bars.length, 0) * NB; };
+  const bars = () => songBarsFor(song, Math.ceil(lastBeat() / NB) + 1);
   el.innerHTML = `<section class="sa" style="${tint(song)}">
     <div class="np-bg"><i></i><i></i><i></i><i></i></div>
     <header class="sa-top"><button class="np-x" data-close aria-label="Back">${icon('down2')}</button><span class="np-label"><small>${f === 'guitar' ? 'PLAY ALONG' : 'SING ALONG'}</small><b>${esc(song.title)}</b></span><button class="np-x" data-words aria-label="Edit words">${icon('quote')}</button></header>
@@ -9940,21 +9970,21 @@ VIEWS.singalong = (el, params) => {
       const curEnd = next ? next.at : (cur ? cur.at + 8 : 0);
       const until = next && b != null ? next.at - b : null;
       const cd = until != null && until <= 3.01 && until > 0 && (!cur || b >= curEnd - 3.01) ? Math.ceil(until) : null;
-      const chordRow = (ln, end) => { const out = []; for (let bt = Math.floor(ln.at / 4) * 4; bt < end; bt += 4) { const bar = B[Math.floor(bt / 4)]; if (!bar) break; const pos = Math.max(0, (bt - ln.at) / Math.max(1, end - ln.at)); if (!out.length || out[out.length - 1].c !== bar.shape) out.push({ c: bar.shape, pos }); } return out.map((o) => `<span style="left:${Math.min(92, o.pos * 100)}%">${esc(o.c)}</span>`).join(''); };
+      const chordRow = (ln, end) => { const out = []; for (let bt = Math.floor(ln.at / NB) * NB; bt < end; bt += NB) { const bar = B[Math.floor(bt / NB)]; if (!bar) break; const pos = Math.max(0, (bt - ln.at) / Math.max(1, end - ln.at)); if (!out.length || out[out.length - 1].c !== bar.shape) out.push({ c: bar.shape, pos }); } return out.map((o) => `<span style="left:${Math.min(92, o.pos * 100)}%">${esc(o.c)}</span>`).join(''); };
       const lineHTML = (ln, k, cls) => { if (!ln) return `<div class="sa-line ${cls} blank"></div>`; const end = L[k + 1] ? L[k + 1].at : ln.at + 8; return `<div class="sa-line ${cls}"><div class="sa-cr">${chordRow(ln, end)}</div><div class="sa-w">${esc(ln.t)}</div></div>`; };
       const progress = cur && b != null ? Math.min(1, (b - cur.at) / Math.max(1, curEnd - cur.at)) : 0;
       stage.innerHTML = `${cd ? `<div class="sa-count">${cd}</div>` : ''}${lineHTML(L[i - 1], i - 1, 'prev')}${i >= 0 ? lineHTML(cur, i, 'cur') : `<div class="sa-line cur pre"><div class="sa-w muted">${b == null ? 'Press play' : 'Get ready…'}</div></div>`}${lineHTML(next, i + 1, 'next')}${i >= 0 ? `<div class="sa-prog"><i style="width:${Math.round(progress * 100)}%"></i></div>` : ''}${!lyr.synced ? '<p class="sa-note">Rough timing: two bars a line. Tap “Tap to time the words” to make it exact.</p>' : ''}`;
     }
-    const bi = b == null ? 0 : Math.max(0, Math.floor(b / 4)), bar = B[bi], nb = B[bi + 1];
-    $('#chs', el).innerHTML = bar ? `<div class="sa-now">${chordSVG(CHORD[bar.shape])}<b>${esc(bar.shape)}</b><small>${esc(bar.sec)}${b != null ? ' · beat ' + ((Math.floor(Math.max(0, b)) % 4) + 1) : ''}</small></div>${nb ? `<div class="sa-nxt"><small>Next</small><b>${esc(nb.shape)}</b></div>` : ''}` : '';
+    const bi = b == null ? 0 : Math.max(0, Math.floor(b / NB)), bar = B[bi], nb = B[bi + 1];
+    $('#chs', el).innerHTML = bar ? `<div class="sa-now">${chordSVG(CHORD[bar.shape])}<b>${esc(bar.shape)}</b><small>${esc(bar.sec)}${b != null ? ' · beat ' + ((Math.floor(Math.max(0, b)) % NB) + 1) : ''}</small></div>${nb ? `<div class="sa-nxt"><small>Next</small><b>${esc(nb.shape)}</b></div>` : ''}` : '';
   };
   draw(null);
 
   // ---------- playback ----------
   const scheduleMusic = (T0, sp, B, sig, mode) => {
-    if (mode === 'original') { const from = Math.min(...Object.values(song.secStart)); SongAudio.play(song.id, T0, from, B.length * 4 * sp); return; }
+    if (mode === 'original') { const from = Math.min(...Object.values(song.secStart)); SongAudio.play(song.id, T0, from, B.length * NB * sp); return; }
     let next = 0;
-    const pump = () => { if (sig.aborted) return; const ctx = Engine.ctx, horizon = ctx.currentTime + 3; while (next < B.length * 4 && T0 + next * sp < horizon) { const t = T0 + next * sp, bar = B[Math.floor(next / 4)]; if (mode === 'guitar') spPlayChord(bar.shape, capo(), t, sp * 1.5); if (mode === 'click' || mode === 'guitar') Engine.click(t, next % 4 === 0); next++; } if (next < B.length * 4) setTimeout(pump, 400); };
+    const pump = () => { if (sig.aborted) return; const ctx = Engine.ctx, horizon = ctx.currentTime + 3; while (next < B.length * NB && T0 + next * sp < horizon) { const t = T0 + next * sp, bar = B[Math.floor(next / NB)]; if (mode === 'guitar') spPlayChord(bar.shape, capo(), t, sp * 1.5); if (mode === 'click' || mode === 'guitar') Engine.click(t, next % NB === 0); next++; } if (next < B.length * NB) setTimeout(pump, 400); };
     pump();
   };
   const stop = () => { if (!run) return; run.sig.aborted = true; if (App.abort === run.sig) App.abort = null; cancelAnimationFrame(run.raf); try { Engine.stopAll(); } catch (e) {} run = null; $('#go', el).innerHTML = icon('play'); el.querySelector('.sa').classList.remove('playing'); };
@@ -9966,15 +9996,15 @@ VIEWS.singalong = (el, params) => {
     if (rec && !hp && mode === 'original') { mode = 'guitar'; await Coach.say('Without headphones the mic would hear the original singer instead of you, so I’ll play the guitar part this time. Plug in headphones to sing over the real recording.'); }
     if (rec) { const ok = await micOrNotice($('#res', el)); if (!ok) return; }
     const sp = spb(), B = bars(), ctx = Engine.ctx, sig = { aborted: false }; App.abort = sig;
-    const T0 = ctx.currentTime + 0.3 + 4 * sp;
-    for (let i = 0; i < 4; i++) Engine.click(ctx.currentTime + 0.3 + i * sp, i === 0);
+    const T0 = ctx.currentTime + 0.3 + NB * sp;
+    for (let i = 0; i < NB; i++) Engine.click(ctx.currentTime + 0.3 + i * sp, i === 0);
     scheduleMusic(T0, sp, B, sig, mode);
     const frames = []; let unsub = null;
     if (rec) { unsub = Engine.onFrame((fr) => { if (fr.t < T0 - 0.5) return; frames.push({ t: fr.t - T0, te: fr.te - T0, midi: fr.midi, voiced: fr.voiced, hf: fr.hf, rms: fr.rms, c: fr.c }); }); Engine.startRecording(); }
     run = { T0, sp, sig, raf: 0, frames, unsub, rec, mode, taps: [] };
     if (!opts.sync) Coach.caption(rec ? 'Here we go: four clicks, then sing. I’m listening.' : 'Here we go: four clicks, then sing along. I’ll count you into every line.');
     $('#go', el).innerHTML = icon('stop'); el.querySelector('.sa').classList.add('playing');
-    const total = B.length * 4;
+    const total = B.length * NB;
     const tick = () => { if (!run || run.sig !== sig) return; const b = (ctx.currentTime - T0) / sp; draw(b); if (b >= total) return finish(); run.raf = requestAnimationFrame(tick); };
     run.raf = requestAnimationFrame(tick);
   };
@@ -9987,7 +10017,7 @@ VIEWS.singalong = (el, params) => {
     const recd = Engine.stopRecording(); Engine.stopMic();
     if (recd) { App.lastTake = { samples: recd.samples, sr: recd.sr, offset: recd.t0 - r.T0 }; $('[data-take]', el).hidden = false; }
     const B = bars(), played = Math.max(4, Math.ceil(((r.frames.length ? r.frames[r.frames.length - 1].t : 0)) / r.sp));
-    const chords = []; for (let i = 0; i * 4 < played && i < B.length; i++) chords.push({ t: i * 4 * r.sp, dur: 4 * r.sp, shape: B[i].shape, sounding: spTransposeName(B[i].shape, capo()) });
+    const chords = []; for (let i = 0; i * NB < played && i < B.length; i++) chords.push({ t: i * NB * r.sp, dur: NB * r.sp, shape: B[i].shape, sounding: spTransposeName(B[i].shape, capo()) });
     const k = songKey(song), an = songVoiceAnalysis(r.frames, chords, (k.root + (st.shift || 0) + 12) % 12, k.minor, Engine.latency(), r.mode === 'guitar' && !p.headphones);
     const fb = songVoiceFeedback(an, { capo: capo() });
     const score = an && an.score != null ? Math.round(an.score) : null;
@@ -10022,7 +10052,7 @@ VIEWS.singalong = (el, params) => {
       const text = $('#lyt', sh).value, L = parseLyrics(text);
       if (!L.length) { lyr = null; const d = Store.data.lyrics || {}; delete d[song.id]; Store.save(); close(); draw(null); return; }
       const old = lyr && lyr.text === text ? lyr.lines : null;
-      saveLyrics(song.id, text, old || autoTime(L, typeof introBeats === 'function' ? introBeats(song) : 0)); lyr = lyricsOf(song.id); close(); draw(null);
+      saveLyrics(song.id, text, old || autoTime(L, typeof introBeats === 'function' ? introBeats(song) : 0, songBPB(song) === 3 ? 12 : 8)); lyr = lyricsOf(song.id); close(); draw(null);
       Coach.say(`Got ${L.length} lines. I’ve spaced them two bars apart. Tap “Tap to time the words” to make the timing exact, or just press play.`);
     });
   });
@@ -10673,7 +10703,7 @@ function songTricks(song, arr) {
 }
 function strumGridHTML(pat) {
   const counts = ['1', '&', '2', '&', '3', '&', '4', '&'];
-  return `<div class="sgrid">${[...pat.grid].map((c, i) => `<div class="sg ${c === 'D' ? 'd' : c === 'U' ? 'u' : 'r'}"><b>${c === 'D' ? '↓' : c === 'U' ? '↑' : '·'}</b><small>${counts[i]}</small></div>`).join('')}</div>`;
+  return `<div class="sgrid" style="grid-template-columns:repeat(${pat.grid.length},1fr)">${[...pat.grid].map((c, i) => `<div class="sg ${c === 'D' ? 'd' : c === 'U' ? 'u' : 'r'}"><b>${c === 'D' ? '↓' : c === 'U' ? '↑' : '·'}</b><small>${counts[i]}</small></div>`).join('')}</div>`;
 }
 
 VIEWS.chart = (el, params) => {
@@ -10720,9 +10750,9 @@ VIEWS.chart = (el, params) => {
     if (b.dataset.loop != null) {
       AudioUnlock.run(); Engine.ensure().then(() => {
         Engine.stopAll(); const s = song.sections[+b.dataset.loop], spb = 60 / song.bpm, t0 = Engine.ctx.currentTime + 0.15;
-        s.bars.forEach((c, i) => { for (let k = 0; k < 4; k++) spPlayChord(arr.map[c] || c, arr.capo, t0 + (i * 4 + k) * spb, spb * 1.5); });
+        const N = songBPB(song); s.bars.forEach((c, i) => { for (let k = 0; k < N; k++) spPlayChord(arr.map[c] || c, arr.capo, t0 + (i * N + k) * spb, spb * 1.5); });
         const cells = $$(`#sec-${s.id} .ch-bar`, el); const start = performance.now();
-        const tick = () => { const i = Math.floor((performance.now() - start) / 1000 / (4 * spb)); cells.forEach((c, k) => c.classList.toggle('on', k === i)); if (i < cells.length) requestAnimationFrame(tick); else cells.forEach((c) => c.classList.remove('on')); };
+        const tick = () => { const i = Math.floor((performance.now() - start) / 1000 / (N * spb)); cells.forEach((c, k) => c.classList.toggle('on', k === i)); if (i < cells.length) requestAnimationFrame(tick); else cells.forEach((c) => c.classList.remove('on')); };
         tick();
       });
       return;
@@ -10762,7 +10792,7 @@ function markChordsKnown(song) {
 }
 
 // ---------- Lyrics with chords over the words (the classic chord sheet) ----------
-function introBeats(song) { const f = song.form && song.form.length ? song.form : song.sections.map((s) => s.id); const s = song.sections.find((x) => x.id === f[0]); return s && /intro/i.test(s.id + s.name) ? s.bars.length * 4 : 0; }
+function introBeats(song) { const f = song.form && song.form.length ? song.form : song.sections.map((s) => s.id); const s = song.sections.find((x) => x.id === f[0]); return s && /intro/i.test(s.id + s.name) ? s.bars.length * songBPB(song) : 0; }
 function lyricHeadings(text) {
   const heads = {}; let idx = 0, pending = null;
   text.split(/\r?\n/).forEach((raw) => {
@@ -10778,11 +10808,11 @@ function lineChords(song, L, i, B) {
   const ln = L.lines[i], start = ln.at, end = L.lines[i + 1] ? L.lines[i + 1].at : start + 8;
   if (L.marks && L.marks[i]) return { manual: true, list: L.marks[i] };
   const words = ln.t.split(/\s+/).filter(Boolean), n = words.length;
-  const at = (beat) => { const bar = B[Math.max(0, Math.floor(beat / 4))]; return bar ? bar.shape : null; };
+  const N = songBPB(song), at = (beat) => { const bar = B[Math.max(0, Math.floor(beat / N))]; return bar ? bar.shape : null; };
   const list = []; let prev = null;
   const push = (beat) => { const c = at(beat); if (!c || c === prev) return; prev = c; const w = Math.min(n - 1, Math.max(0, Math.round(((beat - start) / Math.max(1, end - start)) * n))); if (list.length && list[list.length - 1].w === w) list[list.length - 1].c = c; else list.push({ w, c }); };
   push(start);
-  for (let b = Math.ceil(start / 4) * 4; b < end; b += 4) if (b > start) push(b);
+  for (let b = Math.ceil(start / N) * N; b < end; b += N) if (b > start) push(b);
   return { manual: false, list };
 }
 function lyricSheetHTML(song) {
@@ -10792,7 +10822,7 @@ function lyricSheetHTML(song) {
     <p class="fine">Pick a site, select the lyrics (press and hold, then drag), tap Copy, then come back here.</p>
     <button class="btn primary big easy-2" data-lclip><span class="en">2</span>Paste them here</button>
     <button class="link" data-lpaste>Or type or paste them yourself</button></div>`;
-  const last = L.lines[L.lines.length - 1].at + 8, B = songBarsFor(song, Math.ceil(last / 4) + 2), heads = lyricHeadings(L.text);
+  const last = L.lines[L.lines.length - 1].at + 4 * songBPB(song), B = songBarsFor(song, Math.ceil(last / songBPB(song)) + 2), heads = lyricHeadings(L.text);
   return `<div class="ls">${L.lines.map((ln, i) => {
     const { list } = lineChords(song, L, i, B), byW = {}; list.forEach((x) => (byW[x.w] = x.c));
     const words = ln.t.split(/\s+/).filter(Boolean);
@@ -10824,7 +10854,7 @@ function lyricSheetHTML(song) {
         const text = $('#lyt2', sh).value, lines = parseLyrics(text);
         if (!lines.length) { const d = Store.data.lyrics || {}; delete d[song.id]; Store.save(); close(); return apply(); }
         const old = lyricsOf(song.id), same = old && old.lines.length === lines.length;
-        saveLyrics(song.id, text, same ? lines.map((t, i) => ({ ...old.lines[i], t })) : autoTime(lines, introBeats(song)));
+        saveLyrics(song.id, text, same ? lines.map((t, i) => ({ ...old.lines[i], t })) : autoTime(lines, introBeats(song), songBPB(song) === 3 ? 12 : 8));
         if (same && old.marks) { lyricsOf(song.id).marks = old.marks; Store.save(); }
         close(); apply();
       });
@@ -10849,7 +10879,7 @@ function lyricSheetHTML(song) {
           t = cleanLyricsPaste(t);
           const lines = parseLyrics(t);
           if (lines.length < 2) { toast('Nothing to paste yet. Copy the lyrics first, then tap Paste again.'); return pasteSheet(); }
-          saveLyrics(song.id, t, autoTime(lines, introBeats(song))); apply(); toast(`Added ${lines.length} lines. Tap any word to adjust a chord.`);
+          saveLyrics(song.id, t, autoTime(lines, introBeats(song), songBPB(song) === 3 ? 12 : 8)); apply(); toast(`Added ${lines.length} lines. Tap any word to adjust a chord.`);
         })();
         return;
       }
@@ -10857,7 +10887,7 @@ function lyricSheetHTML(song) {
       if (b.classList.contains('lw')) {
         const L = lyricsOf(song.id), i = +b.dataset.l, w = +b.dataset.w;
         const opts = [...new Set(song.sections.flatMap((s) => s.bars).map((c) => arrOf(song).map[c] || c))];
-        const last = L.lines[L.lines.length - 1].at + 8, B = songBarsFor(song, Math.ceil(last / 4) + 2);
+        const last = L.lines[L.lines.length - 1].at + 4 * songBPB(song), B = songBarsFor(song, Math.ceil(last / songBPB(song)) + 2);
         const cur = lineChords(song, L, i, B).list, here = (cur.find((x) => x.w === w) || {}).c;
         sheet(`<h3>Chord on “${esc(L.lines[i].t.split(/\s+/)[w] || '')}”</h3><div class="bd-pick">${opts.map((c) => `<button class="pill sm ${c === here ? 'on' : ''}" data-pc="${esc(c)}">${esc(c)}</button>`).join('')}<button class="pill sm" data-pc="">No chord here</button></div><button class="btn ghost" data-x>Cancel</button>`, (sh, close) => {
           $('[data-x]', sh).addEventListener('click', close);
@@ -10910,7 +10940,7 @@ function chordHowSheet(name, capo) {
     const st = songState(song.id), arr = () => arrOf(song);
     let src = st.paSrc || (song.audio ? 'mine' : 'record'), run = null, offset = 0;
     el.insertAdjacentHTML('beforeend', `
-      <div class="pa-now" id="panow" hidden><div class="pa-cur"><div class="pa-d" id="pad"></div><b id="pac">–</b></div><div class="pa-mid"><div class="pa-beats" id="pab">${'<i></i>'.repeat(4)}</div><small id="pas"></small></div><div class="pa-nx"><small>Next</small><b id="pan">–</b></div></div>
+      <div class="pa-now" id="panow" hidden><div class="pa-cur"><div class="pa-d" id="pad"></div><b id="pac">–</b></div><div class="pa-mid"><div class="pa-beats" id="pab">${'<i></i>'.repeat(songBPB(song))}</div><small id="pas"></small></div><div class="pa-nx"><small>Next</small><b id="pan">–</b></div></div>
       <div class="pa-bar" id="pabar">
         <div class="pa-src">${[song.audio ? ['mine', 'My recording'] : ['record', 'With the song'], ['guitar', 'Guitar backing'], ['click', 'Beat only']].map(([k, l]) => `<button data-src="${k}" aria-pressed="${src === k}">${l}</button>`).join('')}</div>
         <p class="pa-hint" id="pah"></p>
@@ -10921,10 +10951,10 @@ function chordHowSheet(name, capo) {
       h.innerHTML = run ? (src === 'record' ? 'Off? Use −1 / +1 beat to line up with the song.' : '') :
         src === 'record' ? `Start the song in <a href="${appleMusicURL(song)}" target="_blank" rel="noopener">Apple Music</a>, Spotify or YouTube, then tap <b>Play along</b> the moment you hear the first chord.` :
         src === 'mine' ? 'Plays your own recording of the song with the chords and words.' :
-        src === 'guitar' ? `Four clicks, then a guitar plays the chords at ${song.bpm} BPM.` : `Four clicks, then a steady beat at ${song.bpm} BPM.`;
+        src === 'guitar' ? `${songBPB(song) === 3 ? 'Three' : 'Four'} clicks, then a guitar plays the chords at ${song.bpm} BPM.` : `${songBPB(song) === 3 ? 'Three' : 'Four'} clicks, then a steady beat at ${song.bpm} BPM.`;
     };
     hint();
-    const setBeats = (b) => { $$('#pab i', el).forEach((x, k) => x.classList.toggle('on', b >= 0 && Math.floor(b) % 4 === k)); };
+    const NB = songBPB(song); const setBeats = (b) => { $$('#pab i', el).forEach((x, k) => x.classList.toggle('on', b >= 0 && Math.floor(b) % NB === k)); };
     const stop = () => {
       if (!run) return; cancelAnimationFrame(run.raf); clearTimeout(run.pump); run = null;
       try { Engine.stopAll(); } catch (e) {} Wake.off();
@@ -10934,23 +10964,23 @@ function chordHowSheet(name, capo) {
     const start = async () => {
       AudioUnlock.run(); await Engine.ensure(); Engine.stopAll(); Wake.on();
       const sp = 60 / song.bpm, L = lyricsOf(song.id), lastBeat = L && L.lines.length ? L.lines[L.lines.length - 1].at + 12 : 0;
-      const B = songBarsFor(song, Math.max(Math.ceil(lastBeat / 4), (song.form || []).reduce((a, id) => a + ((song.sections.find((x) => x.id === id) || { bars: [] }).bars.length), 0)) || 8);
+      const B = songBarsFor(song, Math.max(Math.ceil(lastBeat / NB), (song.form || []).reduce((a, id) => a + ((song.sections.find((x) => x.id === id) || { bars: [] }).bars.length), 0)) || 8);
       const ctx = Engine.ctx; let T0;
       if (src === 'record') T0 = ctx.currentTime;                 // you tapped on the first chord
-      else { T0 = ctx.currentTime + 0.25 + 4 * sp; for (let i = 0; i < 4; i++) Engine.click(ctx.currentTime + 0.25 + i * sp, i === 0); }
+      else { T0 = ctx.currentTime + 0.25 + NB * sp; for (let i = 0; i < NB; i++) Engine.click(ctx.currentTime + 0.25 + i * sp, i === 0); }
       offset = 0;
       run = { T0, sp, B, raf: 0, pump: 0, lastLine: -2 };
-      if (src === 'mine') SongAudio.play(song.id, T0, Math.min(...Object.values(song.secStart || { a: 0 })), B.length * 4 * sp);
+      if (src === 'mine') SongAudio.play(song.id, T0, Math.min(...Object.values(song.secStart || { a: 0 })), B.length * NB * sp);
       if (src === 'guitar' || src === 'click') {
-        let n = 0; const pump = () => { if (!run) return; const h = ctx.currentTime + 2.5; while (n < B.length * 4 && T0 + n * sp < h) { const t = T0 + n * sp, bar = B[Math.floor(n / 4)]; if (src === 'guitar') spPlayChord(bar.shape, arr().capo, t, sp * 1.6); else Engine.click(t, n % 4 === 0); n++; } run.pump = setTimeout(pump, 400); }; pump();
+        let n = 0; const pump = () => { if (!run) return; const h = ctx.currentTime + 2.5; while (n < B.length * NB && T0 + n * sp < h) { const t = T0 + n * sp, bar = B[Math.floor(n / NB)]; if (src === 'guitar') spPlayChord(bar.shape, arr().capo, t, sp * 1.6); else Engine.click(t, n % NB === 0); n++; } run.pump = setTimeout(pump, 400); }; pump();
       }
       el.classList.add('pa-on'); $('#panow', el).hidden = false; $$('.pa-nudge', el).forEach((x) => (x.hidden = src !== 'record'));
       $('#pago', el).innerHTML = `${icon('stop')}<span>Stop</span>`; hint();
       const tick = () => {
         if (!run) return;
         const b = (ctx.currentTime - run.T0) / sp + offset;
-        const bi = Math.max(0, Math.floor(b / 4)), bar = B[bi], nb = B[bi + 1];
-        if (b >= B.length * 4) return stop();
+        const bi = Math.max(0, Math.floor(b / NB)), bar = B[bi], nb = B[bi + 1];
+        if (b >= B.length * NB) return stop();
         $('#pac', el).textContent = b < 0 ? 'Ready…' : bar ? bar.shape : '–';
         $('#pan', el).textContent = nb ? nb.shape : '–';
         const d = $('#pad', el), want = b >= 0 && bar ? bar.shape : '';
