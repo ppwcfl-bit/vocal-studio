@@ -945,6 +945,26 @@ header.lt { display: flex; align-items: center; }
 .ls-foot { margin-top: 14px; } .ls-tools { gap: 8px; flex-wrap: wrap; }
 .ch-facts { gap: 6px; margin: 4px 0 10px; } .ch-facts div { padding: 6px 10px; flex-direction: row; align-items: baseline; gap: 6px; flex-wrap: wrap; } .ch-facts b { font-size: 15px; } .ch-facts span { font-size: 11px; }
 .ch-shape svg { width: 54px; height: 64px; }
+/* simple song page + play along */
+.simple-sheet { padding-bottom: 190px; }
+.simple-sheet .ch-shape { cursor: pointer; } .simple-sheet .ch-shape:active { transform: scale(.96); }
+.how-big { display: flex; justify-content: center; } .how-big svg { width: 160px; height: 190px; }
+.ls-tips { margin: 18px 0; } .ls-tips summary { font-weight: 700; cursor: pointer; padding: 10px 0; color: var(--accent); }
+.pa-bar { position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar-h, 64px) + env(safe-area-inset-bottom)); z-index: 30; margin: 0 auto; max-width: 720px; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-top: 1px solid var(--line, rgba(127,127,127,.2)); padding: 10px 16px 12px; display: flex; flex-direction: column; gap: 8px; }
+.pa-src { display: flex; background: var(--panel); border-radius: 10px; padding: 3px; } .pa-src button { flex: 1; border: 0; background: none; color: var(--text); font-weight: 600; font-size: 14px; padding: 8px 4px; border-radius: 8px; } .pa-src button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.pa-hint { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.4; text-align: center; } .pa-hint a { color: var(--accent); }
+.pa-ctl { display: flex; gap: 8px; align-items: center; }
+.pa-go { flex: 1; min-height: 52px; border: 0; border-radius: 14px; background: var(--accent); color: #fff; font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; } .pa-go svg { width: 20px; height: 20px; fill: currentColor; }
+.pa-nudge { min-height: 52px; border: 0; border-radius: 14px; background: var(--panel); color: var(--text); font-weight: 600; padding: 0 12px; }
+.pa-now { position: sticky; top: 0; z-index: 25; display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin: 0 -4px 8px; border-radius: 16px; background: var(--accent); color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.pa-cur { display: flex; align-items: center; gap: 8px; } .pa-d svg { width: 58px; height: 68px; } .pa-d svg * { stroke: #fff; } .pa-d svg text { fill: #fff; stroke: none; } .pa-d svg circle { fill: #fff; } .pa-cur b { font-size: 34px; font-weight: 800; }
+.pa-mid { flex: 1; display: flex; flex-direction: column; gap: 4px; align-items: center; } .pa-mid small { opacity: .85; font-size: 12px; }
+.pa-beats { display: flex; gap: 6px; } .pa-beats i { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.3); } .pa-beats i.on { background: #fff; transform: scale(1.25); }
+.pa-nx { display: flex; flex-direction: column; align-items: flex-end; } .pa-nx small { font-size: 11px; opacity: .8; text-transform: uppercase; letter-spacing: .06em; } .pa-nx b { font-size: 22px; }
+.ls-l { transition: opacity .2s; padding: 2px 6px; border-radius: 10px; margin-left: -6px; } .pa-on .ls-l { opacity: .4; } .pa-on .ls-l.now { opacity: 1; background: var(--panel); }
+.pa-on .ls-l.now .lw i { color: var(--accent); }
+.pa-now { position: fixed; top: max(8px, env(safe-area-inset-top)); left: 12px; right: 12px; max-width: 696px; margin: 0 auto; }
+.pa-on .ch-facts, .pa-on #arrs, .pa-on .ch-shapes, .pa-on #lstab { opacity: .35; }
 </style>
 <div class="app">
   <nav class="tabs" id="tabs" aria-label="Main">
@@ -5992,6 +6012,7 @@ The app can't see the hands and the voice/guitar separation is approximate. Give
   { name: 'F#m', frets: [2, 4, 4, 2, 2, 2], fingers: [1, 3, 4, 1, 1, 1], barre: 2, group: 'Barre chords', tip: 'The Em shape barred at fret 2. Index flat across all six strings, ring and pinky on fret 4.' },
   { name: 'F#m7', frets: [2, -1, 2, 2, 2, 0], fingers: [1, 0, 2, 3, 4, 0], group: 'Colour chords', tip: 'An easier stand-in for F#m: thumb or index on string 1, mute string 2 with the same finger, three fingers on fret 2.', easyFor: 'F#m' },
   { name: 'Bm7', frets: [-1, 2, 0, 2, 0, 2], fingers: [0, 1, 0, 2, 0, 3], group: 'Colour chords', tip: 'An easy stand-in for the Bm barre chord: three fingers on fret 2, two open strings.', easyFor: 'Bm' },
+  { name: 'Bb', frets: [-1, -1, 3, 3, 3, -1], fingers: [0, 0, 3, 3, 3, 0], group: 'Colour chords', tip: 'A three-string B♭: lay your ring finger flat across strings 3, 4 and 5 at fret 3 and only strum those strings. No barre needed.' },
   { name: 'D/F#', frets: [2, 0, 0, 2, 3, 2], fingers: [1, 0, 0, 2, 3, 4], group: 'Colour chords', tip: 'A D chord with F# in the bass: index on string 1 fret 2, middle on string 4 fret 2, ring on string 5 fret 3, pinky on string 6 fret 2. Too hard for now? Play a plain D.', detectAs: 'D', easyFor: 'D' },
   { name: 'Cadd9', frets: [-1, 3, 2, 0, 3, 3], fingers: [0, 2, 1, 0, 3, 4], group: 'Colour chords', tip: 'Ring and pinky stay on fret 3 of strings 5 and 6; middle and index form the C bass.', detectAs: 'C' },
   { name: 'A7sus4', frets: [-1, 0, 2, 0, 3, 3], fingers: [0, 0, 1, 0, 3, 4], group: 'Colour chords', tip: 'Ring and pinky on fret 3 of strings 5 and 6, index on string 3 fret 2.', detectAs: 'Asus4' },
@@ -6017,7 +6038,33 @@ const SONGS = [
     guitar: 'Ring and pinky stay anchored on fret 3 of the two thinnest strings through almost every chord, so the changes are smaller than they look. The busy 16th-note strum is the real work.',
     voice: 'A steady, repetitive melody in a comfortable middle range: great for locking your singing to a strong strumming rhythm.',
     tags: { guitar: ['Anchor fingers', 'Capo', 'Busy strum'], voice: ['Rhythmic phrasing', 'Mid range'] } },
-  { id: 'the-pool', vlevel: 'Intermediate', title: 'The Pool', artist: 'Stephen Sanchez', capo: 3, bpm: 94, feel: '4/4', pattern: 'folk', genre: 'Pop', colors: ['#0E3B5C', '#2C8C99', '#F2A7B6'],
+  { id: 'glimpse-of-us', vlevel: 'Intermediate', title: 'Glimpse of Us', artist: 'Joji', year: 2022, key: 'Ab', capo: 1, bpm: 57, feel: '12/8', pattern: 'q', genre: 'Pop ballad', colors: ['#0B0B12', '#3A4A6B', '#C9D6EA'],
+    sections: [
+      { id: 'intro', name: 'Intro', bars: ['Am7', 'D7', 'G', 'Em', 'Am7', 'D7', 'G', 'Em'] },
+      { id: 'verse', name: 'Verse', bars: ['Em', 'Am7', 'D7', 'G', 'Em', 'Am7', 'D7', 'G'] },
+      { id: 'pre', name: 'Pre-chorus', bars: ['Am7', 'D7'] },
+      { id: 'chorus', name: 'Chorus', bars: ['Am7', 'D7', 'G', 'Em', 'Am7', 'D7', 'G', 'Em', 'Am7', 'D7', 'G', 'Em', 'Am7', 'D7', 'Em', 'Em'] },
+      { id: 'bridge', name: 'Bridge', bars: ['Am7', 'D7', 'G', 'Em', 'Am7', 'D7', 'G', 'Bb', 'E7', 'E7'] },
+      { id: 'outro', name: 'Outro', bars: ['Am7', 'D7', 'G', 'Em', 'Am7', 'D7'] }],
+    form: ['intro', 'verse', 'pre', 'chorus', 'verse', 'pre', 'chorus', 'bridge', 'chorus', 'outro'],
+    guitar: 'The record is a piano ballad in A♭. On guitar, capo 1 with G-family shapes puts you in the original key. Nearly the whole song is one loop: Am7 → D7 → G → Em (a “2-5-1-6”, the most classic progression there is). The feel is slow and rolling, three notes per beat, so fingerpick it like the piano’s arpeggios, or strum very gently with your thumb. The bridge adds a three-string B♭ and an E7 for the big moment.',
+    voice: 'An intimate, close-to-the-mic ballad. Most of it sits soft and low; the chorus lifts, and the high notes are better floated than pushed. Sing it your way: if it sits wrong for your voice, move the capo.',
+    tags: { guitar: ['2-5-1-6 loop', '12/8 fingerpicking', 'Capo 1'], voice: ['Soft, close tone', 'Floated high notes'] },
+    sectionNotes: { intro: 'Quiet, like the piano. Just the loop, twice.', verse: 'Very soft. Starts on Em this time, then the loop.', pre: 'Two bars of lift: let the D7 hang into the chorus.', chorus: 'A little fuller, but still gentle. The last line lands on Em and stays there.', bridge: 'Build up. The B♭ → E7 at the end is the big tense moment before the last chorus.', outro: 'Back to quiet. It ends on D7, unresolved: let it hang.' },
+    sectionStrum: {
+      intro: { pattern: 'q', text: 'Fingerpick in threes on each beat: thumb on the bass, then two higher strings (“1-trip-let, 2-trip-let…”).' },
+      verse: { pattern: 'q', text: 'Fingerpicking, softer still. Or just one thumb-strum per beat.' },
+      pre: { pattern: 'q', text: 'Keep picking, slightly louder.' },
+      chorus: { pattern: 'q', text: 'Gentle thumb-strums on each beat, letting the chords ring, or keep picking but fuller.' },
+      bridge: { pattern: 'q', text: 'Build from picking to strumming; hit B♭ and E7 with full strums and let them ring.' },
+      outro: { pattern: 'q', text: 'Back to soft picking; last D7 one strum, let it fade.' } },
+    tricks: [
+      { t: 'Am7 → D7: your index never moves', b: 'Am7 and D7 both have your index on string 5, fret 1. Keep it planted and pivot around it: the other fingers just rearrange. That makes the most common change in the song almost free.' },
+      { t: 'Fingerpick like the piano', b: 'Each beat is three notes: thumb plays the bass, then index and middle play two higher strings. Bass notes: Am7 = string 2, D7 = string 3, G and Em = string 1, B♭ = string 4. Count “1-trip-let 2-trip-let 3-trip-let 4-trip-let”.' },
+      { t: 'The quick D7 in the chorus', b: 'In places the chorus slips a D7 in between G and Em on the last beat of the bar. Once the loop is solid, add it: G for three beats, D7 on beat 4, then Em.' },
+      { t: 'Three-string B♭, no barre', b: 'In the bridge, lay your ring finger flat across strings 3, 4 and 5 at fret 3 and strum just those strings. That’s a full B♭ chord. Then go straight to E7 and let it ring before the last chorus.' },
+      { t: 'Quiet is the skill here', b: 'This song lives or dies on dynamics. Play the verses barely above a whisper, so the chorus feels big without getting loud.' }] },
+  { id: 'the-pool', vlevel: 'Intermediate', title: 'The Pool', artist: 'Stephen Sanchez', key: 'Eb', capo: 3, bpm: 94, feel: '4/4', pattern: 'folk', genre: 'Pop', colors: ['#0E3B5C', '#2C8C99', '#F2A7B6'],
     sections: [
       { id: 'intro', name: 'Intro', bars: ['C', 'Cmaj7', 'F', 'G'] },
       { id: 'verse', name: 'Verse', bars: ['C', 'Cmaj7', 'F', 'G', 'C', 'Cmaj7', 'F', 'G7'] },
@@ -6043,7 +6090,7 @@ const SONGS = [
       { t: 'G7 that’s quick to grab', b: 'Play G with your ring on string 1, fret 3 and middle on string 2, fret 2, leaving your index free. Then G7 is just your index on string 6, fret 1 (and lift whatever was on string 6, fret 3). G7 at the end of each phrase pulls you back to C.' },
       { t: 'The retro swing', b: 'Strum the eighth notes slightly uneven, long-short, long-short, like a 50s ballad. Straight, even eighths sound too modern for this song.' },
       { t: 'Capo 3 is for the key, not the difficulty', b: 'The record is in E♭. Capo 3 lets you use easy C shapes in that key. If it’s out of your vocal range, move the capo: capo 1 sits lower, capo 5 sits higher.' }] },
-  { id: 'more-than-friends', vlevel: 'Beginner', title: 'More Than Friends (Acoustic)', artist: '24kGoldn', capo: 0, bpm: 76, feel: '4/4', pattern: 'folk', genre: 'Hip-hop', colors: ['#1B1B3A', '#6D2E46', '#E8A87C'],
+  { id: 'more-than-friends', vlevel: 'Beginner', title: 'More Than Friends (Acoustic)', artist: '24kGoldn', key: 'G', capo: 0, bpm: 76, feel: '4/4', pattern: 'folk', genre: 'Hip-hop', colors: ['#1B1B3A', '#6D2E46', '#E8A87C'],
     sections: [
       { id: 'intro', name: 'Intro (soft)', bars: ['G', 'D/F#', 'Am7', 'D'] },
       { id: 'verse', name: 'Verse (sparse)', bars: ['G', 'D/F#', 'Am7', 'D', 'G', 'D/F#', 'Am7', 'D'] },
@@ -6230,6 +6277,7 @@ function songArrangements(song) {
 }
 function songChordsRaw(song) { return [...new Set(song.sections.flatMap((s) => s.bars))]; }
 function songKey(song) {
+  if (song.key) { const p = spParse(song.key); return { root: p.root, minor: /^m(?!aj)/.test(p.q) }; } // stated key (sounding)
   // Key guess from the chords: the major/minor key whose diatonic chords cover the most bars, first chord as tiebreak.
   const bars = song.sections.flatMap((s) => s.bars).map((c) => spTransposeName(c, song.capo || 0));
   let best = null;
@@ -8457,7 +8505,7 @@ updateMini = function () {
   let bar = $('#mini');
   const song = App.nowSong && findSong(App.nowSong);
   document.body.classList.toggle('np-open', ['player', 'singalong', 'echo', 'myvoice'].includes(App.view));
-  if (!song || ['player', 'singalong', 'echo', 'myvoice', 'breakdown', 'welcome', 'instructor', 'track'].includes(App.view)) { if (bar) bar.hidden = true; return; }
+  if (!song || ['player', 'singalong', 'echo', 'myvoice', 'breakdown', 'welcome', 'instructor', 'track', 'chart'].includes(App.view)) { if (bar) bar.hidden = true; return; }
   if (!bar) {
     bar = document.createElement('div'); bar.id = 'mini'; bar.className = 'mini'; $('.app').insertBefore(bar, $('#tabs'));
     bar.addEventListener('click', (e) => { const s = findSong(App.nowSong); if (!s) return; if (e.target.closest('[data-mp]')) return go('player', { id: s.id, mode: 'listen' }); go('player', { id: s.id }); });
@@ -10747,7 +10795,7 @@ function lyricSheetHTML(song) {
   return `<div class="ls">${L.lines.map((ln, i) => {
     const { list } = lineChords(song, L, i, B), byW = {}; list.forEach((x) => (byW[x.w] = x.c));
     const words = ln.t.split(/\s+/).filter(Boolean);
-    return `${heads[i] ? `<h3 class="ls-h">${esc(heads[i])}</h3>` : ''}<p class="ls-l">${words.map((w, k) => `<span class="lw ${byW[k] ? 'has' : ''}" data-l="${i}" data-w="${k}"><i>${byW[k] ? esc(byW[k]) : ''}</i>${esc(w)}</span>`).join(' ')}</p>`;
+    return `${heads[i] ? `<h3 class="ls-h">${esc(heads[i])}</h3>` : ''}<p class="ls-l" data-i="${i}">${words.map((w, k) => `<span class="lw ${byW[k] ? 'has' : ''}" data-l="${i}" data-w="${k}"><i>${byW[k] ? esc(byW[k]) : ''}</i>${esc(w)}</span>`).join(' ')}</p>`;
   }).join('')}</div>
   <p class="fine ls-foot">${L.synced ? 'Chords placed from your timing.' : 'Chords placed by estimate (two bars a line).'} Tap any word to set or change its chord. ${L.synced ? '' : 'For exact placement, tap along once in Play Along (“Tap to time the words”).'}</p>
   <div class="row ls-tools"><button class="pill sm" data-lpaste>${icon('quote')}Edit words</button>${L.marks && Object.keys(L.marks).length ? '<button class="pill sm" data-lreset>Reset chord placement</button>' : ''}</div>`;
@@ -10824,6 +10872,105 @@ function lyricSheetHTML(song) {
     const s = findSong(params.id); const top = el.querySelector('.albumhead, header');
     if (s && top && !$('[data-sheet2]', el)) top.insertAdjacentHTML('beforebegin', `<button class="btn ghost small hub-back" data-sheet2>${icon('back')}Song sheet</button>`);
     $('[data-sheet2]', el) && $('[data-sheet2]', el).addEventListener('click', (e) => { e.stopPropagation(); go('chart', { id: params.id }); });
+  };
+}
+
+
+// ---------- One simple song page: chords (tap to learn), lyrics with chords, Play Along ----------
+function chordHowSheet(name, capo) {
+  const c = CHORD[name]; if (!c) return;
+  sheet(`<h3>How to play ${esc(name)}</h3><div class="how-big">${chordSVG(c)}</div><p>${esc(c.tip || '')}</p><p class="fine">Strings are numbered 1 (thickest, low E) to 6 (thinnest). × = don’t play that string, ○ = play it open.</p><div class="row"><button class="btn ghost" data-hear>${icon('play')}Hear it</button><button class="btn primary" data-x style="flex:1">Got it</button></div>`, (sh, close) => {
+    $('[data-x]', sh).addEventListener('click', close);
+    $('[data-hear]', sh).addEventListener('click', async () => { AudioUnlock.run(); await Engine.ensure(); spPlayChord(name, capo || 0, Engine.ctx.currentTime + 0.05, 2); });
+  });
+}
+{
+  const prev = VIEWS.chart;
+  VIEWS.chart = (el, params) => {
+    prev(el, params);
+    const song = findSong(params.id); if (!song) return;
+    el.classList.add('simple-sheet');
+    // the tips go under the lyrics, folded away
+    const box = $('#lsbox', el);
+    const tipsHTML = () => `<details class="ls-tips"><summary>Tips for this song</summary><div class="miy-l">${songTricks(song, arrOf(song)).map((t) => `<div class="miy-i"><b>${esc(t.t)}</b><span>${esc(t.b)}</span></div>`).join('')}</div></details>`;
+    const addTips = () => { if (box && !$('.ls-tips', box) && el.classList.contains('ls-mode')) box.insertAdjacentHTML('beforeend', tipsHTML()); };
+    addTips(); new MutationObserver(addTips).observe(box, { childList: true });
+    $$('.ch-shape', el).forEach((d) => { d.setAttribute('role', 'button'); d.setAttribute('aria-label', 'How to play ' + $('b', d).textContent); });
+
+    // ---- the play-along bar ----
+    const st = songState(song.id), arr = () => arrOf(song);
+    let src = st.paSrc || (song.audio ? 'mine' : 'record'), run = null, offset = 0;
+    el.insertAdjacentHTML('beforeend', `
+      <div class="pa-now" id="panow" hidden><div class="pa-cur"><div class="pa-d" id="pad"></div><b id="pac">–</b></div><div class="pa-mid"><div class="pa-beats" id="pab">${'<i></i>'.repeat(4)}</div><small id="pas"></small></div><div class="pa-nx"><small>Next</small><b id="pan">–</b></div></div>
+      <div class="pa-bar" id="pabar">
+        <div class="pa-src">${[song.audio ? ['mine', 'My recording'] : ['record', 'With the song'], ['guitar', 'Guitar backing'], ['click', 'Beat only']].map(([k, l]) => `<button data-src="${k}" aria-pressed="${src === k}">${l}</button>`).join('')}</div>
+        <p class="pa-hint" id="pah"></p>
+        <div class="pa-ctl"><button class="pa-nudge" data-nudge="-1" hidden>−1 beat</button><button class="pa-go" id="pago">${icon('play')}<span>Play along</span></button><button class="pa-nudge" data-nudge="1" hidden>+1 beat</button></div>
+      </div>`);
+    const hint = () => {
+      const h = $('#pah', el); if (!h) return;
+      h.innerHTML = run ? (src === 'record' ? 'Off? Use −1 / +1 beat to line up with the song.' : '') :
+        src === 'record' ? `Start the song in <a href="${appleMusicURL(song)}" target="_blank" rel="noopener">Apple Music</a>, Spotify or YouTube, then tap <b>Play along</b> the moment you hear the first chord.` :
+        src === 'mine' ? 'Plays your own recording of the song with the chords and words.' :
+        src === 'guitar' ? `Four clicks, then a guitar plays the chords at ${song.bpm} BPM.` : `Four clicks, then a steady beat at ${song.bpm} BPM.`;
+    };
+    hint();
+    const setBeats = (b) => { $$('#pab i', el).forEach((x, k) => x.classList.toggle('on', b >= 0 && Math.floor(b) % 4 === k)); };
+    const stop = () => {
+      if (!run) return; cancelAnimationFrame(run.raf); clearTimeout(run.pump); run = null;
+      try { Engine.stopAll(); } catch (e) {} Wake.off();
+      $('#pago', el).innerHTML = `${icon('play')}<span>Play along</span>`; $('#panow', el).hidden = true; $$('.pa-nudge', el).forEach((n) => (n.hidden = true));
+      el.classList.remove('pa-on'); $$('.ls-l.now', el).forEach((x) => x.classList.remove('now')); hint();
+    };
+    const start = async () => {
+      AudioUnlock.run(); await Engine.ensure(); Engine.stopAll(); Wake.on();
+      const sp = 60 / song.bpm, L = lyricsOf(song.id), lastBeat = L && L.lines.length ? L.lines[L.lines.length - 1].at + 12 : 0;
+      const B = songBarsFor(song, Math.max(Math.ceil(lastBeat / 4), (song.form || []).reduce((a, id) => a + ((song.sections.find((x) => x.id === id) || { bars: [] }).bars.length), 0)) || 8);
+      const ctx = Engine.ctx; let T0;
+      if (src === 'record') T0 = ctx.currentTime;                 // you tapped on the first chord
+      else { T0 = ctx.currentTime + 0.25 + 4 * sp; for (let i = 0; i < 4; i++) Engine.click(ctx.currentTime + 0.25 + i * sp, i === 0); }
+      offset = 0;
+      run = { T0, sp, B, raf: 0, pump: 0, lastLine: -2 };
+      if (src === 'mine') SongAudio.play(song.id, T0, Math.min(...Object.values(song.secStart || { a: 0 })), B.length * 4 * sp);
+      if (src === 'guitar' || src === 'click') {
+        let n = 0; const pump = () => { if (!run) return; const h = ctx.currentTime + 2.5; while (n < B.length * 4 && T0 + n * sp < h) { const t = T0 + n * sp, bar = B[Math.floor(n / 4)]; if (src === 'guitar') spPlayChord(bar.shape, arr().capo, t, sp * 1.6); else Engine.click(t, n % 4 === 0); n++; } run.pump = setTimeout(pump, 400); }; pump();
+      }
+      el.classList.add('pa-on'); $('#panow', el).hidden = false; $$('.pa-nudge', el).forEach((x) => (x.hidden = src !== 'record'));
+      $('#pago', el).innerHTML = `${icon('stop')}<span>Stop</span>`; hint();
+      const tick = () => {
+        if (!run) return;
+        const b = (ctx.currentTime - run.T0) / sp + offset;
+        const bi = Math.max(0, Math.floor(b / 4)), bar = B[bi], nb = B[bi + 1];
+        if (b >= B.length * 4) return stop();
+        $('#pac', el).textContent = b < 0 ? 'Ready…' : bar ? bar.shape : '–';
+        $('#pan', el).textContent = nb ? nb.shape : '–';
+        const d = $('#pad', el), want = b >= 0 && bar ? bar.shape : '';
+        if (d.dataset.c !== want) { d.dataset.c = want; d.innerHTML = want && CHORD[want] ? chordSVG(CHORD[want]) : ''; }
+        $('#pas', el).textContent = b < 0 ? `Count in… ${Math.ceil(-b)}` : bar ? bar.sec : '';
+        setBeats(b);
+        const Lx = lyricsOf(song.id);
+        if (Lx && Lx.lines.length) {
+          let i = -1; Lx.lines.forEach((ln, k) => { if (ln.at <= b + 0.25) i = k; });
+          if (i !== run.lastLine) {
+            run.lastLine = i;
+            $$('.ls-l.now', el).forEach((x) => x.classList.remove('now'));
+            const line = $(`.ls-l[data-i="${i}"]`, el);
+            if (line) { line.classList.add('now'); line.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          }
+        }
+        run.raf = requestAnimationFrame(tick);
+      };
+      run.raf = requestAnimationFrame(tick);
+    };
+    el.addEventListener('click', (e) => {
+      const shape = e.target.closest('.ch-shape');
+      if (shape && !run) { e.stopPropagation(); return chordHowSheet($('b', shape).textContent, arr().capo); }
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.src) { stop(); src = b.dataset.src; st.paSrc = src; Store.save(); $$('.pa-src button', el).forEach((x) => x.setAttribute('aria-pressed', x === b)); return hint(); }
+      if (b.id === 'pago') { if (run) return stop(); if (el.classList.contains('ls-mode') === false) { const t = $('[data-lt="lyrics"]', el); if (t) t.click(); } return start(); }
+      if (b.dataset.nudge) { offset += +b.dataset.nudge; return; }
+    });
+    onCleanup(() => { stop(); });
   };
 }
 
