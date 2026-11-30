@@ -6040,19 +6040,19 @@ const SONGS = [
     guitar: 'Ring and pinky stay anchored on fret 3 of the two thinnest strings through almost every chord, so the changes are smaller than they look. The busy 16th-note strum is the real work.',
     voice: 'A steady, repetitive melody in a comfortable middle range: great for locking your singing to a strong strumming rhythm.',
     tags: { guitar: ['Anchor fingers', 'Capo', 'Busy strum'], voice: ['Rhythmic phrasing', 'Mid range'] } },
-  { id: 'bleed', vlevel: 'Intermediate', title: 'Bleed', artist: 'The Kid LAROI', year: 2023, key: 'Bbm', capo: 1, bpm: 88, feel: '3/4', pattern: 'waltz', genre: 'Pop rock', colors: ['#2B0A0A', '#8C1C13', '#E8C4A0'],
+  { id: 'bleed', vlevel: 'Intermediate', title: 'Bleed', artist: 'The Kid LAROI', year: 2023, key: 'Bbm', capo: 1, bpm: 88, feel: '3/4', pattern: 'waltz', lineBars: 2, genre: 'Pop rock', colors: ['#2B0A0A', '#8C1C13', '#E8C4A0'],
     sections: [
-      { id: 'intro', name: 'Intro', bars: ['F', 'Am', 'Em', 'F', 'Am', 'Em'] },
-      { id: 'verse', name: 'Verse', bars: ['F', 'Am', 'Em', 'F', 'Am', 'Em', 'F', 'F', 'Am', 'Em', 'F', 'Am'] },
-      { id: 'pre', name: 'Pre-chorus', bars: ['Em', 'F'] },
-      { id: 'chorus', name: 'Chorus', bars: ['F', 'Am', 'Em', 'F', 'Am', 'Em', 'F', 'Am', 'Em', 'F', 'Am', 'Em'] },
-      { id: 'bridge', name: 'Bridge', bars: ['F', 'Am7', 'Em', 'F', 'Am7', 'Em'] },
-      { id: 'outro', name: 'Outro', bars: ['F', 'Am', 'Em', 'F'] }],
+      { id: 'intro', name: 'Intro', bars: ['F', 'F', 'Am', 'Am', 'Em', 'Em'] },
+      { id: 'verse', name: 'Verse', bars: ['F', 'F', 'Am', 'Am', 'Em', 'Em', 'F', 'F', 'Am', 'Am', 'Em', 'Em', 'F', 'F', 'F', 'F', 'Am', 'Am', 'Em', 'Em', 'F', 'F', 'Am', 'Am'] },
+      { id: 'pre', name: 'Pre-chorus', bars: ['Em', 'Em', 'F', 'F'] },
+      { id: 'chorus', name: 'Chorus', bars: ['F', 'F', 'Am', 'Am', 'Em', 'Em', 'F', 'F', 'Am', 'Am', 'Em', 'Em', 'F', 'F', 'Am', 'Am', 'Em', 'Em', 'F', 'F', 'Am', 'Am', 'Em', 'Em'] },
+      { id: 'bridge', name: 'Bridge', bars: ['F', 'F', 'Am7', 'Am7', 'Em', 'Em', 'F', 'F', 'Am7', 'Am7', 'Em', 'Em'] },
+      { id: 'outro', name: 'Outro', bars: ['F', 'F', 'Am', 'Am', 'Em', 'Em', 'F', 'F'] }],
     form: ['intro', 'verse', 'pre', 'chorus', 'verse', 'pre', 'chorus', 'bridge', 'chorus', 'outro'],
-    guitar: 'A pop-rock ballad in waltz time (count 1-2-3), capo 1 so you’re in the record’s key of B♭ minor. The whole song is three chords, F → Am → Em, going round. F is a barre chord. Play Fmaj7 until it’s comfortable (the Easier chords version does this). The bridge softens Am to Am7.',
+    guitar: 'A pop-rock ballad in waltz time (count 1-2-3), capo 1 so you’re in the record’s key of B♭ minor. The whole song is three chords, F → Am → Em, going round, each one lasting two bars (about one sung line). F is a barre chord. Play Fmaj7 until it’s comfortable (the Easier chords version does this). The bridge softens Am to Am7.',
     voice: 'Big, emotional and a little raw, but the verses sit soft and close. Save the push for the chorus, and let the waltz rhythm carry your phrasing rather than rushing the words. Sing it your way: move the capo if the key doesn’t suit you.',
     tags: { guitar: ['3 chords', 'Waltz time (3/4)', 'Capo 1'], voice: ['Soft verses', 'Big chorus'] },
-    sectionNotes: { intro: 'The loop, gently, to set the waltz feel. (If you’re playing with the record, start at the verse if it comes in sooner.)', verse: 'Soft. One strum per bar is plenty at first.', pre: 'Two bars to lift: Em then F, a bit louder.', chorus: 'Full waltz strum, more energy.', bridge: 'Pull back: Am7 is softer than Am. Build over the last bars.', outro: 'Slow down and let the last F ring.' },
+    sectionNotes: { intro: 'The loop, gently, to set the waltz feel. (If you’re playing with the record, start at the verse if it comes in sooner.)', verse: 'Soft. Each chord lasts two bars, so there’s time: one strum per bar is plenty at first.', pre: 'Two bars to lift: Em then F, a bit louder.', chorus: 'Full waltz strum, more energy.', bridge: 'Pull back: Am7 is softer than Am. Build over the last bars.', outro: 'Slow down and let the last F ring.' },
     sectionStrum: {
       intro: { pattern: 'waltz', text: 'Boom, chick-a, chick-a: down on 1, down-up on 2 and 3. Gently.' },
       verse: { pattern: 'waltz', text: 'Light waltz strum, or just one down-strum on beat 1 of each bar.' },
@@ -6305,6 +6305,8 @@ function songArrangements(song) {
 }
 function songChordsRaw(song) { return [...new Set(song.sections.flatMap((s) => s.bars))]; }
 // Beats in a bar: 3 for waltzes (3/4, 6/8 counted in three), otherwise 4.
+// Beats per lyric line for automatic spacing (2 bars a line unless a song says otherwise).
+function lineStep(song) { return (song.lineBars || 2) * songBPB(song); }
 function songBPB(song) { return song && (song.beats || (/^(3\/4|6\/8)$/.test(song.feel || '') ? 3 : 4)) || 4; }
 function songKey(song) {
   if (song.key) { const p = spParse(song.key); return { root: p.root, minor: /^m(?!aj)/.test(p.q) }; } // stated key (sounding)
@@ -10052,7 +10054,7 @@ VIEWS.singalong = (el, params) => {
       const text = $('#lyt', sh).value, L = parseLyrics(text);
       if (!L.length) { lyr = null; const d = Store.data.lyrics || {}; delete d[song.id]; Store.save(); close(); draw(null); return; }
       const old = lyr && lyr.text === text ? lyr.lines : null;
-      saveLyrics(song.id, text, old || autoTime(L, typeof introBeats === 'function' ? introBeats(song) : 0, songBPB(song) === 3 ? 12 : 8)); lyr = lyricsOf(song.id); close(); draw(null);
+      saveLyrics(song.id, text, old || autoTime(L, typeof introBeats === 'function' ? introBeats(song) : 0, lineStep(song))); lyr = lyricsOf(song.id); close(); draw(null);
       Coach.say(`Got ${L.length} lines. I’ve spaced them two bars apart. Tap “Tap to time the words” to make the timing exact, or just press play.`);
     });
   });
@@ -10836,6 +10838,10 @@ function lyricSheetHTML(song) {
   VIEWS.chart = (el, params) => {
     prev(el, params);
     const song = findSong(params.id); if (!song) return;
+    { // lyrics spaced by an older rule get re-spaced (unless you timed them yourself); hand-placed chords are kept
+      const L = lyricsOf(song.id);
+      if (L && !L.synced && L.lines.length > 1 && L.lines[1].at - L.lines[0].at !== lineStep(song)) { const fixed = autoTime(L.lines.map((l) => l.t), introBeats(song), lineStep(song)); L.lines = fixed; Store.save(); }
+    }
     let tab = Store.data.profile.sheetTab || 'lyrics';
     const shapes = $('.ch-shapes', el);
     // top of the page: back to Songs, lessons link
@@ -10854,7 +10860,7 @@ function lyricSheetHTML(song) {
         const text = $('#lyt2', sh).value, lines = parseLyrics(text);
         if (!lines.length) { const d = Store.data.lyrics || {}; delete d[song.id]; Store.save(); close(); return apply(); }
         const old = lyricsOf(song.id), same = old && old.lines.length === lines.length;
-        saveLyrics(song.id, text, same ? lines.map((t, i) => ({ ...old.lines[i], t })) : autoTime(lines, introBeats(song), songBPB(song) === 3 ? 12 : 8));
+        saveLyrics(song.id, text, same ? lines.map((t, i) => ({ ...old.lines[i], t })) : autoTime(lines, introBeats(song), lineStep(song)));
         if (same && old.marks) { lyricsOf(song.id).marks = old.marks; Store.save(); }
         close(); apply();
       });
@@ -10879,7 +10885,7 @@ function lyricSheetHTML(song) {
           t = cleanLyricsPaste(t);
           const lines = parseLyrics(t);
           if (lines.length < 2) { toast('Nothing to paste yet. Copy the lyrics first, then tap Paste again.'); return pasteSheet(); }
-          saveLyrics(song.id, t, autoTime(lines, introBeats(song), songBPB(song) === 3 ? 12 : 8)); apply(); toast(`Added ${lines.length} lines. Tap any word to adjust a chord.`);
+          saveLyrics(song.id, t, autoTime(lines, introBeats(song), lineStep(song))); apply(); toast(`Added ${lines.length} lines. Tap any word to adjust a chord.`);
         })();
         return;
       }
