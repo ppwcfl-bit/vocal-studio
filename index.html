@@ -10712,7 +10712,11 @@ function lineChords(song, L, i, B) {
 }
 function lyricSheetHTML(song) {
   const L = lyricsOf(song.id);
-  if (!L || !L.lines.length) return `<div class="ls-empty"><b>Add the words</b><p>Paste the lyrics once (they stay on this phone) and I’ll put every chord right above the word where it changes.</p><button class="btn primary" data-lpaste>${icon('quote')}Paste the words</button></div>`;
+  if (!L || !L.lines.length) return `<div class="ls-empty"><b>Add the words</b><p>Two taps: find the lyrics, copy them, come back and paste. They stay on this phone, and I’ll put every chord right above the word where it changes.</p>
+    <a class="btn primary big easy-1" href="https://genius.com/search?q=${encodeURIComponent(song.title.replace(/\s*\(.*\)$/, '') + ' ' + song.artist)}" target="_blank" rel="noopener"><span class="en">1</span>Find the lyrics</a>
+    <p class="fine">Opens the song on Genius. Select the lyrics (press and hold, then drag), tap Copy, then come back here.</p>
+    <button class="btn primary big easy-2" data-lclip><span class="en">2</span>Paste them here</button>
+    <button class="link" data-lpaste>Or type or paste them yourself</button></div>`;
   const last = L.lines[L.lines.length - 1].at + 8, B = songBarsFor(song, Math.ceil(last / 4) + 2), heads = lyricHeadings(L.text);
   return `<div class="ls">${L.lines.map((ln, i) => {
     const { list } = lineChords(song, L, i, B), byW = {}; list.forEach((x) => (byW[x.w] = x.c));
@@ -10756,6 +10760,16 @@ function lyricSheetHTML(song) {
       if (b.matches('[data-lessons]')) { e.stopImmediatePropagation(); Engine.stopAll(); return go('track', { id: song.id, lessons: true }); }
       if (b.dataset.lt) { tab = b.dataset.lt; Store.data.profile.sheetTab = tab; Store.save(); return apply(); }
       if (b.matches('[data-lpaste]')) return pasteSheet();
+      if (b.matches('[data-lclip]')) {
+        (async () => {
+          let t = ''; try { t = (await navigator.clipboard.readText()) || ''; } catch (err) { t = ''; }
+          t = t.replace(/\r/g, '').replace(/^\s*\d+\s+Contributors?.*$/gim, '').replace(/^.*Lyrics\s*$/m, (m) => (/\[/.test(m) ? m : '')).replace(/You might also like/gi, '').replace(/\d*Embed\s*$/i, '').trim();
+          const lines = parseLyrics(t);
+          if (lines.length < 2) { toast('Nothing to paste yet. Copy the lyrics first, then tap Paste again.'); return pasteSheet(); }
+          saveLyrics(song.id, t, autoTime(lines, introBeats(song))); apply(); toast(`Added ${lines.length} lines. Tap any word to adjust a chord.`);
+        })();
+        return;
+      }
       if (b.matches('[data-lreset]')) { const L = lyricsOf(song.id); delete L.marks; Store.save(); return apply(); }
       if (b.classList.contains('lw')) {
         const L = lyricsOf(song.id), i = +b.dataset.l, w = +b.dataset.w;
