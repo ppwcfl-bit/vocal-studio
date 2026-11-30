@@ -10680,6 +10680,7 @@ document.addEventListener('click', (e) => {
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
 }
 
+const APP_VERSION = 17;
 // ===================== Song sheet: for players who already know their chords =====================
 // What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
 // String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
@@ -10831,7 +10832,7 @@ function lyricSheetHTML(song) {
     return `${heads[i] ? `<h3 class="ls-h">${esc(heads[i])}</h3>` : ''}<p class="ls-l" data-i="${i}">${words.map((w, k) => `<span class="lw ${byW[k] ? 'has' : ''}" data-l="${i}" data-w="${k}"><i>${byW[k] ? esc(byW[k]) : ''}</i>${esc(w)}</span>`).join(' ')}</p>`;
   }).join('')}</div>
   <p class="fine ls-foot">${L.synced ? 'Chords placed from your timing.' : 'Chords placed by estimate (two bars a line).'} Tap any word to set or change its chord. ${L.synced ? '' : 'For exact placement, tap along once in Play Along (“Tap to time the words”).'}</p>
-  <div class="row ls-tools"><button class="pill sm" data-lpaste>${icon('quote')}Edit words</button>${L.marks && Object.keys(L.marks).length ? '<button class="pill sm" data-lreset>Reset chord placement</button>' : ''}</div>`;
+  <div class="row ls-tools"><button class="pill sm" data-lpaste>${icon('quote')}Edit words</button><button class="pill sm" data-lrespace>Re-space the chords</button></div><p class="fine ver">App version ${APP_VERSION}</p>`;
 }
 {
   const prev = VIEWS.chart;
@@ -10889,6 +10890,7 @@ function lyricSheetHTML(song) {
         })();
         return;
       }
+      if (b.matches('[data-lrespace]')) { const L = lyricsOf(song.id); L.lines = autoTime(L.lines.map((l) => l.t), introBeats(song), lineStep(song)); L.synced = false; delete L.marks; Store.save(); toast('Chords re-spaced: about one per line.'); return apply(); }
       if (b.matches('[data-lreset]')) { const L = lyricsOf(song.id); delete L.marks; Store.save(); return apply(); }
       if (b.classList.contains('lw')) {
         const L = lyricsOf(song.id), i = +b.dataset.l, w = +b.dataset.w;
