@@ -932,6 +932,19 @@ header.lt { display: flex; align-items: center; }
 .ch-t { font-size: 22px; margin: 22px 0 6px; } .ch-road { display: flex; flex-wrap: wrap; gap: 6px; } .ch-road .chip { text-decoration: none; }
 .ch-cta { display: flex; flex-direction: column; gap: 10px; margin: 22px 0 30px; }
 .knowbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--panel); border-radius: 12px; padding: 10px 12px; margin: 6px 0 10px; font-size: 14px; }
+/* lyrics with chords */
+#lstab { margin: 14px 0 6px; }
+.ls-mode .ch-main, .ls-mode .ch-t, .ls-mode .ch-road, .ls-mode .ch-sec, .ls-mode .miy-l, .ls-mode > .ch-cta { display: none; }
+.ls { padding: 6px 2px 0; }
+.ls-h { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 22px 0 4px; }
+.ls-l { margin: 0 0 10px; line-height: 1; font-size: 19px; }
+.lw { display: inline-flex; flex-direction: column; vertical-align: bottom; margin-right: 1px; padding-top: 2px; cursor: pointer; border-radius: 6px; }
+.lw i { font-style: normal; font-weight: 800; font-size: 15px; color: var(--accent); min-height: 19px; line-height: 19px; }
+.lw:active { background: var(--panel); }
+.ls-empty { background: var(--panel); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; margin-top: 10px; } .ls-empty b { font-size: 20px; } .ls-empty p { color: var(--muted); margin: 0; }
+.ls-foot { margin-top: 14px; } .ls-tools { gap: 8px; flex-wrap: wrap; }
+.ch-facts { gap: 6px; margin: 4px 0 10px; } .ch-facts div { padding: 6px 10px; flex-direction: row; align-items: baseline; gap: 6px; flex-wrap: wrap; } .ch-facts b { font-size: 15px; } .ch-facts span { font-size: 11px; }
+.ch-shape svg { width: 54px; height: 64px; }
 </style>
 <div class="app">
   <nav class="tabs" id="tabs" aria-label="Main">
@@ -6023,7 +6036,7 @@ const SONGS = [
       chorus: { pattern: 'folk', text: 'The full folk strum: down, down-up, up-down-up.' },
       outro: { pattern: 'q', text: 'Down-strums, slowing down; last G is a single strum.' } },
     tricks: [
-      { t: 'G → D/F#: walk the bass down', b: 'Play G with middle on string 1 fret 3, index on string 2 fret 2, ring on string 5 fret 3 and pinky on string 6 fret 3. For D/F#: the ring finger stays planted, the pinky slides down to fret 2, and the bass on string 1 steps down from fret 3 to fret 2. That G-to-F# bass walk is what makes this sound acoustic.' },
+      { t: 'G → D/F#: walk the bass down', b: 'Use the four-finger G for this song: middle on string 1 fret 3, index on string 2 fret 2, ring on string 5 fret 3 and pinky on string 6 fret 3. For D/F#: the ring finger stays planted, the pinky slides down to fret 2, and the bass on string 1 steps down from fret 3 to fret 2. That G-to-F# bass walk is what makes this sound acoustic.' },
       { t: 'The hip-hop “chuck” on 2 and 4', b: 'Instead of a normal strum on beats 2 and 4, slap the strings lightly with the side of your strumming hand so they go “chk”. It replaces the snare drum from the original beat. Down-strum on 1 and 3, chuck on 2 and 4.' },
       { t: 'Am7 is easier than Am here', b: 'Am7 is Am with your ring finger lifted (string 4 open), so it’s one finger fewer, and it rings softer under the vocal.' },
       { t: 'Pre-chorus: Em7 instead of G', b: 'Em7 uses the same notes as G plus E in the bass, so the vocal still fits, but it feels like the song is holding its breath before the chorus.' },
@@ -9934,7 +9947,7 @@ VIEWS.singalong = (el, params) => {
       const text = $('#lyt', sh).value, L = parseLyrics(text);
       if (!L.length) { lyr = null; const d = Store.data.lyrics || {}; delete d[song.id]; Store.save(); close(); draw(null); return; }
       const old = lyr && lyr.text === text ? lyr.lines : null;
-      saveLyrics(song.id, text, old || autoTime(L, 0)); lyr = lyricsOf(song.id); close(); draw(null);
+      saveLyrics(song.id, text, old || autoTime(L, typeof introBeats === 'function' ? introBeats(song) : 0)); lyr = lyricsOf(song.id); close(); draw(null);
       Coach.say(`Got ${L.length} lines. I’ve spaced them two bars apart. Tap “Tap to time the words” to make the timing exact, or just press play.`);
     });
   });
@@ -10670,6 +10683,107 @@ function markChordsKnown(song) {
       if (e.target.closest('[data-sheet]')) { e.stopPropagation(); return go('chart', { id: song.id }); }
       if (e.target.closest('[data-know]')) { e.stopPropagation(); markChordsKnown(song); toast('Got it. Skipping the chord basics.'); return go('chart', { id: song.id }); }
     }, true);
+  };
+}
+
+// ---------- Lyrics with chords over the words (the classic chord sheet) ----------
+function introBeats(song) { const f = song.form && song.form.length ? song.form : song.sections.map((s) => s.id); const s = song.sections.find((x) => x.id === f[0]); return s && /intro/i.test(s.id + s.name) ? s.bars.length * 4 : 0; }
+function lyricHeadings(text) {
+  const heads = {}; let idx = 0, pending = null;
+  text.split(/\r?\n/).forEach((raw) => {
+    const s = raw.trim(); if (!s) return;
+    const m = /^\[([^\]]*)\]$/.exec(s) || /^((?:verse|chorus|bridge|intro|outro|pre-chorus|hook|refrain)\s*\d*):?$/i.exec(s);
+    if (m) { pending = m[1]; return; }
+    if (pending) { heads[idx] = pending; pending = null; }
+    idx++;
+  });
+  return heads;
+}
+function lineChords(song, L, i, B) {
+  const ln = L.lines[i], start = ln.at, end = L.lines[i + 1] ? L.lines[i + 1].at : start + 8;
+  if (L.marks && L.marks[i]) return { manual: true, list: L.marks[i] };
+  const words = ln.t.split(/\s+/).filter(Boolean), n = words.length;
+  const at = (beat) => { const bar = B[Math.max(0, Math.floor(beat / 4))]; return bar ? bar.shape : null; };
+  const list = []; let prev = null;
+  const push = (beat) => { const c = at(beat); if (!c || c === prev) return; prev = c; const w = Math.min(n - 1, Math.max(0, Math.round(((beat - start) / Math.max(1, end - start)) * n))); if (list.length && list[list.length - 1].w === w) list[list.length - 1].c = c; else list.push({ w, c }); };
+  push(start);
+  for (let b = Math.ceil(start / 4) * 4; b < end; b += 4) if (b > start) push(b);
+  return { manual: false, list };
+}
+function lyricSheetHTML(song) {
+  const L = lyricsOf(song.id);
+  if (!L || !L.lines.length) return `<div class="ls-empty"><b>Add the words</b><p>Paste the lyrics once (they stay on this phone) and I’ll put every chord right above the word where it changes.</p><button class="btn primary" data-lpaste>${icon('quote')}Paste the words</button></div>`;
+  const last = L.lines[L.lines.length - 1].at + 8, B = songBarsFor(song, Math.ceil(last / 4) + 2), heads = lyricHeadings(L.text);
+  return `<div class="ls">${L.lines.map((ln, i) => {
+    const { list } = lineChords(song, L, i, B), byW = {}; list.forEach((x) => (byW[x.w] = x.c));
+    const words = ln.t.split(/\s+/).filter(Boolean);
+    return `${heads[i] ? `<h3 class="ls-h">${esc(heads[i])}</h3>` : ''}<p class="ls-l">${words.map((w, k) => `<span class="lw ${byW[k] ? 'has' : ''}" data-l="${i}" data-w="${k}"><i>${byW[k] ? esc(byW[k]) : ''}</i>${esc(w)}</span>`).join(' ')}</p>`;
+  }).join('')}</div>
+  <p class="fine ls-foot">${L.synced ? 'Chords placed from your timing.' : 'Chords placed by estimate (two bars a line).'} Tap any word to set or change its chord. ${L.synced ? '' : 'For exact placement, tap along once in Play Along (“Tap to time the words”).'}</p>
+  <div class="row ls-tools"><button class="pill sm" data-lpaste>${icon('quote')}Edit words</button>${L.marks && Object.keys(L.marks).length ? '<button class="pill sm" data-lreset>Reset chord placement</button>' : ''}</div>`;
+}
+{
+  const prev = VIEWS.chart;
+  VIEWS.chart = (el, params) => {
+    prev(el, params);
+    const song = findSong(params.id); if (!song) return;
+    let tab = Store.data.profile.sheetTab || 'lyrics';
+    const shapes = $('.ch-shapes', el);
+    // top of the page: back to Songs, lessons link
+    const back = $('[data-back]', el); if (back) { back.innerHTML = `${icon('back')}Songs`; back.removeAttribute('data-back'); back.dataset.toSongs = '1'; }
+    const h = $('header.lt', el); if (h) h.insertAdjacentHTML('beforeend', `<button class="pill sm" data-lessons>Lessons</button>`);
+    if (shapes) shapes.insertAdjacentHTML('afterend', `<div class="seg" id="lstab"><button data-lt="lyrics" aria-pressed="${tab === 'lyrics'}">Lyrics & chords</button><button data-lt="bars" aria-pressed="${tab === 'bars'}">Bar by bar</button></div><div id="lsbox"></div>`);
+    const apply = () => {
+      el.classList.toggle('ls-mode', tab === 'lyrics');
+      $$('#lstab button', el).forEach((b) => b.setAttribute('aria-pressed', b.dataset.lt === tab));
+      $('#lsbox', el).innerHTML = tab === 'lyrics' ? lyricSheetHTML(song) + `<div class="ch-cta"><button class="btn primary big" data-whole>${icon('play')}Play along</button></div>` : '';
+    };
+    apply();
+    const pasteSheet = () => { const L = lyricsOf(song.id); sheet(`<h3>The words</h3><p class="muted" style="font-size:14px">Paste the lyrics, one sung line per line. Labels like [Verse] or [Chorus] become headings. They stay on this phone.</p><textarea id="lyt2" style="min-height:260px">${esc((L && L.text) || '')}</textarea><div class="row"><button class="btn ghost" data-x>Cancel</button><button class="btn primary" data-ok style="flex:1">Save</button></div>`, (sh, close) => {
+      $('[data-x]', sh).addEventListener('click', close);
+      $('[data-ok]', sh).addEventListener('click', () => {
+        const text = $('#lyt2', sh).value, lines = parseLyrics(text);
+        if (!lines.length) { const d = Store.data.lyrics || {}; delete d[song.id]; Store.save(); close(); return apply(); }
+        const old = lyricsOf(song.id), same = old && old.lines.length === lines.length;
+        saveLyrics(song.id, text, same ? lines.map((t, i) => ({ ...old.lines[i], t })) : autoTime(lines, introBeats(song)));
+        if (same && old.marks) { lyricsOf(song.id).marks = old.marks; Store.save(); }
+        close(); apply();
+      });
+    }); };
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('button, .lw'); if (!b) return;
+      if (b.dataset.toSongs) { e.stopImmediatePropagation(); Engine.stopAll(); return go('songs'); }
+      if (b.matches('[data-lessons]')) { e.stopImmediatePropagation(); Engine.stopAll(); return go('track', { id: song.id, lessons: true }); }
+      if (b.dataset.lt) { tab = b.dataset.lt; Store.data.profile.sheetTab = tab; Store.save(); return apply(); }
+      if (b.matches('[data-lpaste]')) return pasteSheet();
+      if (b.matches('[data-lreset]')) { const L = lyricsOf(song.id); delete L.marks; Store.save(); return apply(); }
+      if (b.classList.contains('lw')) {
+        const L = lyricsOf(song.id), i = +b.dataset.l, w = +b.dataset.w;
+        const opts = [...new Set(song.sections.flatMap((s) => s.bars).map((c) => arrOf(song).map[c] || c))];
+        const last = L.lines[L.lines.length - 1].at + 8, B = songBarsFor(song, Math.ceil(last / 4) + 2);
+        const cur = lineChords(song, L, i, B).list, here = (cur.find((x) => x.w === w) || {}).c;
+        sheet(`<h3>Chord on “${esc(L.lines[i].t.split(/\s+/)[w] || '')}”</h3><div class="bd-pick">${opts.map((c) => `<button class="pill sm ${c === here ? 'on' : ''}" data-pc="${esc(c)}">${esc(c)}</button>`).join('')}<button class="pill sm" data-pc="">No chord here</button></div><button class="btn ghost" data-x>Cancel</button>`, (sh, close) => {
+          $('[data-x]', sh).addEventListener('click', close);
+          sh.addEventListener('click', (ev) => {
+            const p = ev.target.closest('[data-pc]'); if (!p) return;
+            L.marks = L.marks || {}; let list = cur.filter((x) => x.w !== w); if (p.dataset.pc) list.push({ w, c: p.dataset.pc }); list.sort((a, b2) => a.w - b2.w);
+            L.marks[i] = list; Store.save(); close(); apply();
+            if (p.dataset.pc) { AudioUnlock.run(); Engine.ensure().then(() => spPlayChord(p.dataset.pc, arrOf(song).capo, Engine.ctx.currentTime + 0.05, 1.4)); }
+          });
+        });
+      }
+    }, true);
+  };
+}
+// Opening a song goes straight to its sheet; lessons are one tap away.
+{
+  const prevT = VIEWS.track;
+  VIEWS.track = (el, params) => {
+    if (!params.lessons && !params.intro && findSong(params.id)) { setTimeout(() => go('chart', { id: params.id }), 0); return; }
+    prevT(el, params);
+    const s = findSong(params.id); const top = el.querySelector('.albumhead, header');
+    if (s && top && !$('[data-sheet2]', el)) top.insertAdjacentHTML('beforebegin', `<button class="btn ghost small hub-back" data-sheet2>${icon('back')}Song sheet</button>`);
+    $('[data-sheet2]', el) && $('[data-sheet2]', el).addEventListener('click', (e) => { e.stopPropagation(); go('chart', { id: params.id }); });
   };
 }
 
