@@ -6040,6 +6040,34 @@ const SONGS = [
     guitar: 'Ring and pinky stay anchored on fret 3 of the two thinnest strings through almost every chord, so the changes are smaller than they look. The busy 16th-note strum is the real work.',
     voice: 'A steady, repetitive melody in a comfortable middle range: great for locking your singing to a strong strumming rhythm.',
     tags: { guitar: ['Anchor fingers', 'Capo', 'Busy strum'], voice: ['Rhythmic phrasing', 'Mid range'] } },
+  { id: 'i-got-to-live', vlevel: 'Intermediate', title: 'I Got to Live', artist: 'Sam Fischer', year: 2020, key: 'C', capo: 0, bpm: 102, feel: '3/4', pattern: 'waltz', lineBars: 2, genre: 'Pop ballad', colors: ['#12263A', '#E07A5F', '#F4F1DE'],
+    sections: [
+      { id: 'intro', name: 'Intro', bars: ['F', 'C', 'Am', 'G'] },
+      { id: 'verse', name: 'Verse', bars: ['F', 'C', 'Am', 'G', 'F', 'C', 'Am', 'E'] },
+      { id: 'pre', name: 'Pre-chorus', bars: ['F', 'C', 'Am', 'G', 'F', 'C', 'Am', 'E'] },
+      { id: 'chorus', name: 'Chorus', bars: ['F', 'C', 'Am', 'E', 'F', 'C', 'Am', 'E', 'F', 'Am', 'C', 'G', 'F', 'C', 'Am', 'G'] },
+      { id: 'inter', name: 'Interlude', bars: ['C', 'Am', 'G', 'G'] },
+      { id: 'bridge', name: 'Bridge', bars: ['C', 'Am', 'G', 'E', 'F', 'C', 'Am', 'G', 'E', 'F'] },
+      { id: 'outro', name: 'Outro', bars: ['C', 'Am', 'G', 'G', 'F', 'C', 'Am', 'G', 'C', 'C'] }],
+    form: ['intro', 'verse', 'pre', 'chorus', 'inter', 'verse', 'pre', 'chorus', 'bridge', 'chorus', 'outro'],
+    guitar: 'A heartfelt ballad in C with a lilting three-beat feel (count 1-2-3, two chords per sung line). No capo. Four everyday chords, F, C, Am and G, plus E, the one “surprise” chord that pulls back to Am and gives the song its ache. F is a barre chord. Play Fmaj7 until it’s comfortable (the Easier chords version does this).',
+    voice: 'Starts intimate and builds to a big, open chorus. Keep the verses conversational and save the full voice for the chorus and the bridge. Sing it your way: add a capo to lift the key if it sits low for you.',
+    tags: { guitar: ['5 chords', 'Three-beat feel', 'E → Am pull'], voice: ['Builds to a big chorus', 'Conversational verses'] },
+    sectionNotes: { intro: 'Fingerpicked and gentle: one chord per bar.', verse: 'Quiet, two chords per sung line. The E at the end of the verse leads you on.', pre: 'Same chords, a bit more energy each bar.', chorus: 'Full and open: strum it.', inter: 'Settle back down for a moment.', bridge: 'Builds: the E → F moves are the emotional peak.', outro: 'Bring it down and finish on C, let it ring.' },
+    sectionStrum: {
+      intro: { pattern: 'q', text: 'Fingerpick each bar: bass note on 1, then strings 3, 4, 5 (thick to thin) on 2 and 3.' },
+      verse: { pattern: 'q', text: 'Keep fingerpicking, or one soft strum per beat.' },
+      pre: { pattern: 'waltz', text: 'Light waltz strum, building.' },
+      chorus: { pattern: 'waltz', text: 'Full strum: big on 1, down-up on 2 and 3.' },
+      inter: { pattern: 'q', text: 'Back to picking or soft strums.' },
+      bridge: { pattern: 'waltz', text: 'Build from soft to full.' },
+      outro: { pattern: 'q', text: 'Slowing down; the last C is one strum, let it ring.' } },
+    tricks: [
+      { t: 'C → Am: only one finger moves', b: 'From C, keep your index (string 5, fret 1) and middle (string 3, fret 2) where they are and move just your ring finger from string 2, fret 3 to string 4, fret 2. That’s Am.' },
+      { t: 'Am → E: same shape, one string thicker', b: 'Am and E are the same finger shape. Move the whole thing over one string toward the ceiling: middle to string 2, ring to string 3 (both fret 2), index to string 4, fret 1. That E (major, not Em) is the chord that pulls you back home to Am.' },
+      { t: 'Count in threes', b: 'The song has a lilting three-beat feel: count “1-2-3, 1-2-3”, one chord per bar, two chords per sung line.' },
+      { t: 'F too hard? Fmaj7', b: 'Fmaj7 (strings 3, 4, 5 at frets 3, 2, 1, string 6 open) keeps the sound and drops the barre. Tap Easier chords at the top and it’s swapped in everywhere.' },
+      { t: 'Fingerpick the intro', b: 'Thumb plays the chord’s bass note on beat 1, then your fingers pick strings 3, 4 and 5 across beats 2 and 3. It’s gentle and lets the chorus feel huge when you start strumming.' }] },
   { id: 'bleed', vlevel: 'Intermediate', title: 'Bleed', artist: 'The Kid LAROI', year: 2023, key: 'Bbm', capo: 1, bpm: 88, feel: '3/4', pattern: 'waltz', lineBars: 2, genre: 'Pop rock', colors: ['#2B0A0A', '#8C1C13', '#E8C4A0'],
     sections: [
       { id: 'intro', name: 'Intro', bars: ['F', 'F', 'Am', 'Am', 'Em', 'Em'] },
@@ -10680,7 +10708,7 @@ document.addEventListener('click', (e) => {
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
 }
 
-const APP_VERSION = 17;
+const APP_VERSION = 18;
 // ===================== Song sheet: for players who already know their chords =====================
 // What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
 // String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
