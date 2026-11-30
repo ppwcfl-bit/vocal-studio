@@ -5666,7 +5666,11 @@ const SP_SHAPE_KEYS = ['G', 'C', 'D', 'A', 'E'];
 const SP_SPELL = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
 const SP_SPELL_UI = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 function spParse(name) { const p = gtrParseName(name); return { root: p.root, q: p.type }; }
-function spTransposeName(name, semis, ui) { const p = spParse(name); return (ui ? SP_SPELL_UI : SP_SPELL)[(p.root + semis + 120) % 12] + p.q; }
+function spTransposeName(name, semis, ui) {
+  const sl = String(name).split('/');
+  if (sl.length === 2 && /^[A-G]/.test(sl[1])) return spTransposeName(sl[0], semis, ui) + '/' + spTransposeName(sl[1], semis, ui);
+  const p = spParse(name); return (ui ? SP_SPELL_UI : SP_SPELL)[(p.root + semis + 120) % 12] + p.q;
+}
 function spNumber(name, keyRoot) {
   const p = spParse(name), iv = (p.root - keyRoot + 12) % 12;
   const base = { 0: 'I', 2: 'II', 4: 'III', 5: 'IV', 7: 'V', 9: 'VI', 10: '♭VII' }[iv] || '?';
@@ -5959,6 +5963,7 @@ The app can't see the hands and the voice/guitar separation is approximate. Give
   { name: 'F#m', frets: [2, 4, 4, 2, 2, 2], fingers: [1, 3, 4, 1, 1, 1], barre: 2, group: 'Barre chords', tip: 'The Em shape barred at fret 2. Index flat across all six strings, ring and pinky on fret 4.' },
   { name: 'F#m7', frets: [2, -1, 2, 2, 2, 0], fingers: [1, 0, 2, 3, 4, 0], group: 'Colour chords', tip: 'An easier stand-in for F#m: thumb or index on string 1, mute string 2 with the same finger, three fingers on fret 2.', easyFor: 'F#m' },
   { name: 'Bm7', frets: [-1, 2, 0, 2, 0, 2], fingers: [0, 1, 0, 2, 0, 3], group: 'Colour chords', tip: 'An easy stand-in for the Bm barre chord: three fingers on fret 2, two open strings.', easyFor: 'Bm' },
+  { name: 'D/F#', frets: [2, 0, 0, 2, 3, 2], fingers: [1, 0, 0, 2, 4, 3], group: 'Colour chords', tip: 'A D chord with F# in the bass: index (or thumb) on string 1 fret 2, then middle on string 4 fret 2, pinky on string 5 fret 3, ring on string 6 fret 2. Too hard for now? Play a plain D.', detectAs: 'D', easyFor: 'D' },
   { name: 'Cadd9', frets: [-1, 3, 2, 0, 3, 3], fingers: [0, 2, 1, 0, 3, 4], group: 'Colour chords', tip: 'Ring and pinky stay on fret 3 of strings 5 and 6; middle and index form the C bass.', detectAs: 'C' },
   { name: 'A7sus4', frets: [-1, 0, 2, 0, 3, 3], fingers: [0, 0, 1, 0, 3, 4], group: 'Colour chords', tip: 'Ring and pinky on fret 3 of strings 5 and 6, index on string 3 fret 2.', detectAs: 'Asus4' },
 ].forEach((c) => { if (!CHORD[c.name]) { GTR_CHORDS.push(c); CHORD[c.name] = c; } });
@@ -5983,6 +5988,17 @@ const SONGS = [
     guitar: 'Ring and pinky stay anchored on fret 3 of the two thinnest strings through almost every chord, so the changes are smaller than they look. The busy 16th-note strum is the real work.',
     voice: 'A steady, repetitive melody in a comfortable middle range: great for locking your singing to a strong strumming rhythm.',
     tags: { guitar: ['Anchor fingers', 'Capo', 'Busy strum'], voice: ['Rhythmic phrasing', 'Mid range'] } },
+  { id: 'more-than-friends', vlevel: 'Beginner', title: 'More Than Friends (Acoustic)', artist: '24kGoldn', capo: 0, bpm: 76, feel: '4/4', pattern: 'folk', genre: 'Hip-hop', colors: ['#1B1B3A', '#6D2E46', '#E8A87C'],
+    sections: [
+      { id: 'intro', name: 'Intro (soft)', bars: ['G', 'D/F#', 'Am7', 'D'] },
+      { id: 'verse', name: 'Verse (sparse)', bars: ['G', 'D/F#', 'Am7', 'D', 'G', 'D/F#', 'Am7', 'D'] },
+      { id: 'pre', name: 'Pre-chorus (build)', bars: ['Em7', 'D/F#', 'Am7', 'D'] },
+      { id: 'chorus', name: 'Chorus (full)', bars: ['G', 'D/F#', 'Am7', 'D', 'G', 'D/F#', 'Am7', 'D'] },
+      { id: 'outro', name: 'Outro (slow down)', bars: ['Cadd9', 'D', 'G', 'G'] }],
+    form: ['intro', 'verse', 'pre', 'chorus', 'verse', 'pre', 'chorus', 'outro'],
+    guitar: 'An acoustic arrangement written for you. The record is a hip-hop track built on one loop in G (G – D/F# – Am – D); this version slows it to 76 BPM and gives each section its own energy. Verse: one down-strum per bar and let it ring so the rap has room. Pre-chorus: Em7 swaps in for G (same notes underneath, softer colour). Chorus: the full folk strum. D/F# is just a D with your index (or thumb) on fret 2 of string 1 – play a plain D until it’s comfortable.',
+    voice: 'Rap over an acoustic groove: keep the words in the pocket by locking your phrases to the strum on beats 2 and 4, and breathe at the end of each 4-bar loop. Sing the hook a little softer than the record; the space is what makes the acoustic version feel intimate.',
+    tags: { guitar: ['One loop, 4 chords', 'Dynamics by section', 'D/F# bass walk'], voice: ['Rap in the pocket', 'Soft hook'] } },
   { id: 'let-it-be', vlevel: 'Beginner', title: 'Let It Be', artist: 'The Beatles', year: 1970, capo: 0, bpm: 72, feel: '4/4', pattern: 'q', genre: 'Rock', colors: ['#2B2D42', '#8D99AE', '#EDF2F4'],
     sections: [
       { id: 'verse', name: 'Verse', bars: ['C', 'G', 'Am', 'F', 'C', 'G', 'F', 'C'] },
@@ -6126,7 +6142,7 @@ function songDifficulty(song, arr) {
   return { level, score, why, shapes, changesPerMin: Math.round(perMin) };
 }
 // Arrangements: the original shapes, an easier-chords version, and capo alternatives that avoid barre chords.
-const EASY_SUB = { F: 'Fmaj7', Bm: 'Bm7', 'F#m': 'F#m7', Cadd9: 'C', A7sus4: 'A7', Dsus4: 'D' };
+const EASY_SUB = { 'D/F#': 'D', F: 'Fmaj7', Bm: 'Bm7', 'F#m': 'F#m7', Cadd9: 'C', A7sus4: 'A7', Dsus4: 'D' };
 function songArrangements(song) {
   const ident = Object.fromEntries(songChordsRaw(song).map((c) => [c, c]));
   const out = [{ id: 'original', name: 'Original', capo: song.capo || 0, map: ident, pattern: song.pattern, note: 'The chords as commonly played on the record.' }];
