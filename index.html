@@ -965,6 +965,7 @@ header.lt { display: flex; align-items: center; }
 .pa-on .ls-l.now .lw i { color: var(--accent); }
 .pa-now { position: fixed; top: max(8px, env(safe-area-inset-top)); left: 12px; right: 12px; max-width: 696px; margin: 0 auto; }
 .pa-on .ch-facts, .pa-on #arrs, .pa-on .ch-shapes, .pa-on #lstab { opacity: .35; }
+.lfind { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; } .lfind .grow { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); background: var(--panel); border-radius: 12px; padding: 12px 14px; } .lfind .grow span { flex: 1; display: flex; flex-direction: column; } .lfind small { color: var(--muted); font-size: 13px; } .lfind svg { width: 16px; height: 16px; }
 </style>
 <div class="app">
   <nav class="tabs" id="tabs" aria-label="Main">
@@ -10787,8 +10788,8 @@ function lineChords(song, L, i, B) {
 function lyricSheetHTML(song) {
   const L = lyricsOf(song.id);
   if (!L || !L.lines.length) return `<div class="ls-empty"><b>Add the words</b><p>Two taps: find the lyrics, copy them, come back and paste. They stay on this phone, and I’ll put every chord right above the word where it changes.</p>
-    <a class="btn primary big easy-1" href="https://genius.com/search?q=${encodeURIComponent(song.title.replace(/\s*\(.*\)$/, '') + ' ' + song.artist)}" target="_blank" rel="noopener"><span class="en">1</span>Find the lyrics</a>
-    <p class="fine">Opens the song on Genius. Select the lyrics (press and hold, then drag), tap Copy, then come back here.</p>
+    <button class="btn primary big easy-1" data-lfind><span class="en">1</span>Find the lyrics</button>
+    <p class="fine">Pick a site, select the lyrics (press and hold, then drag), tap Copy, then come back here.</p>
     <button class="btn primary big easy-2" data-lclip><span class="en">2</span>Paste them here</button>
     <button class="link" data-lpaste>Or type or paste them yourself</button></div>`;
   const last = L.lines[L.lines.length - 1].at + 8, B = songBarsFor(song, Math.ceil(last / 4) + 2), heads = lyricHeadings(L.text);
@@ -10834,10 +10835,18 @@ function lyricSheetHTML(song) {
       if (b.matches('[data-lessons]')) { e.stopImmediatePropagation(); Engine.stopAll(); return go('track', { id: song.id, lessons: true }); }
       if (b.dataset.lt) { tab = b.dataset.lt; Store.data.profile.sheetTab = tab; Store.save(); return apply(); }
       if (b.matches('[data-lpaste]')) return pasteSheet();
+      if (b.matches('[data-lfind]')) {
+        const q = encodeURIComponent(song.title.replace(/\s*\(.*\)$/, '') + ' ' + song.artist);
+        return sheet(`<h3>Where to copy the words</h3><div class="lfind">
+          <a class="grow" href="https://www.google.com/search?q=${q}+lyrics" target="_blank" rel="noopener"><span><b>Google</b><small>Cleanest: the lyrics box at the top of the results, no ads in between</small></span>${icon('chev')}</a>
+          <a class="grow" href="https://www.musixmatch.com/search?query=${q}" target="_blank" rel="noopener"><span><b>Musixmatch</b><small>The lyrics service behind Spotify</small></span>${icon('chev')}</a>
+          <a class="grow" href="https://genius.com/search?q=${q}" target="_blank" rel="noopener"><span><b>Genius</b><small>Has every song; I clean up the ads when you paste</small></span>${icon('chev')}</a></div>
+          <p class="fine">On Google, tap the lyrics box’s “More” or “Show more” first so you copy every line.</p><button class="btn ghost" data-x>Close</button>`, (sh, close) => { $('[data-x]', sh).addEventListener('click', close); sh.addEventListener('click', (ev) => { if (ev.target.closest('a')) setTimeout(close, 300); }); });
+      }
       if (b.matches('[data-lclip]')) {
         (async () => {
           let t = ''; try { t = (await navigator.clipboard.readText()) || ''; } catch (err) { t = ''; }
-          t = t.replace(/\r/g, '').replace(/^\s*\d+\s+Contributors?.*$/gim, '').replace(/^.*Lyrics\s*$/m, (m) => (/\[/.test(m) ? m : '')).replace(/You might also like/gi, '').replace(/\d*Embed\s*$/i, '').trim();
+          t = cleanLyricsPaste(t);
           const lines = parseLyrics(t);
           if (lines.length < 2) { toast('Nothing to paste yet. Copy the lyrics first, then tap Paste again.'); return pasteSheet(); }
           saveLyrics(song.id, t, autoTime(lines, introBeats(song))); apply(); toast(`Added ${lines.length} lines. Tap any word to adjust a chord.`);
@@ -10972,6 +10981,15 @@ function chordHowSheet(name, capo) {
     });
     onCleanup(() => { stop(); });
   };
+}
+
+// Copying lyrics off a web page drags in ads, buttons and credits. Keep only lines that look like sung words.
+function cleanLyricsPaste(raw) {
+  const junk = /^(advertisement|advert|sponsored|ad|report( an?)? (ad|problem)|translations?|embed|\d*embed|you might also like|see .* live|get tickets.*|read more|show (more|less)|more|share|copy|written by.*|source:.*|songwriters?:.*|lyrics (provided|licensed) by.*|powered by.*|musixmatch|genius|google|\d+\s+contributors?.*|.*\blyrics$|translate|listen on .*|play on .*|official (video|audio).*|album:.*|released:.*|artist:.*|genres?:.*)$/i;
+  return String(raw).replace(/\r/g, '').split('\n').map((l) => l.replace(/ /g, ' ').trim())
+    .filter((l) => !junk.test(l) && !/https?:\/\/|www\.|\.com\b|©|℗/i.test(l) && l.length <= 140)
+    .map((l) => l.replace(/\d*Embed$/i, '').trim())
+    .join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
 // boot last, after every view is defined
