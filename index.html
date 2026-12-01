@@ -6014,6 +6014,8 @@ The app can't see the hands and the voice/guitar separation is approximate. Give
   { name: 'F#m', frets: [2, 4, 4, 2, 2, 2], fingers: [1, 3, 4, 1, 1, 1], barre: 2, group: 'Barre chords', tip: 'The Em shape barred at fret 2. Index flat across all six strings, ring and pinky on fret 4.' },
   { name: 'F#m7', frets: [2, -1, 2, 2, 2, 0], fingers: [1, 0, 2, 3, 4, 0], group: 'Colour chords', tip: 'An easier stand-in for F#m: thumb or index on string 1, mute string 2 with the same finger, three fingers on fret 2.', easyFor: 'F#m' },
   { name: 'Bm7', frets: [-1, 2, 0, 2, 0, 2], fingers: [0, 1, 0, 2, 0, 3], group: 'Colour chords', tip: 'An easy stand-in for the Bm barre chord: three fingers on fret 2, two open strings.', easyFor: 'Bm' },
+  { name: 'F#', frets: [-1, -1, 4, 3, 2, 2], fingers: [0, 0, 3, 2, 1, 1], group: 'Colour chords', tip: 'A small F# with no full barre: index flat across strings 5 and 6 at fret 2, middle on string 4 fret 3, ring on string 3 fret 4. Strum only strings 3 to 6.' },
+  { name: 'F#7', frets: [-1, -1, 4, 3, 2, 0], fingers: [0, 0, 3, 2, 1, 0], group: 'Colour chords', tip: 'The easy F#: ring on string 3 fret 4, middle on string 4 fret 3, index on string 5 fret 2, string 6 open. Strum strings 3 to 6.' },
   { name: 'Bb', frets: [-1, -1, 3, 3, 3, -1], fingers: [0, 0, 3, 3, 3, 0], group: 'Colour chords', tip: 'A three-string B♭: lay your ring finger flat across strings 3, 4 and 5 at fret 3 and only strum those strings. No barre needed.' },
   { name: 'D/F#', frets: [2, 0, 0, 2, 3, 2], fingers: [1, 0, 0, 2, 3, 4], group: 'Colour chords', tip: 'A D chord with F# in the bass: index on string 1 fret 2, middle on string 4 fret 2, ring on string 5 fret 3, pinky on string 6 fret 2. Too hard for now? Play a plain D.', detectAs: 'D', easyFor: 'D' },
   { name: 'Cadd9', frets: [-1, 3, 2, 0, 3, 3], fingers: [0, 2, 1, 0, 3, 4], group: 'Colour chords', tip: 'Ring and pinky stay on fret 3 of strings 5 and 6; middle and index form the C bass.', detectAs: 'C' },
@@ -6040,6 +6042,30 @@ const SONGS = [
     guitar: 'Ring and pinky stay anchored on fret 3 of the two thinnest strings through almost every chord, so the changes are smaller than they look. The busy 16th-note strum is the real work.',
     voice: 'A steady, repetitive melody in a comfortable middle range: great for locking your singing to a strong strumming rhythm.',
     tags: { guitar: ['Anchor fingers', 'Capo', 'Busy strum'], voice: ['Rhythmic phrasing', 'Mid range'] } },
+  { id: 'slow-dancing-in-the-dark', vlevel: 'Intermediate', title: 'Slow Dancing in the Dark', artist: 'Joji', year: 2018, key: 'Eb', capo: 1, bpm: 89, feel: '4/4', pattern: 'folk', lineBars: 2, genre: 'R&B', colors: ['#0A0A14', '#3B2A5C', '#C77DFF'],
+    sections: [
+      { id: 'intro', name: 'Intro', bars: ['D', 'Bm', 'Em', 'F#'] },
+      { id: 'verse', name: 'Verse', bars: ['D', 'Bm', 'Em', 'F#', 'D', 'Bm', 'Em', 'F#'] },
+      { id: 'pre', name: 'Pre-chorus', bars: ['D', 'Bm', 'Em', 'F#'] },
+      { id: 'chorus', name: 'Chorus', bars: ['D', 'G', 'D', 'G', 'D', 'Bm', 'D', 'G'] },
+      { id: 'outro', name: 'Outro', bars: ['D', 'G', 'D', 'Bm', 'Em', 'F#', 'D', 'D'] }],
+    form: ['intro', 'verse', 'pre', 'chorus', 'verse', 'pre', 'chorus', 'outro'],
+    guitar: 'Capo 1 with D-family shapes puts you in the record’s key of E♭. Verses and pre-chorus go round D → Bm → Em → F#. The chorus rocks between D and G (with a Bm). F# is major here, not F#m: that bright F# is what makes the loop feel like it’s leaning back to D. Bm is a barre: the Easier chords version uses Bm7, and F#7 for F#.',
+    voice: 'Soft and breathy in the verses, rising into a big, aching chorus. Let the high chorus notes break a little rather than pushing them. Sing it your way: move the capo if the chorus sits too high.',
+    tags: { guitar: ['4-chord loop', 'Capo 1', 'D ↔ G chorus'], voice: ['Breathy verses', 'Big high chorus'] },
+    sectionNotes: { intro: 'Soft. Let the chords ring, one per bar.', verse: 'Quiet and spacious: one chord per bar, two per sung line.', pre: 'Same loop, building. On the record everything cuts out for a beat after the F# before the chorus: stop and mute the strings with your palm.', chorus: 'Open up: D and G back and forth, full strum.', outro: 'Bring it down; end on D and let it ring.' },
+    sectionStrum: {
+      intro: { pattern: 'q', text: 'One soft down-strum per beat, or pick the chords slowly.' },
+      verse: { pattern: 'q', text: 'Soft down-strums on each beat, letting each chord ring.' },
+      pre: { pattern: 'e', text: 'Eighth notes, getting louder; then stop dead after the F#.' },
+      chorus: { pattern: 'folk', text: 'Full folk strum: down, down-up, up-down-up.' },
+      outro: { pattern: 'q', text: 'Back to soft strums, slowing; last D is one strum.' } },
+    tricks: [
+      { t: 'F# (major), the small way', b: 'Index flat across strings 5 and 6 at fret 2, middle on string 4 fret 3, ring on string 3 fret 4, and strum only strings 3 to 6. No full barre. Even easier: F#7 is the same with string 6 open.' },
+      { t: 'The stop before the chorus', b: 'On the record the music drops out for a moment after the pre-chorus F#. Strum F#, then lay your palm across the strings to kill the sound, wait a beat, and come in big on the D.' },
+      { t: 'D ↔ G in the chorus: keep your ring finger', b: 'If you play G with your ring finger on string 5, fret 3 (and pinky on string 6, fret 3), your ring finger can stay planted between D and G: D has it on string 5, fret 3 too. Only the other fingers move.' },
+      { t: 'Bm without the barre', b: 'Use Bm7: fret 2 on strings 2, 4 and 6, with strings 3 and 5 open and string 1 not played. Or tap Easier chords at the top and it’s swapped in everywhere.' },
+      { t: 'Want the record’s dreamy sound?', b: 'Swap in the jazzier versions: Dmaj7 for D (index flat across strings 4, 5, 6 at fret 2), Gmaj7 for G (your G, but string 6 at fret 2 instead of 3) and Em7 for Em. Same changes, softer colour.' }] },
   { id: 'i-got-to-live', vlevel: 'Intermediate', title: 'I Got to Live', artist: 'Sam Fischer', year: 2020, key: 'C', capo: 0, bpm: 102, feel: '3/4', pattern: 'waltz', lineBars: 2, genre: 'Pop ballad', colors: ['#12263A', '#E07A5F', '#F4F1DE'],
     sections: [
       { id: 'intro', name: 'Intro', bars: ['F', 'C', 'Am', 'G'] },
@@ -6313,7 +6339,7 @@ function songDifficulty(song, arr) {
   return { level, score, why, shapes, changesPerMin: Math.round(perMin) };
 }
 // Arrangements: the original shapes, an easier-chords version, and capo alternatives that avoid barre chords.
-const EASY_SUB = { 'D/F#': 'D', F: 'Fmaj7', Bm: 'Bm7', 'F#m': 'F#m7', Cadd9: 'C', A7sus4: 'A7', Dsus4: 'D' };
+const EASY_SUB = { 'F#': 'F#7', 'D/F#': 'D', F: 'Fmaj7', Bm: 'Bm7', 'F#m': 'F#m7', Cadd9: 'C', A7sus4: 'A7', Dsus4: 'D' };
 function songArrangements(song) {
   const ident = Object.fromEntries(songChordsRaw(song).map((c) => [c, c]));
   const out = [{ id: 'original', name: 'Original', capo: song.capo || 0, map: ident, pattern: song.pattern, note: 'The chords as commonly played on the record.' }];
@@ -10708,7 +10734,7 @@ document.addEventListener('click', (e) => {
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
 }
 
-const APP_VERSION = 18;
+const APP_VERSION = 19;
 // ===================== Song sheet: for players who already know their chords =====================
 // What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
 // String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
