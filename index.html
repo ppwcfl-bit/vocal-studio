@@ -6196,14 +6196,32 @@ const SONGS = [
       { t: 'Am7 is easier than Am here', b: 'Am7 is Am with your ring finger lifted (string 4 open), so it’s one finger fewer, and it rings softer under the vocal.' },
       { t: 'Pre-chorus: Em7 instead of G', b: 'Em7 uses the same notes as G plus E in the bass, so the vocal still fits, but it feels like the song is holding its breath before the chorus.' },
       { t: 'Let the rap lead the tempo', b: 'If the words feel rushed, slow the tempo slider down. The arrangement is yours to fit the flow.' }] },
-  { id: 'let-it-be', vlevel: 'Beginner', title: 'Let It Be', artist: 'The Beatles', year: 1970, capo: 0, bpm: 72, feel: '4/4', pattern: 'q', genre: 'Rock', colors: ['#2B2D42', '#8D99AE', '#EDF2F4'],
+  { id: 'let-it-be', vlevel: 'Beginner', title: 'Let It Be', artist: 'The Beatles', year: 1970, key: 'C', capo: 0, bpm: 72, feel: '4/4', pattern: 'q', lineBars: 2, genre: 'Rock', colors: ['#2B2D42', '#8D99AE', '#EDF2F4'],
     sections: [
-      { id: 'verse', name: 'Verse', bars: ['C', 'G', 'Am', 'F', 'C', 'G', 'F', 'C'] },
-      { id: 'chorus', name: 'Chorus', bars: ['Am', 'G', 'F', 'C', 'C', 'G', 'F', 'C'] }],
-    form: ['verse', 'chorus'],
-    guitar: 'The I–V–vi–IV family of chords in C. The F barre is the only real obstacle; Fmaj7 gets you playing today.',
-    voice: 'Smooth, connected lines in a gentle middle range. A good song for legato and breath placement.',
-    tags: { guitar: ['I–V–vi–IV', 'F chord'], voice: ['Legato', 'Breath control'] } },
+      { id: 'intro', name: 'Intro', bars: ['C', 'G', 'Am', 'F', 'C', 'G', 'F', 'C'] },
+      { id: 'verse', name: 'Verse', bars: ['C', 'G', 'Am', 'F', 'C', 'G', 'F', 'C', 'C', 'G', 'Am', 'F', 'C', 'G', 'F', 'C'] },
+      { id: 'chorus', name: 'Chorus', bars: ['Am', 'G', 'F', 'C', 'C', 'G', 'F', 'C'] },
+      { id: 'break', name: 'Instrumental break', bars: ['F', 'C', 'Dm', 'C', 'Bb', 'F', 'G', 'C'] },
+      { id: 'solo', name: 'Guitar solo', bars: ['C', 'G', 'Am', 'F', 'C', 'G', 'F', 'C'] },
+      { id: 'outro', name: 'Outro', bars: ['F', 'C', 'Dm', 'C', 'Bb', 'F', 'G', 'C'] }],
+    form: ['intro', 'verse', 'chorus', 'verse', 'chorus', 'chorus', 'break', 'solo', 'chorus', 'verse', 'chorus', 'chorus', 'outro'],
+    guitar: 'Key of C, no capo, steady and simple like the piano on the record. Verses go C → G → Am → F, then C → G → F → C. The chorus starts on Am. The break and the outro add Dm and a B♭ for that big, hymn-like ending. F is a barre: the Easier chords version swaps in Fmaj7.',
+    voice: 'Smooth, connected lines in a gentle middle range. A good song for legato and breath placement: breathe at the end of each two-bar line, not in the middle.',
+    tags: { guitar: ['C–G–Am–F', 'Walk-down ending', 'F chord'], voice: ['Legato', 'Breath control'] },
+    sectionNotes: { intro: 'Steady quarter notes, like the piano. Each chord one bar.', verse: 'Calm and even. Two chords per sung line.', chorus: 'A touch more weight. Starts on Am.', break: 'The hymn-like break: F, C, Dm, C, then B♭, F, G and home to C. Let it ring and broaden.', solo: 'Same chords as the verse. Keep strumming steadily under the solo.', outro: 'The break chords again to finish. Slow the very end and let the last C ring.' },
+    sectionStrum: {
+      intro: { pattern: 'q', text: 'One down-strum per beat, even and steady, like the piano.' },
+      verse: { pattern: 'q', text: 'Quarter notes; accent beat 1 of each bar a little.' },
+      chorus: { pattern: 'e', text: 'Down-up eighth notes for a bit more lift.' },
+      break: { pattern: 'q', text: 'Big, broad quarter notes; let each chord ring.' },
+      solo: { pattern: 'e', text: 'Eighth notes, steady and driving.' },
+      outro: { pattern: 'q', text: 'Quarter notes, slowing at the very end.' } },
+    tricks: [
+      { t: 'The walk-down: F → C (E in the bass) → Dm → C', b: 'At the end of phrases the bass steps down F, E, D, C. Play F, then C but let string 1 ring open so the lowest note is E, then Dm, then C. That little bass line is the most recognisable bit of the song.' },
+      { t: 'C → Am: just one finger moves', b: 'Keep your index (string 5, fret 1) and middle (string 3, fret 2) down and move only your ring finger from string 2, fret 3 to string 4, fret 2.' },
+      { t: 'F barre too hard? Fmaj7', b: 'Fmaj7 (strings 3, 4, 5 at frets 3, 2, 1, string 6 open) gets you playing today. Tap Easier chords and it’s swapped in everywhere.' },
+      { t: 'B♭ in the break, no barre', b: 'Lay your ring finger flat across strings 3, 4 and 5 at fret 3 and strum only those. That’s a full B♭.' },
+      { t: 'Play it like the piano', b: 'The record is piano-led: think steady, even strums rather than a busy pattern. Steadiness is what makes this song sound right.' }] },
   { id: 'stand-by-me', vlevel: 'Intermediate', title: 'Stand By Me', artist: 'Ben E. King', year: 1961, capo: 0, bpm: 118, feel: '4/4', pattern: 'e', genre: 'Soul', colors: ['#3A0CA3', '#7209B7', '#F72585'],
     sections: [{ id: 'verse', name: 'Verse & chorus', bars: ['A', 'A', 'F#m', 'F#m', 'D', 'E', 'A', 'A'] }],
     form: ['verse', 'verse'],
@@ -10734,7 +10752,7 @@ document.addEventListener('click', (e) => {
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
 }
 
-const APP_VERSION = 19;
+const APP_VERSION = 20;
 // ===================== Song sheet: for players who already know their chords =====================
 // What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
 // String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
