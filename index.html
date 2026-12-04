@@ -6014,6 +6014,8 @@ The app can't see the hands and the voice/guitar separation is approximate. Give
   { name: 'F#m', frets: [2, 4, 4, 2, 2, 2], fingers: [1, 3, 4, 1, 1, 1], barre: 2, group: 'Barre chords', tip: 'The Em shape barred at fret 2. Index flat across all six strings, ring and pinky on fret 4.' },
   { name: 'F#m7', frets: [2, -1, 2, 2, 2, 0], fingers: [1, 0, 2, 3, 4, 0], group: 'Colour chords', tip: 'An easier stand-in for F#m: thumb or index on string 1, mute string 2 with the same finger, three fingers on fret 2.', easyFor: 'F#m' },
   { name: 'Bm7', frets: [-1, 2, 0, 2, 0, 2], fingers: [0, 1, 0, 2, 0, 3], group: 'Colour chords', tip: 'An easy stand-in for the Bm barre chord: three fingers on fret 2, two open strings.', easyFor: 'Bm' },
+  { name: 'B', frets: [-1, 2, 4, 4, 4, 2], fingers: [0, 1, 2, 3, 4, 1], barre: 2, group: 'Barre chords', tip: 'Index flat across strings 2 to 6 at fret 2, then middle, ring and pinky on strings 3, 4 and 5 at fret 4. Skip string 1. Too hard for now? Play B7.' },
+  { name: 'Cm', frets: [-1, 3, 1, 0, 1, -1], fingers: [0, 3, 1, 0, 2, 0], group: 'Colour chords', tip: 'A no-barre C minor: ring on string 2 fret 3, index on string 3 fret 1, string 4 open, middle on string 5 fret 1. Strum strings 2 to 5 only.' },
   { name: 'F#', frets: [-1, -1, 4, 3, 2, 2], fingers: [0, 0, 3, 2, 1, 1], group: 'Colour chords', tip: 'A small F# with no full barre: index flat across strings 5 and 6 at fret 2, middle on string 4 fret 3, ring on string 3 fret 4. Strum only strings 3 to 6.' },
   { name: 'F#7', frets: [-1, -1, 4, 3, 2, 0], fingers: [0, 0, 3, 2, 1, 0], group: 'Colour chords', tip: 'The easy F#: ring on string 3 fret 4, middle on string 4 fret 3, index on string 5 fret 2, string 6 open. Strum strings 3 to 6.' },
   { name: 'Bb', frets: [-1, -1, 3, 3, 3, -1], fingers: [0, 0, 3, 3, 3, 0], group: 'Colour chords', tip: 'A three-string B♭: lay your ring finger flat across strings 3, 4 and 5 at fret 3 and only strum those strings. No barre needed.' },
@@ -6042,6 +6044,30 @@ const SONGS = [
     guitar: 'Ring and pinky stay anchored on fret 3 of the two thinnest strings through almost every chord, so the changes are smaller than they look. The busy 16th-note strum is the real work.',
     voice: 'A steady, repetitive melody in a comfortable middle range: great for locking your singing to a strong strumming rhythm.',
     tags: { guitar: ['Anchor fingers', 'Capo', 'Busy strum'], voice: ['Rhythmic phrasing', 'Mid range'] } },
+  { id: 'creep', vlevel: 'Intermediate', title: 'Creep', artist: 'Radiohead', year: 1992, key: 'G', capo: 0, bpm: 92, feel: '4/4', pattern: 'e', lineBars: 2, genre: 'Alternative', colors: ['#111111', '#4A4E69', '#C9ADA7'],
+    sections: [
+      { id: 'intro', name: 'Intro', bars: ['G', 'G', 'B', 'B', 'C', 'C', 'Cm', 'Cm'] },
+      { id: 'verse', name: 'Verse', bars: ['G', 'G', 'B', 'B', 'C', 'C', 'Cm', 'Cm', 'G', 'G', 'B', 'B', 'C', 'C', 'Cm', 'Cm'] },
+      { id: 'chorus', name: 'Chorus', bars: ['G', 'G', 'B', 'B', 'C', 'C', 'Cm', 'Cm', 'G', 'G', 'B', 'B', 'C', 'C', 'Cm', 'Cm'] },
+      { id: 'bridge', name: 'Bridge (“She’s running out…”)', bars: ['G', 'G', 'B', 'B', 'C', 'C', 'Cm', 'Cm', 'G', 'G', 'B', 'B', 'C', 'C', 'Cm', 'Cm'] },
+      { id: 'outro', name: 'Last verse & ending', bars: ['G', 'G', 'B', 'B', 'C', 'C', 'Cm', 'Cm', 'G', 'G', 'B', 'B', 'C', 'C', 'Cm', 'Cm', 'G', 'G'] }],
+    form: ['intro', 'verse', 'chorus', 'verse', 'chorus', 'bridge', 'outro'],
+    guitar: 'Four chords for the whole song: G → B → C → Cm, two bars each (one per sung line), key of G, no capo. The trick is dynamics: picked softly in the verses, loud distorted strums in the chorus. The record uses barre chords; here B and Cm have easier shapes (B7 and a no-barre Cm) so you can play it today.',
+    voice: 'Quiet and fragile in the verses, then a big, raw chorus, and the famous high “run” in the bridge. Float the high notes rather than shouting them. Sing it your way: add a capo if you want it higher.',
+    tags: { guitar: ['G–B–C–Cm', 'Soft verse / loud chorus', 'Dead-note chug'], voice: ['Fragile verses', 'Big chorus', 'High bridge'] },
+    sectionNotes: { intro: 'Picked, quiet. Two bars each chord.', verse: 'Pick the chords softly (one note at a time). Very quiet.', chorus: 'Loud: big strums. Before the chorus, hit the “dead note” chugs (see tips).', bridge: 'Biggest part of the song. Full strums under the high “run”.', outro: 'Back to quiet picking for the last verse, and end on G.' },
+    sectionStrum: {
+      intro: { pattern: 'q', text: 'Pick the chord’s strings one by one, slowly.' },
+      verse: { pattern: 'q', text: 'Soft picking or gentle down-strums, letting chords ring.' },
+      chorus: { pattern: 'e', text: 'Loud down-up eighths, digging in.' },
+      bridge: { pattern: 'e', text: 'Full, loud eighths.' },
+      outro: { pattern: 'q', text: 'Quiet again; last G is one strum, let it ring.' } },
+    tricks: [
+      { t: 'The whole song is four chords', b: 'G (2 bars) → B (2 bars) → C (2 bars) → Cm (2 bars), over and over. The magic is going from C to Cm: one note changes and the mood drops.' },
+      { t: 'C → Cm, the easy way', b: 'From C, keep your ring finger on string 2, fret 3. Index moves to string 3, fret 1, middle to string 5, fret 1, and string 4 rings open. That’s a full C minor with no barre.' },
+      { t: 'The “dead note” chugs before the chorus', b: 'The famous crunch before the chorus is “dead notes”: keep your fingers on the strings but release the pressure so they’re muted, then strum hard three times. Chk, chk, chk, then the chorus.' },
+      { t: 'B too hard? B7', b: 'B is a barre. B7 is an open shape (index string 3 fret 1, middle string 2 fret 2, ring string 4 fret 2, pinky string 6 fret 2, string 5 open) and sounds great here. Tap Easier chords to swap it in.' },
+      { t: 'Quiet, then loud', b: 'The song only works if the verses are really soft. Pick the verses, then smash the chorus. The contrast is the song.' }] },
   { id: 'last-christmas', vlevel: 'Beginner', title: 'Last Christmas', artist: 'Wham!', year: 1984, key: 'D', capo: 0, bpm: 108, feel: '4/4', pattern: 'e', lineBars: 2, genre: 'Christmas', colors: ['#7A0F1C', '#1E5631', '#F5F0E1'],
     sections: [
       { id: 'intro', name: 'Intro', bars: ['D', 'D', 'Bm', 'Bm', 'Em', 'Em', 'A', 'A'] },
@@ -6381,7 +6407,7 @@ function songDifficulty(song, arr) {
   return { level, score, why, shapes, changesPerMin: Math.round(perMin) };
 }
 // Arrangements: the original shapes, an easier-chords version, and capo alternatives that avoid barre chords.
-const EASY_SUB = { 'F#': 'F#7', 'D/F#': 'D', F: 'Fmaj7', Bm: 'Bm7', 'F#m': 'F#m7', Cadd9: 'C', A7sus4: 'A7', Dsus4: 'D' };
+const EASY_SUB = { B: 'B7', 'F#': 'F#7', 'D/F#': 'D', F: 'Fmaj7', Bm: 'Bm7', 'F#m': 'F#m7', Cadd9: 'C', A7sus4: 'A7', Dsus4: 'D' };
 function songArrangements(song) {
   const ident = Object.fromEntries(songChordsRaw(song).map((c) => [c, c]));
   const out = [{ id: 'original', name: 'Original', capo: song.capo || 0, map: ident, pattern: song.pattern, note: 'The chords as commonly played on the record.' }];
@@ -10776,7 +10802,7 @@ document.addEventListener('click', (e) => {
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
 }
 
-const APP_VERSION = 21;
+const APP_VERSION = 22;
 // ===================== Song sheet: for players who already know their chords =====================
 // What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
 // String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
