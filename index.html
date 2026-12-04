@@ -6042,6 +6042,30 @@ const SONGS = [
     guitar: 'Ring and pinky stay anchored on fret 3 of the two thinnest strings through almost every chord, so the changes are smaller than they look. The busy 16th-note strum is the real work.',
     voice: 'A steady, repetitive melody in a comfortable middle range: great for locking your singing to a strong strumming rhythm.',
     tags: { guitar: ['Anchor fingers', 'Capo', 'Busy strum'], voice: ['Rhythmic phrasing', 'Mid range'] } },
+  { id: 'last-christmas', vlevel: 'Beginner', title: 'Last Christmas', artist: 'Wham!', year: 1984, key: 'D', capo: 0, bpm: 108, feel: '4/4', pattern: 'e', lineBars: 2, genre: 'Christmas', colors: ['#7A0F1C', '#1E5631', '#F5F0E1'],
+    sections: [
+      { id: 'intro', name: 'Intro', bars: ['D', 'D', 'Bm', 'Bm', 'Em', 'Em', 'A', 'A'] },
+      { id: 'chorus', name: 'Chorus', bars: ['D', 'D', 'Bm', 'Bm', 'Em', 'Em', 'A', 'A'] },
+      { id: 'inter', name: 'Interlude', bars: ['D', 'D', 'Bm', 'Bm', 'Em', 'Em', 'A', 'A'] },
+      { id: 'verse', name: 'Verse', bars: ['D', 'D', 'Bm', 'Bm', 'Em', 'Em', 'A', 'A', 'D', 'D', 'Bm', 'Bm', 'Em', 'Em', 'A', 'A'] },
+      { id: 'outro', name: 'Outro (fade)', bars: ['D', 'D', 'Bm', 'Bm', 'Em', 'Em', 'A', 'A'] }],
+    form: ['intro', 'chorus', 'chorus', 'inter', 'verse', 'chorus', 'chorus', 'inter', 'verse', 'chorus', 'chorus', 'outro'],
+    guitar: 'Key of D, no capo, and the whole song is one loop: D → Bm → Em → A, each chord for two bars (one chord per sung line). Verse and chorus use exactly the same chords. Bm is the only barre: the Easier chords version swaps in Bm7.',
+    voice: 'Light, smooth and conversational, very George Michael. Keep it relaxed and let the melody float over the steady beat. Sing it your way: add a capo if you want it higher.',
+    tags: { guitar: ['One 4-chord loop', 'No capo', 'Two bars a chord'], voice: ['Light and smooth', 'Steady phrasing'] },
+    sectionNotes: { intro: 'The loop once: two bars on each chord.', chorus: 'One chord per sung line: D, Bm, Em, A.', inter: 'The loop again between sections.', verse: 'The same loop, twice through. Keep it light.', outro: 'Keep looping the chorus and fade out, or stop on D.' },
+    sectionStrum: {
+      intro: { pattern: 'e', text: 'Steady down-up eighth notes, like the synth pulse on the record.' },
+      chorus: { pattern: 'e', text: 'Steady eighths; accent beats 2 and 4 a little.' },
+      inter: { pattern: 'e', text: 'Same steady eighths.' },
+      verse: { pattern: 'e', text: 'Lighter eighths, or just quarter notes in verse 1.' },
+      outro: { pattern: 'e', text: 'Keep going and get quieter, or end on one D.' } },
+    tricks: [
+      { t: 'One loop, the whole song', b: 'D (2 bars) → Bm (2 bars) → Em (2 bars) → A (2 bars), and repeat. Once you have that, you have the entire song: verse and chorus are identical.' },
+      { t: 'Make it sparkle: D → Dsus2', b: 'While on D, lift your finger off string 6 (fret 2) and put it back, in rhythm. That’s D → Dsus2 → D, and it gives you the shimmery sound of the record.' },
+      { t: 'Bm without the barre', b: 'Use Bm7: fret 2 on strings 2, 4 and 6, strings 3 and 5 open, string 1 not played. Or tap Easier chords and it’s swapped in everywhere.' },
+      { t: 'Em → A: two fingers slide over', b: 'From Em (strings 2 and 3 at fret 2), move both fingers one string thinner to strings 3 and 4, add your ring on string 5, fret 2, and you have A.' },
+      { t: 'Playing with the record sounds slightly off?', b: 'The original recording is pitched a little below standard tuning. If your D clashes with the record, tune your guitar down a touch (just under a half step) until it blends.' }] },
   { id: 'slow-dancing-in-the-dark', vlevel: 'Intermediate', title: 'Slow Dancing in the Dark', artist: 'Joji', year: 2018, key: 'Eb', capo: 1, bpm: 89, feel: '4/4', pattern: 'folk', lineBars: 2, genre: 'R&B', colors: ['#0A0A14', '#3B2A5C', '#C77DFF'],
     sections: [
       { id: 'intro', name: 'Intro', bars: ['D', 'Bm', 'Em', 'F#'] },
@@ -10752,7 +10776,7 @@ document.addEventListener('click', (e) => {
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
 }
 
-const APP_VERSION = 20;
+const APP_VERSION = 21;
 // ===================== Song sheet: for players who already know their chords =====================
 // What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
 // String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
