@@ -6044,6 +6044,28 @@ const SONGS = [
     guitar: 'Ring and pinky stay anchored on fret 3 of the two thinnest strings through almost every chord, so the changes are smaller than they look. The busy 16th-note strum is the real work.',
     voice: 'A steady, repetitive melody in a comfortable middle range: great for locking your singing to a strong strumming rhythm.',
     tags: { guitar: ['Anchor fingers', 'Capo', 'Busy strum'], voice: ['Rhythmic phrasing', 'Mid range'] } },
+  { id: 'those-eyes', vlevel: 'Beginner', title: 'Those Eyes', artist: 'New West', year: 2019, key: 'E', capo: 2, bpm: 120, feel: '3/4', pattern: 'waltz', lineBars: 2, genre: 'Indie pop', colors: ['#1C2541', '#5BC0BE', '#F4E8C1'],
+    sections: [
+      { id: 'intro', name: 'Intro', bars: ['Em', 'G', 'D', 'A'] },
+      { id: 'verse', name: 'Verse', bars: ['Em', 'G', 'D', 'A', 'Em', 'G', 'D', 'A', 'Em', 'G', 'D', 'A', 'Em', 'G', 'D', 'A'] },
+      { id: 'chorus', name: 'Chorus', bars: ['Em', 'G', 'D', 'A', 'Em', 'G', 'D', 'A', 'Em', 'G', 'D', 'A', 'Em', 'G', 'D', 'A'] },
+      { id: 'outro', name: 'Outro', bars: ['Em', 'G', 'D', 'A', 'Em', 'Em'] }],
+    form: ['intro', 'verse', 'chorus', 'verse', 'chorus', 'chorus', 'outro'],
+    guitar: 'Capo 2, and the whole song is one loop of four open chords: Em → G → D → A (that’s F#m → A → E → B without a capo). One chord per bar, counted in threes like a slow waltz, two chords per sung line. No barre chords at all, so it’s a great first song.',
+    voice: 'Soft, warm and close, like you’re singing to one person. The melody sits in a comfortable middle range. Sing it your way: move the capo up or down to fit your voice.',
+    tags: { guitar: ['One loop, 4 open chords', 'Capo 2', 'Counted in 3'], voice: ['Soft and close', 'Comfortable range'] },
+    sectionNotes: { intro: 'The loop once, gently, to set the feel.', verse: 'Soft: one chord per bar, two per sung line.', chorus: 'Same chords, a little fuller and warmer.', outro: 'Slow down and let the last Em ring.' },
+    sectionStrum: {
+      intro: { pattern: 'waltz', text: 'Gentle: down on 1, down-up on 2 and 3.' },
+      verse: { pattern: 'waltz', text: 'Soft waltz strum, or just one down-strum per bar.' },
+      chorus: { pattern: 'waltz', text: 'Fuller waltz strum: lean into beat 1.' },
+      outro: { pattern: 'q', text: 'Slowing down, single strums, last Em rings.' } },
+    tricks: [
+      { t: 'One loop, four open chords', b: 'Em → G → D → A, one bar each, round and round for the whole song. With capo 2 there are no barre chords at all.' },
+      { t: 'Count in threes', b: 'It has a lilting “1-2-3, 1-2-3” feel. Strong strum on 1, lighter on 2 and 3. If it feels like it’s tripping, you’re counting four.' },
+      { t: 'Em → G: keep your fingers close', b: 'Em uses strings 2 and 3 at fret 2. For G, slide those fingers up to string 1, fret 3 and string 2, fret 2, and add string 6, fret 3. Practise just that change, as it comes round every line.' },
+      { t: 'Make it sound like the record: Gmaj7', b: 'Some players use Gmaj7 instead of G for a dreamier sound: your G, but with string 6 at fret 2 instead of 3.' },
+      { t: 'The sped-up TikTok version', b: 'Same chord shapes, just move the capo to fret 7 and play faster.' }] },
   { id: 'creep', vlevel: 'Intermediate', title: 'Creep', artist: 'Radiohead', year: 1992, key: 'G', capo: 0, bpm: 92, feel: '4/4', pattern: 'e', lineBars: 2, genre: 'Alternative', colors: ['#111111', '#4A4E69', '#C9ADA7'],
     sections: [
       { id: 'intro', name: 'Intro', bars: ['G', 'G', 'B', 'B', 'C', 'C', 'Cm', 'Cm'] },
@@ -10802,7 +10824,7 @@ document.addEventListener('click', (e) => {
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
 }
 
-const APP_VERSION = 22;
+const APP_VERSION = 23;
 // ===================== Song sheet: for players who already know their chords =====================
 // What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
 // String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
