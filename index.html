@@ -6014,6 +6014,10 @@ The app can't see the hands and the voice/guitar separation is approximate. Give
   { name: 'F#m', frets: [2, 4, 4, 2, 2, 2], fingers: [1, 3, 4, 1, 1, 1], barre: 2, group: 'Barre chords', tip: 'The Em shape barred at fret 2. Index flat across all six strings, ring and pinky on fret 4.' },
   { name: 'F#m7', frets: [2, -1, 2, 2, 2, 0], fingers: [1, 0, 2, 3, 4, 0], group: 'Colour chords', tip: 'An easier stand-in for F#m: thumb or index on string 1, mute string 2 with the same finger, three fingers on fret 2.', easyFor: 'F#m' },
   { name: 'Bm7', frets: [-1, 2, 0, 2, 0, 2], fingers: [0, 1, 0, 2, 0, 3], group: 'Colour chords', tip: 'An easy stand-in for the Bm barre chord: three fingers on fret 2, two open strings.', easyFor: 'Bm' },
+  { name: 'Bsus2', frets: [-1, 2, 4, 4, 2, 2], fingers: [0, 1, 3, 4, 1, 1], barre: 2, group: 'Colour chords', tip: 'Your Bm shape with the middle finger lifted off string 5 (index barre covers it at fret 2). Skip string 1.' },
+  { name: 'Bm/A', frets: [-1, 0, 4, 4, 3, 2], fingers: [0, 0, 3, 4, 2, 1], group: 'Colour chords', tip: 'Bm with the bass on the open A string: index on string 6 fret 2, middle string 5 fret 3, ring and pinky on strings 3 and 4 at fret 4. String 2 rings open.' },
+  { name: 'Bm7/A', frets: [-1, 0, 0, 2, 0, 2], fingers: [0, 0, 0, 1, 0, 2], group: 'Colour chords', tip: 'The easy Bm/A: just two fingers, string 4 fret 2 and string 6 fret 2, with strings 2, 3 and 5 open.' },
+  { name: 'Gmaj7', frets: [3, 2, 0, 0, 0, 2], fingers: [3, 2, 0, 0, 0, 1], group: 'Colour chords', tip: 'Your G, but string 6 at fret 2 instead of 3. Dreamier.' },
   { name: 'B', frets: [-1, 2, 4, 4, 4, 2], fingers: [0, 1, 2, 3, 4, 1], barre: 2, group: 'Barre chords', tip: 'Index flat across strings 2 to 6 at fret 2, then middle, ring and pinky on strings 3, 4 and 5 at fret 4. Skip string 1. Too hard for now? Play B7.' },
   { name: 'Cm', frets: [-1, 3, 1, 0, 1, -1], fingers: [0, 3, 1, 0, 2, 0], group: 'Colour chords', tip: 'A no-barre C minor: ring on string 2 fret 3, index on string 3 fret 1, string 4 open, middle on string 5 fret 1. Strum strings 2 to 5 only.' },
   { name: 'F#', frets: [-1, -1, 4, 3, 2, 2], fingers: [0, 0, 3, 2, 1, 1], group: 'Colour chords', tip: 'A small F# with no full barre: index flat across strings 5 and 6 at fret 2, middle on string 4 fret 3, ring on string 3 fret 4. Strum only strings 3 to 6.' },
@@ -6044,6 +6048,32 @@ const SONGS = [
     guitar: 'Ring and pinky stay anchored on fret 3 of the two thinnest strings through almost every chord, so the changes are smaller than they look. The busy 16th-note strum is the real work.',
     voice: 'A steady, repetitive melody in a comfortable middle range: great for locking your singing to a strong strumming rhythm.',
     tags: { guitar: ['Anchor fingers', 'Capo', 'Busy strum'], voice: ['Rhythmic phrasing', 'Mid range'] } },
+  { id: 'iris', vlevel: 'Intermediate', title: 'Iris (standard tuning)', artist: 'Goo Goo Dolls', year: 1998, key: 'Bm', capo: 0, bpm: 78, feel: '3/4', pattern: 'waltz', lineBars: 4, genre: 'Rock', colors: ['#0D1B2A', '#415A77', '#E0E1DD'],
+    sections: [
+      { id: 'intro', name: 'Intro', bars: ['Bm', 'Bsus2', 'G', 'Gmaj7'] },
+      { id: 'verse', name: 'Verse', bars: ['D', 'Em', 'G', 'G', 'Bm', 'A', 'G', 'G', 'D', 'Em', 'G', 'G', 'Bm', 'A', 'G', 'G'] },
+      { id: 'chorus', name: 'Chorus', bars: ['Bm', 'A', 'G', 'G', 'Bm', 'A', 'G', 'G', 'Bm', 'A', 'G', 'G', 'Bm', 'A', 'G', 'G'] },
+      { id: 'inter', name: 'Instrumental', bars: ['Bm', 'Bm/A', 'D', 'D', 'Bm', 'Bm/A', 'G', 'G', 'Bm', 'Bm/A', 'D', 'D', 'Bm', 'Bm/A', 'G', 'G'] },
+      { id: 'build', name: 'Bridge build', bars: ['Bm', 'Bsus2', 'G', 'G', 'Bm', 'Bsus2', 'G', 'G', 'Bm', 'Bsus2', 'G', 'G', 'G', 'F#m', 'G', 'Bm', 'G', 'F#m', 'Bm', 'Bm', 'G', 'F#m', 'Bm', 'Bm'] },
+      { id: 'coda', name: 'Coda', bars: ['Bm', 'Bm/A', 'G', 'G', 'Bm', 'Bm/A', 'G', 'G', 'Bm', 'Bm/A', 'G', 'G', 'Bm', 'Bm/A', 'G', 'G'] }],
+    form: ['intro', 'verse', 'chorus', 'inter', 'verse', 'chorus', 'build', 'chorus', 'chorus', 'coda'],
+    guitar: 'A standard-tuning arrangement: no retuning, no capo, key of B minor. Verses go D → Em → G (hold G), then Bm → A → G. The chorus is Bm → A → G over and over. Each chord lasts one bar of a rolling six-count (count it in threes here). The record uses a weird tuning (BDDDDD); these shapes get you the same harmony in normal tuning. Bm is a barre: Easier chords swaps in Bm7.',
+    voice: 'Soft and close in the verses, building to the big, soaring chorus. The chorus sits high: float it rather than shout. Sing it your way: add a capo to move it up, or play it lower with Easier chords.',
+    tags: { guitar: ['Standard tuning', 'Bm–A–G chorus', '6/8 feel'], voice: ['Soaring chorus', 'Dynamic build'] },
+    sectionNotes: { intro: 'Gentle: Bm, Bsus2 (lift a finger), G, Gmaj7.', verse: 'One chord per bar; each sung line is four bars (the last chord held).', chorus: 'Bm → A → G (hold), four times. Fuller.', inter: 'The instrumental: the bass walks Bm → Bm/A → D, then Bm → Bm/A → G.', build: 'The big build: Bm, Bsus2, G, then the F#m section climbing to the last chorus.', coda: 'Bm → Bm/A → G, round and round to the end.' },
+    sectionStrum: {
+      intro: { pattern: 'q', text: 'One strum per beat, letting the chords ring.' },
+      verse: { pattern: 'waltz', text: 'The six-count strum: down, down-up, down-up. Soft.' },
+      chorus: { pattern: 'waltz', text: 'Same strum, much fuller.' },
+      inter: { pattern: 'waltz', text: 'Driving, steady.' },
+      build: { pattern: 'waltz', text: 'Start softer and build to full power.' },
+      coda: { pattern: 'waltz', text: 'Full, then let the last G ring.' } },
+    tricks: [
+      { t: 'No retuning needed', b: 'The original uses a strange tuning (BDDDDD). This version uses normal tuning and the chords guitarists use to get the same harmony, so you can play it straight after any other song.' },
+      { t: 'Bm → Bsus2: lift one finger', b: 'In the intro and build, Bsus2 is your Bm with one finger lifted off string 5. Rock between them for the shimmering sound of the record.' },
+      { t: 'Bm → Bm/A: walk the bass down', b: 'Keep the top of your Bm and move the bass to the open A string. Easier: Bm7/A is just two fingers (string 4 and string 6 at fret 2). That walking bass is what drives the instrumental.' },
+      { t: 'Count the six', b: 'The verses and chorus roll in sixes: “1-2-3-4-5-6” with a strong 1 and a lighter 4. Each chord lasts one of those. The record switches to a straight 4 count in the intro and interludes; here the whole song keeps the six-feel to keep it simple.' },
+      { t: 'Barre trouble? Easier chords', b: 'Tap Easier chords: Bm becomes Bm7, Bsus2 becomes Bm7, Bm/A becomes Bm7/A, and F#m becomes F#m7. No full barres.' }] },
   { id: 'those-eyes', vlevel: 'Beginner', title: 'Those Eyes', artist: 'New West', year: 2019, key: 'E', capo: 2, bpm: 120, feel: '3/4', pattern: 'waltz', lineBars: 2, genre: 'Indie pop', colors: ['#1C2541', '#5BC0BE', '#F4E8C1'],
     sections: [
       { id: 'intro', name: 'Intro', bars: ['Em', 'G', 'D', 'A'] },
@@ -6429,7 +6459,7 @@ function songDifficulty(song, arr) {
   return { level, score, why, shapes, changesPerMin: Math.round(perMin) };
 }
 // Arrangements: the original shapes, an easier-chords version, and capo alternatives that avoid barre chords.
-const EASY_SUB = { B: 'B7', 'F#': 'F#7', 'D/F#': 'D', F: 'Fmaj7', Bm: 'Bm7', 'F#m': 'F#m7', Cadd9: 'C', A7sus4: 'A7', Dsus4: 'D' };
+const EASY_SUB = { Bsus2: 'Bm7', 'Bm/A': 'Bm7/A', B: 'B7', 'F#': 'F#7', 'D/F#': 'D', F: 'Fmaj7', Bm: 'Bm7', 'F#m': 'F#m7', Cadd9: 'C', A7sus4: 'A7', Dsus4: 'D' };
 function songArrangements(song) {
   const ident = Object.fromEntries(songChordsRaw(song).map((c) => [c, c]));
   const out = [{ id: 'original', name: 'Original', capo: song.capo || 0, map: ident, pattern: song.pattern, note: 'The chords as commonly played on the record.' }];
@@ -10824,7 +10854,7 @@ document.addEventListener('click', (e) => {
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
 }
 
-const APP_VERSION = 23;
+const APP_VERSION = 24;
 // ===================== Song sheet: for players who already know their chords =====================
 // What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
 // String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
