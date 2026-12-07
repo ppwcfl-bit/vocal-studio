@@ -6014,6 +6014,7 @@ The app can't see the hands and the voice/guitar separation is approximate. Give
   { name: 'F#m', frets: [2, 4, 4, 2, 2, 2], fingers: [1, 3, 4, 1, 1, 1], barre: 2, group: 'Barre chords', tip: 'The Em shape barred at fret 2. Index flat across all six strings, ring and pinky on fret 4.' },
   { name: 'F#m7', frets: [2, -1, 2, 2, 2, 0], fingers: [1, 0, 2, 3, 4, 0], group: 'Colour chords', tip: 'An easier stand-in for F#m: thumb or index on string 1, mute string 2 with the same finger, three fingers on fret 2.', easyFor: 'F#m' },
   { name: 'Bm7', frets: [-1, 2, 0, 2, 0, 2], fingers: [0, 1, 0, 2, 0, 3], group: 'Colour chords', tip: 'An easy stand-in for the Bm barre chord: three fingers on fret 2, two open strings.', easyFor: 'Bm' },
+  { name: 'Fm', frets: [-1, -1, 3, 1, 1, 1], fingers: [0, 0, 3, 1, 1, 1], barre: 1, group: 'Colour chords', tip: 'A small F minor: index flat across strings 4, 5 and 6 at fret 1, ring on string 3 fret 3. Strum strings 3 to 6 only. No full barre.' },
   { name: 'Bsus2', frets: [-1, 2, 4, 4, 2, 2], fingers: [0, 1, 3, 4, 1, 1], barre: 2, group: 'Colour chords', tip: 'Your Bm shape with the middle finger lifted off string 5 (index barre covers it at fret 2). Skip string 1.' },
   { name: 'Bm/A', frets: [-1, 0, 4, 4, 3, 2], fingers: [0, 0, 3, 4, 2, 1], group: 'Colour chords', tip: 'Bm with the bass on the open A string: index on string 6 fret 2, middle string 5 fret 3, ring and pinky on strings 3 and 4 at fret 4. String 2 rings open.' },
   { name: 'Bm7/A', frets: [-1, 0, 0, 2, 0, 2], fingers: [0, 0, 0, 1, 0, 2], group: 'Colour chords', tip: 'The easy Bm/A: just two fingers, string 4 fret 2 and string 6 fret 2, with strings 2, 3 and 5 open.' },
@@ -6048,6 +6049,30 @@ const SONGS = [
     guitar: 'Ring and pinky stay anchored on fret 3 of the two thinnest strings through almost every chord, so the changes are smaller than they look. The busy 16th-note strum is the real work.',
     voice: 'A steady, repetitive melody in a comfortable middle range: great for locking your singing to a strong strumming rhythm.',
     tags: { guitar: ['Anchor fingers', 'Capo', 'Busy strum'], voice: ['Rhythmic phrasing', 'Mid range'] } },
+  { id: 'until-i-found-you', vlevel: 'Intermediate', title: 'Until I Found You (capo 10)', artist: 'Stephen Sanchez', year: 2021, key: 'Bb', capo: 10, bpm: 68, beats: 2, feel: '12/8', pattern: 'q', lineBars: 4, genre: 'Pop', colors: ['#3D0C11', '#C73E1D', '#F6E8D0'],
+    sections: [
+      { id: 'intro', name: 'Intro', bars: ['C', 'Em', 'F', 'Fm', 'C', 'C', 'G', 'G'] },
+      { id: 'verse', name: 'Verse', bars: ['C', 'Em', 'F', 'F', 'C', 'Em', 'F', 'F', 'C', 'C', 'Em', 'F', 'C', 'C', 'G', 'G'] },
+      { id: 'chorus', name: 'Chorus', bars: ['F', 'G', 'C', 'Em', 'F', 'G', 'C', 'C7', 'F', 'G', 'C', 'Em', 'F', 'Fm', 'C', 'C'] },
+      { id: 'solo', name: 'Solo', bars: ['F', 'G', 'C', 'Em', 'F', 'G', 'C', 'C7', 'F', 'G', 'C', 'Em', 'F', 'Fm', 'C', 'C'] },
+      { id: 'outro', name: 'Outro', bars: ['F', 'Fm', 'C', 'C'] }],
+    form: ['intro', 'verse', 'chorus', 'verse', 'chorus', 'solo', 'chorus', 'outro'],
+    guitar: 'The album sound: capo on fret 10, playing C-family shapes, which puts you in the record’s key of B♭ with that bright, sparkly tone. Five shapes: C, Em, F, G and Fm (plus C7). It’s a slow doo-wop in 12/8: count “1-2-3, 4-5-6” and change chord about every six counts. The chorus goes F → G → C → Em, and the famous sad turn is F → Fm → C at the end.',
+    voice: 'A 50s crooner love song: warm, smooth and sincere, with long held notes. Let the vibrato happen naturally on the held words. Sing it your way: capo 3 with G shapes is the same key and sits the same.',
+    tags: { guitar: ['Capo 10', '12/8 doo-wop', 'F → Fm turn'], voice: ['Crooner', 'Long held notes'] },
+    sectionNotes: { intro: 'Gentle: count in sixes, one chord per six counts.', verse: 'Soft and warm. Each chord gets six counts.', chorus: 'F → G → C → Em, then F → G → C → C7. Fuller.', solo: 'The chorus chords again under the solo.', outro: 'The F → Fm → C turn, slowing; last C rings.' },
+    sectionStrum: {
+      intro: { pattern: 'q', text: 'Strum on every count of six (“1-2-3-4-5-6”), lightly, accenting 1 and 4.' },
+      verse: { pattern: 'q', text: 'Soft down-strums on each count, accent 1 and 4. Or just strum on 1 and 4.' },
+      chorus: { pattern: 'q', text: 'Fuller strums on every count, accents on 1 and 4.' },
+      solo: { pattern: 'q', text: 'Keep the six-count going steadily.' },
+      outro: { pattern: 'q', text: 'Slowing down; the last C is one strum.' } },
+    tricks: [
+      { t: 'Why capo 10?', b: 'Capo 10 with C shapes is the same key as capo 3 with G shapes (B♭), but it sounds bright and chimey like the record. The frets are tight up there: press just behind each fret.' },
+      { t: 'Count it like a doo-wop', b: 'It’s 12/8: “1-2-3, 4-5-6” with a gentle lilt. Strum on every count with accents on 1 and 4, and each chord lasts one group of six.' },
+      { t: 'The F → Fm turn', b: 'The heart-melting moment at the end of the chorus is F → Fm → C. Fm here is a small shape: index flat on strings 4–6 at fret 1, ring on string 3 fret 3. From F you just move a couple of fingers.' },
+      { t: 'F barre is tight at capo 10? Fmaj7', b: 'Tap Easier chords and F becomes Fmaj7, which is much easier that high up the neck.' },
+      { t: 'C → C7 leads you back', b: 'At the end of the second chorus line, C7 (add your pinky on string 4, fret 3) pulls you back into F for the next line.' }] },
   { id: 'iris', vlevel: 'Intermediate', title: 'Iris (standard tuning)', artist: 'Goo Goo Dolls', year: 1998, key: 'Bm', capo: 0, bpm: 78, feel: '3/4', pattern: 'waltz', lineBars: 4, genre: 'Rock', colors: ['#0D1B2A', '#415A77', '#E0E1DD'],
     sections: [
       { id: 'intro', name: 'Intro', bars: ['Bm', 'Bsus2', 'G', 'Gmaj7'] },
@@ -10854,7 +10879,7 @@ document.addEventListener('click', (e) => {
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
 }
 
-const APP_VERSION = 24;
+const APP_VERSION = 25;
 // ===================== Song sheet: for players who already know their chords =====================
 // What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
 // String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
