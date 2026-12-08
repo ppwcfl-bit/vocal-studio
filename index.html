@@ -6049,6 +6049,30 @@ const SONGS = [
     guitar: 'Ring and pinky stay anchored on fret 3 of the two thinnest strings through almost every chord, so the changes are smaller than they look. The busy 16th-note strum is the real work.',
     voice: 'A steady, repetitive melody in a comfortable middle range: great for locking your singing to a strong strumming rhythm.',
     tags: { guitar: ['Anchor fingers', 'Capo', 'Busy strum'], voice: ['Rhythmic phrasing', 'Mid range'] } },
+  { id: 'how-to-save-a-life', vlevel: 'Beginner', title: 'How to Save a Life', artist: 'The Fray', year: 2005, key: 'Bb', capo: 3, bpm: 122, feel: '4/4', pattern: 'e', lineBars: 2, genre: 'Rock', colors: ['#14213D', '#FCA311', '#E5E5E5'],
+    sections: [
+      { id: 'intro', name: 'Intro (piano riff)', bars: ['G', 'D/F#', 'Em', 'D/F#', 'G', 'D/F#', 'Em', 'D/F#'] },
+      { id: 'verse', name: 'Verse', bars: ['G', 'D/F#', 'Em', 'D/F#', 'G', 'D/F#', 'Em', 'D/F#', 'G', 'D/F#', 'Em', 'D/F#', 'G', 'D/F#', 'Em', 'D/F#'] },
+      { id: 'chorus', name: 'Chorus', bars: ['C', 'D', 'Em', 'Em', 'G', 'G', 'D/F#', 'D/F#', 'C', 'D', 'Em', 'Em', 'G', 'G', 'D/F#', 'D/F#'] },
+      { id: 'post', name: '“How to save a life”', bars: ['G', 'D/F#', 'Em', 'D/F#', 'G', 'D/F#', 'Em', 'D/F#'] },
+      { id: 'outro', name: 'Outro', bars: ['G', 'D/F#', 'Em', 'D/F#', 'G'] }],
+    form: ['intro', 'verse', 'chorus', 'post', 'verse', 'chorus', 'post', 'verse', 'chorus', 'chorus', 'post', 'outro'],
+    guitar: 'Capo 3, all open chords: G, D/F#, Em, D and C. It sounds in the record’s key of B♭. Verses go round G → D/F# → Em → D/F#, a bar each. The chorus goes C → D → Em (hold), then G (hold) → D/F#. The record is piano-led, so play steady and simple.',
+    voice: 'Starts low and conversational, then the chorus lifts into a big, emotional line. Keep the verses close and save the power for the chorus. Sing it your way: move the capo if the chorus is too high or low.',
+    tags: { guitar: ['Capo 3', 'Open chords', 'D/F# bass line'], voice: ['Conversational verses', 'Big chorus'] },
+    sectionNotes: { intro: 'The piano riff: steady eighth notes, the loop twice.', verse: 'Steady and quiet: one chord per bar, two per sung line.', chorus: 'C → D → Em (2 bars), G (2 bars) → D/F# (2 bars). Fuller.', post: 'The “how to save a life” lines: back to the verse loop.', outro: 'The loop once more and end on one G.' },
+    sectionStrum: {
+      intro: { pattern: 'e', text: 'Steady eighth notes, like the piano: even down-ups.' },
+      verse: { pattern: 'e', text: 'Soft, steady eighths.' },
+      chorus: { pattern: 'folk', text: 'Fuller: down, down-up, up-down-up.' },
+      post: { pattern: 'e', text: 'Steady eighths, building.' },
+      outro: { pattern: 'q', text: 'Slowing; last G is one strum.' } },
+    tricks: [
+      { t: 'G → D/F#: the bass walks down', b: 'D/F# is a D with your index (or thumb) on string 1, fret 2. Going G → D/F# → Em, the bass steps down G, F#, E, which is the piano line of the record. Plain D works if D/F# is too hard (Easier chords swaps it in).' },
+      { t: 'Keep your ring finger planted', b: 'Play G with your ring finger on string 5, fret 3 (and pinky on string 6, fret 3). D/F# uses string 5, fret 3 too, so that finger never moves.' },
+      { t: 'Steady like a piano', b: 'The record is driven by piano eighth notes. Strum even down-ups and keep them going through every change. Steadiness matters more than fancy patterns here.' },
+      { t: 'Chorus: hold the Em and the G', b: 'In the chorus, C and D get one bar each, then Em gets two. G gets two, then D/F# two. Feeling those longer holds is what makes the chorus breathe.' },
+      { t: 'End on one G', b: 'After the last “how to save a life”, finish with a single strum of G and let it ring.' }] },
   { id: 'until-i-found-you', vlevel: 'Intermediate', title: 'Until I Found You (capo 10)', artist: 'Stephen Sanchez', year: 2021, key: 'Bb', capo: 10, bpm: 68, beats: 2, feel: '12/8', pattern: 'q', lineBars: 4, genre: 'Pop', colors: ['#3D0C11', '#C73E1D', '#F6E8D0'],
     sections: [
       { id: 'intro', name: 'Intro', bars: ['C', 'Em', 'F', 'Fm', 'C', 'C', 'G', 'G'] },
@@ -10879,7 +10903,7 @@ document.addEventListener('click', (e) => {
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
 }
 
-const APP_VERSION = 25;
+const APP_VERSION = 26;
 // ===================== Song sheet: for players who already know their chords =====================
 // What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
 // String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
