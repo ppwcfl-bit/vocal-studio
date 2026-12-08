@@ -6049,6 +6049,32 @@ const SONGS = [
     guitar: 'Ring and pinky stay anchored on fret 3 of the two thinnest strings through almost every chord, so the changes are smaller than they look. The busy 16th-note strum is the real work.',
     voice: 'A steady, repetitive melody in a comfortable middle range: great for locking your singing to a strong strumming rhythm.',
     tags: { guitar: ['Anchor fingers', 'Capo', 'Busy strum'], voice: ['Rhythmic phrasing', 'Mid range'] } },
+  { id: 'nothing-left-to-lose', vlevel: 'Intermediate', title: 'Nothing Left to Lose', artist: 'Mat Kearney', year: 2006, key: 'E', capo: 2, bpm: 148, feel: '4/4', pattern: 'e', lineBars: 2, genre: 'Pop rock', colors: ['#1B263B', '#E76F51', '#F4A261'],
+    sections: [
+      { id: 'intro', name: 'Intro', bars: ['Bm7', 'Bm7', 'D', 'D', 'Bm7', 'Bm7', 'D', 'D'] },
+      { id: 'verse', name: 'Verse', bars: ['Bm7', 'Bm7', 'D', 'D', 'Bm7', 'Bm7', 'D', 'D', 'Bm7', 'Bm7', 'D', 'D', 'Bm7', 'Bm7', 'D', 'D'] },
+      { id: 'pre', name: 'Pre-chorus', bars: ['Em7', 'Em7', 'G', 'G', 'Em7', 'Em7', 'G', 'G'] },
+      { id: 'chorus', name: 'Chorus', bars: ['G', 'G', 'D', 'D', 'Em7', 'A', 'D', 'D', 'Em7', 'A', 'D', 'D'] },
+      { id: 'bridge', name: 'Bridge (“And here we go…”)', bars: ['Em7', 'A', 'D', 'D', 'Em7', 'A', 'D', 'D'] },
+      { id: 'outro', name: 'Outro', bars: ['Em7', 'A', 'D', 'D', 'D'] }],
+    form: ['intro', 'verse', 'pre', 'chorus', 'verse', 'pre', 'chorus', 'bridge', 'chorus', 'outro'],
+    guitar: 'Capo 2, all open chords: Bm7, D, Em7, G and A (they sound as C#m7, E, F#m, A and B, the record’s chords). Each chord lasts about one sung line. Verses rock between Bm7 and D, the pre-chorus between Em7 and G, and the hook is Em7 → A → D.',
+    voice: 'Half-spoken, rhythmic verses (Mat Kearney’s style sits between singing and rapping), then an open, anthemic hook. Keep the verses in the pocket of the beat and let the hook ring out. Sing it your way: move the capo to fit your voice.',
+    tags: { guitar: ['Capo 2', 'All open chords', 'Driving eighths'], voice: ['Rhythmic verses', 'Anthem hook'] },
+    sectionNotes: { intro: 'Bm7 to D, two bars each, building the groove.', verse: 'Bm7 (2 bars) → D (2 bars), over and over. Keep it rhythmic and light.', pre: 'Em7 (2 bars) → G (2 bars). Starting to lift.', chorus: 'G → D, then the hook: Em7 → A → D.', bridge: 'Just the hook, round again.', outro: 'The hook once more; end on D.' },
+    sectionStrum: {
+      intro: { pattern: 'e', text: 'Driving down-up eighths, muted a little with your palm.' },
+      verse: { pattern: 'e', text: 'Steady eighths; keep them tight and rhythmic under the vocal.' },
+      pre: { pattern: 'e', text: 'Open up: let the chords ring more.' },
+      chorus: { pattern: 'e', text: 'Full, ringing eighths.' },
+      bridge: { pattern: 'e', text: 'Full eighths, building.' },
+      outro: { pattern: 'q', text: 'Down-strums, ending on one D.' } },
+    tricks: [
+      { t: 'Capo 2 turns it into open chords', b: 'The record’s chords are C#m7, E, F#m, A and B, mostly barres. With capo 2 they become Bm7, D, Em7, G and A: all open shapes.' },
+      { t: 'Bm7, the easy B minor', b: 'Bm7 here is fret 2 on strings 2, 4 and 6, with strings 3 and 5 open (skip string 1). No barre, and it’s the exact colour of the record’s C#m7.' },
+      { t: 'Em7 → A → D in the hook', b: 'Em7 (just string 2, fret 2) → A (strings 3, 4, 5 at fret 2) → D. The hook goes by fast, so practise those three on their own.' },
+      { t: 'Palm-mute the verses', b: 'Rest the side of your strumming hand lightly on the strings by the bridge for a tighter, more rhythmic verse, then lift it off for the chorus. Instant dynamics.' },
+      { t: 'The second “lose” lift', b: 'On the record, the second “nothing left to lose” sometimes pushes up to a brighter chord (an F# shape here) instead of A. Keep A until the song’s in your hands, then try it.' }] },
   { id: 'how-to-save-a-life', vlevel: 'Beginner', title: 'How to Save a Life', artist: 'The Fray', year: 2005, key: 'Bb', capo: 3, bpm: 122, feel: '4/4', pattern: 'e', lineBars: 2, genre: 'Rock', colors: ['#14213D', '#FCA311', '#E5E5E5'],
     sections: [
       { id: 'intro', name: 'Intro (piano riff)', bars: ['G', 'D/F#', 'Em', 'D/F#', 'G', 'D/F#', 'Em', 'D/F#'] },
@@ -10903,7 +10929,7 @@ document.addEventListener('click', (e) => {
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
 }
 
-const APP_VERSION = 26;
+const APP_VERSION = 27;
 // ===================== Song sheet: for players who already know their chords =====================
 // What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
 // String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
