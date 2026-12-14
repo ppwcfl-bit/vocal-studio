@@ -3317,6 +3317,7 @@ const GTR_PATTERNS = [
   { id: 'folk', name: 'Folk strum', grid: 'D-DU-UDU', level: 3, text: 'The classic “down, down-up, up-down-up”. The arm never stops; it just misses the strings on beat 3.' },
   { id: 'rock', name: 'Driving rock', grid: 'D-D-DUDU', level: 3, text: 'Two downs then four eighths. Accent beats 2 and 4.' },
   { id: 'reggae', name: 'Off-beat', grid: '-U-U-U-U', level: 4, text: 'Only the “ands”. Mute between strums by relaxing the fretting hand.' },
+  { id: 'dddu', name: 'Down, down-up', grid: 'D-DUD-DU', level: 2, text: 'Two quick chords per bar: “down, down-up” on each one. Count “1, 2-and, 3, 4-and”.' },
   { id: 'gallop', name: 'Island strum', grid: 'D-DU-UD-', level: 4, text: 'Like the folk strum, ending on beat 4 with a down.' },
 ];
 
@@ -6049,7 +6050,7 @@ const SONGS = [
     guitar: 'Ring and pinky stay anchored on fret 3 of the two thinnest strings through almost every chord, so the changes are smaller than they look. The busy 16th-note strum is the real work.',
     voice: 'A steady, repetitive melody in a comfortable middle range: great for locking your singing to a strong strumming rhythm.',
     tags: { guitar: ['Anchor fingers', 'Capo', 'Busy strum'], voice: ['Rhythmic phrasing', 'Mid range'] } },
-  { id: 'love-again', altId: 'love-again-simple', altLabel: 'Simple version', vlevel: 'Intermediate', title: 'Love Again', artist: 'The Kid LAROI', year: 2023, key: 'Bm', capo: 2, bpm: 107, beats: 2, feel: '4/4', pattern: 'e', lineBars: 4, genre: 'Pop', colors: ['#2B2D42', '#8D99AE', '#EF233C'],
+  { id: 'love-again', vlevel: 'Intermediate', title: 'Love Again', artist: 'The Kid LAROI', year: 2023, key: 'Bm', capo: 2, bpm: 107, beats: 2, feel: '4/4', pattern: 'dddu', lineBars: 4, genre: 'Pop', colors: ['#2B2D42', '#8D99AE', '#EF233C'],
     sections: [
       { id: 'intro', name: 'Intro', bars: ['Am', 'C', 'F', 'E', 'Am', 'C', 'F', 'E'] },
       { id: 'verse', name: 'Verse', bars: ['Am', 'C', 'F', 'E', 'Am', 'C', 'F', 'E', 'Am', 'C', 'F', 'E', 'Am', 'C', 'F', 'E', 'Am', 'C', 'F', 'E', 'Am', 'C', 'F', 'E'] },
@@ -6057,45 +6058,23 @@ const SONGS = [
       { id: 'chorus', name: 'Chorus', lineBars: 2, bars: ['F', 'C', 'Em', 'Am', 'F', 'F', 'C', 'C', 'Em', 'Am'] },
       { id: 'outro', name: 'Outro', lineBars: 2, bars: ['F', 'C', 'Am', 'E', 'F', 'C', 'Am', 'Am'] }],
     form: ['intro', 'verse', 'pre', 'chorus', 'chorus', 'verse', 'pre', 'chorus', 'chorus', 'outro'],
-    guitar: 'Capo 2, five open shapes: Am, C, F, E and Em (they sound as Bm, D, G, F# and F#m, the record’s chords in B minor). The whole verse is one loop, Am → C → F → E, and the chords change every two beats: two chords per bar, so count “1 2, 3 4” and change on 1 and on 3. The chorus is F → C → Em → Am, then F and C get a full bar each.',
+    guitar: 'Capo 2, five open shapes: Am, C, F, E and Em (they sound as Bm, D, G, F# and F#m, the record’s chords in B minor). The whole verse is one loop, Am → C → F → E, and the chords change every two beats: two chords per bar, so count “1 2, 3 4” and change on 1 and on 3. The chorus is F → C → Em → Am, then F and C get a full bar each. Strum: “down, down-up” on every chord.',
     voice: 'A soft, aching pop vocal over acoustic guitar: gentle and close in the verses, opening up and climbing in the chorus. Keep it light rather than pushing. Sing it your way: move the capo to fit your voice.',
     tags: { guitar: ['Capo 2', 'Two chords a bar', 'Four-chord loop'], voice: ['Soft verses', 'Lifting chorus'] },
     sectionNotes: { intro: 'The loop twice: Am → C → F → E, two beats each.', verse: 'The same loop for every line: Am → C → F → E. One loop per sung line.', pre: 'The loop again, shorter lines; the last F holds and leads into the chorus.', chorus: 'F → C, Em → Am, then F (a full bar), C (a full bar), Em → Am. Played twice.', outro: 'F → C → Am → E, then end on Am.' },
     sectionStrum: {
-      intro: { pattern: 'e', text: 'Light down-up eighths: down-up, down-up on each chord (four strums per chord).' },
-      verse: { pattern: 'e', text: 'Soft down-up eighths, two beats per chord. Keep it quiet under the voice.' },
-      pre: { pattern: 'e', text: 'A little stronger, building toward the chorus.' },
-      chorus: { pattern: 'e', text: 'Fuller eighths; let the F and C bars ring for the whole bar.' },
+      intro: { pattern: 'dddu', text: 'Down, down-up on each chord: Am (down, down-up), C (down, down-up), F, E. Light and steady.' },
+      verse: { pattern: 'dddu', text: 'Same strum, softer, so the voice sits on top. Palm on the strings a little if it gets too loud.' },
+      pre: { pattern: 'dddu', text: 'Same strum, a bit stronger, building toward the chorus.' },
+      chorus: { pattern: 'dddu', text: 'Same strum, full and open. On the long F and C, play it twice (a whole bar) per chord.' },
       outro: { pattern: 'q', text: 'Slow down-strums; finish on one Am.' } },
     tricks: [
       { t: 'Capo 2 makes it all open chords', b: 'The record is in B minor: Bm, D, G, F# and F#m, mostly barre chords. With the capo on fret 2 they become Am, C, F, E and Em, which are open shapes (F is the only tricky one).' },
       { t: 'Two chords per bar', b: 'The chords change fast: every two beats. Count “1 2, 3 4”: Am on 1, C on 3, F on the next 1, E on 3. Practise the loop slowly at first; it’s the whole verse.' },
       { t: 'Am → C: move one finger', b: 'From Am, index (string 5, fret 1) and middle (string 3, fret 2) stay put. Only the ring finger moves, from string 4 fret 2 to string 2 fret 3.' },
       { t: 'E → Am is the same shape', b: 'E and Am are the same finger shape. For E it sits one string closer to string 1: index string 4 fret 1, middle string 2 fret 2, ring string 3 fret 2. Slide the whole shape one string toward string 6 for Am.' },
+      { t: 'The strum: down, down-up', b: 'Each chord gets “down, down-up”: one down on the beat, then a quick down-up, and you’re on the next chord. Start at half speed with the Beat only backing, then speed up.' },
       { t: 'F too hard? Fmaj7', b: 'Tap Easier chords and F becomes Fmaj7: just leave string 6 open and don’t barre. It fits the soft sound of the song.' }] },
-  { id: 'love-again-simple', altId: 'love-again', altLabel: 'Full version', vlevel: 'Beginner', title: 'Love Again (simple acoustic)', artist: 'The Kid LAROI', year: 2023, key: 'Bm', capo: 2, bpm: 107, feel: '4/4', pattern: 'folk', lineBars: 2, genre: 'Pop', colors: ['#2B2D42', '#8D99AE', '#EF233C'],
-    sections: [
-      { id: 'intro', name: 'Intro', bars: ['Am', 'F', 'Am', 'F'] },
-      { id: 'verse', name: 'Verse', bars: ['Am', 'F', 'Am', 'F', 'Am', 'F', 'Am', 'F', 'Am', 'F', 'Am', 'F'] },
-      { id: 'pre', name: 'Pre-chorus', lineBars: 1, bars: ['Am', 'F', 'Am', 'F'] },
-      { id: 'chorus', name: 'Chorus', lineBars: 1, bars: ['F', 'Am', 'F', 'C', 'Am'] },
-      { id: 'outro', name: 'Outro', lineBars: 1, bars: ['F', 'Am', 'F', 'Am'] }],
-    form: ['intro', 'verse', 'pre', 'chorus', 'chorus', 'verse', 'pre', 'chorus', 'chorus', 'outro'],
-    guitar: 'An easier acoustic arrangement, not the record’s exact chords. Capo 2, mostly just Am and F. Verse lines are Am for the first half and F for the second; chorus lines get one chord each: F, Am, F, C, Am. The record cycles four chords per line (Am C F E); this keeps the feel with far fewer changes. When you’re ready, tap “Full version” at the top.',
-    voice: 'A soft, aching pop vocal: gentle in the verses, opening up in the chorus. With slower chord changes you can focus on singing. Move the capo to fit your voice.',
-    tags: { guitar: ['Capo 2', 'Mostly 2 chords', 'Easy acoustic'], voice: ['Soft verses', 'Lifting chorus'] },
-    sectionNotes: { intro: 'Am (1 bar) → F (1 bar), twice.', verse: 'Every line: Am for the first half, F for the second.', pre: 'One chord per line: Am, then F, then Am → F on the long last line.', chorus: 'One chord per line: F, Am, F, C, Am. Played twice.', outro: 'F → Am, twice. End on Am.' },
-    sectionStrum: {
-      intro: { pattern: 'folk', text: 'Down, down-up, up-down-up. Relaxed.' },
-      verse: { pattern: 'folk', text: 'Soft folk strum, one full pattern per chord.' },
-      pre: { pattern: 'folk', text: 'A little stronger, building.' },
-      chorus: { pattern: 'folk', text: 'Fuller and louder; let each chord ring for the line.' },
-      outro: { pattern: 'q', text: 'Slow down-strums; finish on one Am.' } },
-    tricks: [
-      { t: 'Why this works', b: 'On the record the guitar cycles Am → C → F → E every line. Am and F are the strongest of the four, so holding just those keeps the mood. You may hear a small clash where the record hits C or E; that’s normal for a simple cover.' },
-      { t: 'Am → F: keep your index finger', b: 'Am has your index on string 5, fret 1. F uses that same spot. Keep it down and move the other fingers.' },
-      { t: 'F too hard? Fmaj7', b: 'Tap Easier chords and F becomes Fmaj7: no barre, string 6 open. It sounds lovely here.' },
-      { t: 'Want more of the record’s sound?', b: 'Add the E at the end of each verse line: Am … F → E. Then try the Full version.' }] },
   { id: 'nothing-left-to-lose', vlevel: 'Intermediate', title: 'Nothing Left to Lose', artist: 'Mat Kearney', year: 2006, key: 'E', capo: 2, bpm: 148, feel: '4/4', pattern: 'e', lineBars: 2, genre: 'Pop rock', colors: ['#1B263B', '#E76F51', '#F4A261'],
     sections: [
       { id: 'intro', name: 'Intro', bars: ['Bm7', 'Bm7', 'D', 'D', 'Bm7', 'Bm7', 'D', 'D'] },
@@ -11023,7 +11002,7 @@ document.addEventListener('click', (e) => {
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
 }
 
-const APP_VERSION = 29;
+const APP_VERSION = 30;
 // ===================== Song sheet: for players who already know their chords =====================
 // What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
 // String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
