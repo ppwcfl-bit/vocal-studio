@@ -6049,6 +6049,30 @@ const SONGS = [
     guitar: 'Ring and pinky stay anchored on fret 3 of the two thinnest strings through almost every chord, so the changes are smaller than they look. The busy 16th-note strum is the real work.',
     voice: 'A steady, repetitive melody in a comfortable middle range: great for locking your singing to a strong strumming rhythm.',
     tags: { guitar: ['Anchor fingers', 'Capo', 'Busy strum'], voice: ['Rhythmic phrasing', 'Mid range'] } },
+  { id: 'love-again', vlevel: 'Intermediate', title: 'Love Again', artist: 'The Kid LAROI', year: 2023, key: 'Bm', capo: 2, bpm: 107, beats: 2, feel: '4/4', pattern: 'e', lineBars: 4, genre: 'Pop', colors: ['#2B2D42', '#8D99AE', '#EF233C'],
+    sections: [
+      { id: 'intro', name: 'Intro', bars: ['Am', 'C', 'F', 'E', 'Am', 'C', 'F', 'E'] },
+      { id: 'verse', name: 'Verse', bars: ['Am', 'C', 'F', 'E', 'Am', 'C', 'F', 'E', 'Am', 'C', 'F', 'E', 'Am', 'C', 'F', 'E', 'Am', 'C', 'F', 'E', 'Am', 'C', 'F', 'E'] },
+      { id: 'pre', name: 'Pre-chorus', lineBars: 2, bars: ['Am', 'C', 'F', 'E', 'Am', 'C', 'F', 'F'] },
+      { id: 'chorus', name: 'Chorus', lineBars: 2, bars: ['F', 'C', 'Em', 'Am', 'F', 'F', 'C', 'C', 'Em', 'Am'] },
+      { id: 'outro', name: 'Outro', lineBars: 2, bars: ['F', 'C', 'Am', 'E', 'F', 'C', 'Am', 'Am'] }],
+    form: ['intro', 'verse', 'pre', 'chorus', 'chorus', 'verse', 'pre', 'chorus', 'chorus', 'outro'],
+    guitar: 'Capo 2, five open shapes: Am, C, F, E and Em (they sound as Bm, D, G, F# and F#m, the record’s chords in B minor). The whole verse is one loop, Am → C → F → E, and the chords change every two beats: two chords per bar, so count “1 2, 3 4” and change on 1 and on 3. The chorus is F → C → Em → Am, then F and C get a full bar each.',
+    voice: 'A soft, aching pop vocal over acoustic guitar: gentle and close in the verses, opening up and climbing in the chorus. Keep it light rather than pushing. Sing it your way: move the capo to fit your voice.',
+    tags: { guitar: ['Capo 2', 'Two chords a bar', 'Four-chord loop'], voice: ['Soft verses', 'Lifting chorus'] },
+    sectionNotes: { intro: 'The loop twice: Am → C → F → E, two beats each.', verse: 'The same loop for every line: Am → C → F → E. One loop per sung line.', pre: 'The loop again, shorter lines; the last F holds and leads into the chorus.', chorus: 'F → C, Em → Am, then F (a full bar), C (a full bar), Em → Am. Played twice.', outro: 'F → C → Am → E, then end on Am.' },
+    sectionStrum: {
+      intro: { pattern: 'e', text: 'Light down-up eighths: down-up, down-up on each chord (four strums per chord).' },
+      verse: { pattern: 'e', text: 'Soft down-up eighths, two beats per chord. Keep it quiet under the voice.' },
+      pre: { pattern: 'e', text: 'A little stronger, building toward the chorus.' },
+      chorus: { pattern: 'e', text: 'Fuller eighths; let the F and C bars ring for the whole bar.' },
+      outro: { pattern: 'q', text: 'Slow down-strums; finish on one Am.' } },
+    tricks: [
+      { t: 'Capo 2 makes it all open chords', b: 'The record is in B minor: Bm, D, G, F# and F#m, mostly barre chords. With the capo on fret 2 they become Am, C, F, E and Em, which are open shapes (F is the only tricky one).' },
+      { t: 'Two chords per bar', b: 'The chords change fast: every two beats. Count “1 2, 3 4”: Am on 1, C on 3, F on the next 1, E on 3. Practise the loop slowly at first; it’s the whole verse.' },
+      { t: 'Am → C: move one finger', b: 'From Am, index (string 5, fret 1) and middle (string 3, fret 2) stay put. Only the ring finger moves, from string 4 fret 2 to string 2 fret 3.' },
+      { t: 'E → Am is the same shape', b: 'E and Am are the same finger shape. For E it sits one string closer to string 1: index string 4 fret 1, middle string 2 fret 2, ring string 3 fret 2. Slide the whole shape one string toward string 6 for Am.' },
+      { t: 'F too hard? Fmaj7', b: 'Tap Easier chords and F becomes Fmaj7: just leave string 6 open and don’t barre. It fits the soft sound of the song.' }] },
   { id: 'nothing-left-to-lose', vlevel: 'Intermediate', title: 'Nothing Left to Lose', artist: 'Mat Kearney', year: 2006, key: 'E', capo: 2, bpm: 148, feel: '4/4', pattern: 'e', lineBars: 2, genre: 'Pop rock', colors: ['#1B263B', '#E76F51', '#F4A261'],
     sections: [
       { id: 'intro', name: 'Intro', bars: ['Bm7', 'Bm7', 'D', 'D', 'Bm7', 'Bm7', 'D', 'D'] },
@@ -10162,8 +10186,55 @@ document.addEventListener('click', (e) => {
 // ---------- words ----------
 function lyricsOf(id) { const d = Store.data; d.lyrics = d.lyrics || {}; return d.lyrics[id] || null; }
 function saveLyrics(id, text, lines) { const d = Store.data; d.lyrics = d.lyrics || {}; d.lyrics[id] = { text, lines, synced: lines.every((l) => l.synced) }; Store.save(); }
-function parseLyrics(text) { return text.split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !/^\[[^\]]*\]$/.test(s) && !/^(verse|chorus|bridge|intro|outro|pre-chorus)\s*\d*:?$/i.test(s)); }
+function parseLyrics(text) { return text.split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !/^\[[^\]]*\]$/.test(s) && !/^(verse|chorus|bridge|intro|outro|pre-chorus|hook|refrain)\s*\d*:?$/i.test(s)); }
 function autoTime(lines, startBeat, step) { return lines.map((t, i) => ({ t, at: (startBeat || 0) + i * (step || 8), synced: false })); }
+// Section-aware spacing: lyric blocks (labelled [Verse]/[Chorus]… or split by blank lines) are laid over the song's own
+// sections, so a chorus with short lines and a verse with long ones each get the right chords. Falls back to even spacing.
+function lyricSecType(s) {
+  s = String(s || '').toLowerCase();
+  if (/pre[\s-]*chorus|^pre\b/.test(s)) return 'pre';
+  if (/chorus|hook|refrain/.test(s)) return 'chorus';
+  if (/verse/.test(s)) return 'verse';
+  if (/bridge/.test(s)) return 'bridge';
+  if (/outro|ending|coda/.test(s)) return 'outro';
+  if (/intro/.test(s)) return 'intro';
+  if (/solo|instrumental|interlude|break/.test(s)) return 'inst';
+  return null;
+}
+function timeLyrics(song, text) {
+  const lines = parseLyrics(text || ''), N = songBPB(song), step0 = lineStep(song), intro = introBeats(song);
+  const even = () => autoTime(lines, intro, step0);
+  if (!song || !song.sections || lines.length < 2) return even();
+  // blocks of lines: by headings if there are any, otherwise by blank lines
+  const heads = lyricHeadings(text), hasHeads = Object.keys(heads).length > 0, blocks = [];
+  let idx = 0, gap = false;
+  String(text).split(/\r?\n/).forEach((raw) => {
+    const s = raw.trim();
+    if (!s) { gap = true; return; }
+    if (/^\[[^\]]*\]$/.test(s) || /^(verse|chorus|bridge|intro|outro|pre-chorus|hook|refrain)\s*\d*:?$/i.test(s)) return;
+    if (!blocks.length || (hasHeads ? heads[idx] != null : gap)) blocks.push({ type: hasHeads && heads[idx] != null ? lyricSecType(heads[idx]) : null, from: idx, n: 0 });
+    blocks[blocks.length - 1].n++; idx++; gap = false;
+  });
+  if (blocks.length < 2 || idx !== lines.length) return even();
+  // the song's sections in performance order, with start beat and length
+  const form = song.form && song.form.length ? song.form : song.sections.map((s) => s.id), occ = []; let t = 0;
+  form.forEach((id) => { const s = song.sections.find((x) => x.id === id); if (!s) return; const dur = s.bars.length * N, lb = (s.lineBars || song.lineBars || 2) * N; occ.push({ type: lyricSecType(s.id + ' ' + s.name), start: t, dur, lb, exp: dur / lb }); t += dur; });
+  const vocal = (o) => o.type !== 'intro' && o.type !== 'inst';
+  const headTypes = new Set(blocks.map((b) => b.type).filter(Boolean));
+  const out = new Array(lines.length); let cur = 0, prevEnd = intro;
+  for (const b of blocks) {
+    let j = cur; while (j < occ.length && !(b.type ? occ[j].type === b.type : vocal(occ[j])) ) j++;
+    if (j >= occ.length) { for (let i = 0; i < b.n; i++) out[b.from + i] = { t: lines[b.from + i], at: prevEnd + i * step0, len: step0, synced: false }; prevEnd += b.n * step0; continue; }
+    const take = [occ[j]]; let exp = occ[j].exp, k = j + 1;
+    while (k < occ.length && vocal(occ[k]) && (occ[k].type === b.type || !b.type || !headTypes.has(occ[k].type)) && Math.abs(b.n - (exp + occ[k].exp)) < Math.abs(b.n - exp)) { exp += occ[k].exp; take.push(occ[k]); k++; }
+    const per = take.map((o) => Math.round(o.exp));
+    if (per.reduce((a, c) => a + c, 0) === b.n) { let i = 0; take.forEach((o, q) => { for (let m = 0; m < per[q]; m++, i++) out[b.from + i] = { t: lines[b.from + i], at: o.start + m * o.lb, len: o.lb, synced: false }; }); }
+    else { const st = take[0].start, len = take[take.length - 1].start + take[take.length - 1].dur - st, sp = len / b.n; for (let i = 0; i < b.n; i++) out[b.from + i] = { t: lines[b.from + i], at: st + i * sp, len: sp, synced: false }; }
+    cur = k; prevEnd = take[take.length - 1].start + take[take.length - 1].dur;
+  }
+  for (let i = 1; i < out.length; i++) if (out[i].at < out[i - 1].at) return even(); // never let time run backwards
+  return out;
+}
 
 // The song laid out bar by bar in performance order, repeated until it covers `minBars`.
 function songBarsFor(song, minBars) {
@@ -10303,7 +10374,7 @@ VIEWS.singalong = (el, params) => {
       const text = $('#lyt', sh).value, L = parseLyrics(text);
       if (!L.length) { lyr = null; const d = Store.data.lyrics || {}; delete d[song.id]; Store.save(); close(); draw(null); return; }
       const old = lyr && lyr.text === text ? lyr.lines : null;
-      saveLyrics(song.id, text, old || autoTime(L, typeof introBeats === 'function' ? introBeats(song) : 0, lineStep(song))); lyr = lyricsOf(song.id); close(); draw(null);
+      saveLyrics(song.id, text, old || timeLyrics(song, text)); lyr = lyricsOf(song.id); close(); draw(null);
       Coach.say(`Got ${L.length} lines. I’ve spaced them two bars apart. Tap “Tap to time the words” to make the timing exact, or just press play.`);
     });
   });
@@ -10929,7 +11000,7 @@ document.addEventListener('click', (e) => {
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
 }
 
-const APP_VERSION = 27;
+const APP_VERSION = 28;
 // ===================== Song sheet: for players who already know their chords =====================
 // What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
 // String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
@@ -11057,7 +11128,7 @@ function lyricHeadings(text) {
   return heads;
 }
 function lineChords(song, L, i, B) {
-  const ln = L.lines[i], start = ln.at, end = L.lines[i + 1] ? L.lines[i + 1].at : start + 8;
+  const ln = L.lines[i], start = ln.at, nx = L.lines[i + 1] ? L.lines[i + 1].at : start + 8, end = ln.len ? Math.min(nx, start + ln.len) : nx;
   if (L.marks && L.marks[i]) return { manual: true, list: L.marks[i] };
   const words = ln.t.split(/\s+/).filter(Boolean), n = words.length;
   const N = songBPB(song), at = (beat) => { const bar = B[Math.max(0, Math.floor(beat / N))]; return bar ? bar.shape : null; };
@@ -11080,7 +11151,7 @@ function lyricSheetHTML(song) {
     const words = ln.t.split(/\s+/).filter(Boolean);
     return `${heads[i] ? `<h3 class="ls-h">${esc(heads[i])}</h3>` : ''}<p class="ls-l" data-i="${i}">${words.map((w, k) => `<span class="lw ${byW[k] ? 'has' : ''}" data-l="${i}" data-w="${k}"><i>${byW[k] ? esc(byW[k]) : ''}</i>${esc(w)}</span>`).join(' ')}</p>`;
   }).join('')}</div>
-  <p class="fine ls-foot">${L.synced ? 'Chords placed from your timing.' : 'Chords placed by estimate (two bars a line).'} Tap any word to set or change its chord. ${L.synced ? '' : 'For exact placement, tap along once in Play Along (“Tap to time the words”).'}</p>
+  <p class="fine ls-foot">${L.synced ? 'Chords placed from your timing.' : (Object.keys(heads).length ? 'Chords placed by estimate, section by section.' : 'Chords placed by estimate. Tip: paste words with [Verse] and [Chorus] labels (Genius has them) and each section lines up.')} Tap any word to set or change its chord. ${L.synced ? '' : 'For exact placement, tap along once in Play Along (“Tap to time the words”).'}</p>
   <div class="row ls-tools"><button class="pill sm" data-lpaste>${icon('quote')}Edit words</button><button class="pill sm" data-lrespace>Re-space the chords</button></div><p class="fine ver">App version ${APP_VERSION}</p>`;
 }
 {
@@ -11090,7 +11161,7 @@ function lyricSheetHTML(song) {
     const song = findSong(params.id); if (!song) return;
     { // lyrics spaced by an older rule get re-spaced (unless you timed them yourself); hand-placed chords are kept
       const L = lyricsOf(song.id);
-      if (L && !L.synced && L.lines.length > 1 && L.lines[1].at - L.lines[0].at !== lineStep(song)) { const fixed = autoTime(L.lines.map((l) => l.t), introBeats(song), lineStep(song)); L.lines = fixed; Store.save(); }
+      if (L && !L.synced && L.lines.length > 1) { const fixed = timeLyrics(song, L.text); if (fixed.length === L.lines.length && fixed.some((x, i) => x.at !== L.lines[i].at || x.len !== L.lines[i].len)) { L.lines = fixed; Store.save(); } }
     }
     let tab = Store.data.profile.sheetTab || 'lyrics';
     const shapes = $('.ch-shapes', el);
@@ -11110,7 +11181,7 @@ function lyricSheetHTML(song) {
         const text = $('#lyt2', sh).value, lines = parseLyrics(text);
         if (!lines.length) { const d = Store.data.lyrics || {}; delete d[song.id]; Store.save(); close(); return apply(); }
         const old = lyricsOf(song.id), same = old && old.lines.length === lines.length;
-        saveLyrics(song.id, text, same ? lines.map((t, i) => ({ ...old.lines[i], t })) : autoTime(lines, introBeats(song), lineStep(song)));
+        saveLyrics(song.id, text, same ? lines.map((t, i) => ({ ...old.lines[i], t })) : timeLyrics(song, text));
         if (same && old.marks) { lyricsOf(song.id).marks = old.marks; Store.save(); }
         close(); apply();
       });
@@ -11135,11 +11206,11 @@ function lyricSheetHTML(song) {
           t = cleanLyricsPaste(t);
           const lines = parseLyrics(t);
           if (lines.length < 2) { toast('Nothing to paste yet. Copy the lyrics first, then tap Paste again.'); return pasteSheet(); }
-          saveLyrics(song.id, t, autoTime(lines, introBeats(song), lineStep(song))); apply(); toast(`Added ${lines.length} lines. Tap any word to adjust a chord.`);
+          saveLyrics(song.id, t, timeLyrics(song, t)); apply(); toast(`Added ${lines.length} lines. Tap any word to adjust a chord.`);
         })();
         return;
       }
-      if (b.matches('[data-lrespace]')) { const L = lyricsOf(song.id); L.lines = autoTime(L.lines.map((l) => l.t), introBeats(song), lineStep(song)); L.synced = false; delete L.marks; Store.save(); toast('Chords re-spaced: about one per line.'); return apply(); }
+      if (b.matches('[data-lrespace]')) { const L = lyricsOf(song.id); L.lines = timeLyrics(song, L.text); L.synced = false; delete L.marks; Store.save(); toast('Chords re-spaced: about one per line.'); return apply(); }
       if (b.matches('[data-lreset]')) { const L = lyricsOf(song.id); delete L.marks; Store.save(); return apply(); }
       if (b.classList.contains('lw')) {
         const L = lyricsOf(song.id), i = +b.dataset.l, w = +b.dataset.w;
