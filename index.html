@@ -6128,15 +6128,15 @@ const SONGS = [
   { id: 'until-i-found-you', vlevel: 'Intermediate', title: 'Until I Found You (capo 10)', artist: 'Stephen Sanchez', year: 2021, key: 'Bb', capo: 10, bpm: 68, beats: 2, feel: '12/8', pattern: 'q', lineBars: 4, genre: 'Pop', colors: ['#3D0C11', '#C73E1D', '#F6E8D0'],
     sections: [
       { id: 'intro', name: 'Intro', bars: ['C', 'Em', 'F', 'Fm', 'C', 'C', 'G', 'G'] },
-      { id: 'verse', name: 'Verse', bars: ['C', 'Em', 'F', 'F', 'C', 'Em', 'F', 'F', 'C', 'C', 'Em', 'F', 'C', 'C', 'G', 'G'] },
-      { id: 'chorus', name: 'Chorus', bars: ['F', 'G', 'C', 'Em', 'F', 'G', 'C', 'C7', 'F', 'G', 'C', 'Em', 'F', 'Fm', 'C', 'C'] },
+      { id: 'verse', name: 'Verse', lines: [4, 4, 2, 4, 2], bars: ['C', 'Em', 'F', 'F', 'C', 'Em', 'F', 'F', 'C', 'C', 'Em', 'F', 'C', 'C', 'G', 'G'] },
+      { id: 'chorus', name: 'Chorus', lines: [2, 2, 2, 2, 2, 2, 4], bars: ['F', 'G', 'C', 'Em', 'F', 'G', 'C', 'C7', 'F', 'G', 'C', 'Em', 'F', 'Fm', 'C', 'C'] },
       { id: 'solo', name: 'Solo', bars: ['F', 'G', 'C', 'Em', 'F', 'G', 'C', 'C7', 'F', 'G', 'C', 'Em', 'F', 'Fm', 'C', 'C'] },
-      { id: 'outro', name: 'Outro', bars: ['F', 'Fm', 'C', 'C'] }],
+      { id: 'outro', name: 'Outro', lines: [4], bars: ['F', 'Fm', 'C', 'C'] }],
     form: ['intro', 'verse', 'chorus', 'verse', 'chorus', 'solo', 'chorus', 'outro'],
     guitar: 'The album sound: capo on fret 10, playing C-family shapes, which puts you in the record’s key of B♭ with that bright, sparkly tone. Five shapes: C, Em, F, G and Fm (plus C7). It’s a slow doo-wop in 12/8: count “1-2-3, 4-5-6” and change chord about every six counts. The chorus goes F → G → C → Em, and the famous sad turn is F → Fm → C at the end.',
     voice: 'A 50s crooner love song: warm, smooth and sincere, with long held notes. Let the vibrato happen naturally on the held words. Sing it your way: capo 3 with G shapes is the same key and sits the same.',
     tags: { guitar: ['Capo 10', '12/8 doo-wop', 'F → Fm turn'], voice: ['Crooner', 'Long held notes'] },
-    sectionNotes: { intro: 'Gentle: count in sixes, one chord per six counts.', verse: 'Soft and warm. Each chord gets six counts.', chorus: 'F → G → C → Em, then F → G → C → C7. Fuller.', solo: 'The chorus chords again under the solo.', outro: 'The F → Fm → C turn, slowing; last C rings.' },
+    sectionNotes: { intro: 'Gentle: count in sixes, one chord per six counts.', verse: 'Soft and warm. Each chord gets six counts. Lines 1, 2 and 4 have a few chords; “let me hold ya” and “I used to say” sit on one chord.', chorus: 'Two chords per sung line: F → G, then C → Em. Then F → G, C → C7. Then F → G, C → Em, and F → Fm on “I found you”. Fuller.', solo: 'The chorus chords again under the solo.', outro: 'The F → Fm → C turn, slowing; last C rings.' },
     sectionStrum: {
       intro: { pattern: 'q', text: 'Strum on every count of six (“1-2-3-4-5-6”), lightly, accenting 1 and 4.' },
       verse: { pattern: 'q', text: 'Soft down-strums on each count, accent 1 and 4. Or just strum on 1 and 4.' },
@@ -10217,11 +10217,15 @@ function timeLyrics(song, text) {
     if (!blocks.length || (hasHeads ? heads[idx] != null : gap)) blocks.push({ type: hasHeads && heads[idx] != null ? lyricSecType(heads[idx]) : null, from: idx, n: 0 });
     blocks[blocks.length - 1].n++; idx++; gap = false;
   });
-  if (blocks.length < 2 || idx !== lines.length) return even();
+  if (idx !== lines.length) return even();
   // the song's sections in performance order, with start beat and length
   const form = song.form && song.form.length ? song.form : song.sections.map((s) => s.id), occ = []; let t = 0;
-  form.forEach((id) => { const s = song.sections.find((x) => x.id === id); if (!s) return; const dur = s.bars.length * N, lb = (s.lineBars || song.lineBars || 2) * N; occ.push({ type: lyricSecType(s.id + ' ' + s.name), start: t, dur, lb, exp: dur / lb }); t += dur; });
+  form.forEach((id) => { const s = song.sections.find((x) => x.id === id); if (!s) return; const dur = s.bars.length * N, lb = (s.lineBars || song.lineBars || 2) * N, ls = s.lines && s.lines.length ? s.lines.map((b) => b * N) : null; occ.push({ type: lyricSecType(s.id + ' ' + s.name), start: t, dur, lb, ls, exp: ls ? ls.length : dur / lb }); t += dur; });
   const vocal = (o) => o.type !== 'intro' && o.type !== 'inst';
+  if (blocks.length < 2) { // one block: use the song's own line plan only if it fits exactly
+    const vs = occ.filter(vocal); if (!vs.some((o) => o.ls) || vs.reduce((a, o) => a + Math.round(o.exp), 0) !== lines.length) return even();
+    const res = []; vs.forEach((o) => { let off = 0; for (let m = 0; m < Math.round(o.exp); m++) { const L = o.ls ? o.ls[m] : o.lb; res.push({ t: lines[res.length], at: o.start + off, len: L, synced: false }); off += L; } }); return res;
+  }
   const headTypes = new Set(blocks.map((b) => b.type).filter(Boolean));
   const out = new Array(lines.length); let cur = 0, prevEnd = intro;
   for (const b of blocks) {
@@ -10230,7 +10234,7 @@ function timeLyrics(song, text) {
     const take = [occ[j]]; let exp = occ[j].exp, k = j + 1;
     while (k < occ.length && vocal(occ[k]) && (occ[k].type === b.type || !b.type || !headTypes.has(occ[k].type)) && Math.abs(b.n - (exp + occ[k].exp)) < Math.abs(b.n - exp)) { exp += occ[k].exp; take.push(occ[k]); k++; }
     const per = take.map((o) => Math.round(o.exp));
-    if (per.reduce((a, c) => a + c, 0) === b.n) { let i = 0; take.forEach((o, q) => { for (let m = 0; m < per[q]; m++, i++) out[b.from + i] = { t: lines[b.from + i], at: o.start + m * o.lb, len: o.lb, synced: false }; }); }
+    if (per.reduce((a, c) => a + c, 0) === b.n) { let i = 0; take.forEach((o, q) => { let off = 0; for (let m = 0; m < per[q]; m++, i++) { const L = o.ls ? o.ls[m] : o.lb; out[b.from + i] = { t: lines[b.from + i], at: o.start + off, len: L, synced: false }; off += L; } }); }
     else { const st = take[0].start, len = take[take.length - 1].start + take[take.length - 1].dur - st, sp = len / b.n; for (let i = 0; i < b.n; i++) out[b.from + i] = { t: lines[b.from + i], at: st + i * sp, len: sp, synced: false }; }
     cur = k; prevEnd = take[take.length - 1].start + take[take.length - 1].dur;
   }
@@ -11002,7 +11006,7 @@ document.addEventListener('click', (e) => {
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
 }
 
-const APP_VERSION = 30;
+const APP_VERSION = 31;
 // ===================== Song sheet: for players who already know their chords =====================
 // What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
 // String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
