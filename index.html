@@ -3317,6 +3317,7 @@ const GTR_PATTERNS = [
   { id: 'folk', name: 'Folk strum', grid: 'D-DU-UDU', level: 3, text: 'The classic “down, down-up, up-down-up”. The arm never stops; it just misses the strings on beat 3.' },
   { id: 'rock', name: 'Driving rock', grid: 'D-D-DUDU', level: 3, text: 'Two downs then four eighths. Accent beats 2 and 4.' },
   { id: 'reggae', name: 'Off-beat', grid: '-U-U-U-U', level: 4, text: 'Only the “ands”. Mute between strums by relaxing the fretting hand.' },
+  { id: 'sixeight', name: '6/8 lilt', grid: 'D--D-U', level: 2, text: 'Count “1-2-3, 4-5-6”: down on 1, down on 4, up on 6. A slow rocking sway.' },
   { id: 'dddu', name: 'Down, down-up', grid: 'D-DUD-DU', level: 2, text: 'Two quick chords per bar: “down, down-up” on each one. Count “1, 2-and, 3, 4-and”.' },
   { id: 'gallop', name: 'Island strum', grid: 'D-DU-UD-', level: 4, text: 'Like the folk strum, ending on beat 4 with a down.' },
 ];
@@ -4672,7 +4673,7 @@ function gChordsSec(box) {
 
 // ---------- Rhythm ----------
 function gridHTML(grid) {
-  return `<div class="sgrid">${grid.split('').map((c, i) => `<span class="${c === '-' ? 'gap' : ''}"><b>${c === 'D' ? '↓' : c === 'U' ? '↑' : '·'}</b><i>${i % 2 ? '&' : i / 2 + 1}</i></span>`).join('')}</div>`;
+  return `<div class="sgrid">${grid.split('').map((c, i) => `<span class="${c === '-' ? 'gap' : ''}"><b>${c === 'D' ? '↓' : c === 'U' ? '↑' : '·'}</b><i>${grid.length === 6 ? i + 1 : i % 2 ? '&' : i / 2 + 1}</i></span>`).join('')}</div>`;
 }
 function gRhythmSec(box) {
   const p = Store.data.profile;
@@ -6015,6 +6016,7 @@ The app can't see the hands and the voice/guitar separation is approximate. Give
   { name: 'F#m', frets: [2, 4, 4, 2, 2, 2], fingers: [1, 3, 4, 1, 1, 1], barre: 2, group: 'Barre chords', tip: 'The Em shape barred at fret 2. Index flat across all six strings, ring and pinky on fret 4.' },
   { name: 'F#m7', frets: [2, -1, 2, 2, 2, 0], fingers: [1, 0, 2, 3, 4, 0], group: 'Colour chords', tip: 'An easier stand-in for F#m: thumb or index on string 1, mute string 2 with the same finger, three fingers on fret 2.', easyFor: 'F#m' },
   { name: 'Bm7', frets: [-1, 2, 0, 2, 0, 2], fingers: [0, 1, 0, 2, 0, 3], group: 'Colour chords', tip: 'An easy stand-in for the Bm barre chord: three fingers on fret 2, two open strings.', easyFor: 'Bm' },
+  { name: 'F7', frets: [-1, -1, 1, 2, 1, 1], fingers: [0, 0, 1, 2, 1, 1], barre: 1, group: 'Sevenths', tip: 'A small F7: index flat across strings 3, 5 and 6 at fret 1, middle on string 4 fret 2. Strum strings 3 to 6 only. No full barre.' },
   { name: 'Fm', frets: [-1, -1, 3, 1, 1, 1], fingers: [0, 0, 3, 1, 1, 1], barre: 1, group: 'Colour chords', tip: 'A small F minor: index flat across strings 4, 5 and 6 at fret 1, ring on string 3 fret 3. Strum strings 3 to 6 only. No full barre.' },
   { name: 'Bsus2', frets: [-1, 2, 4, 4, 2, 2], fingers: [0, 1, 3, 4, 1, 1], barre: 2, group: 'Colour chords', tip: 'Your Bm shape with the middle finger lifted off string 5 (index barre covers it at fret 2). Skip string 1.' },
   { name: 'Bm/A', frets: [-1, 0, 4, 4, 3, 2], fingers: [0, 0, 3, 4, 2, 1], group: 'Colour chords', tip: 'Bm with the bass on the open A string: index on string 6 fret 2, middle string 5 fret 3, ring and pinky on strings 3 and 4 at fret 4. String 2 rings open.' },
@@ -6437,15 +6439,32 @@ const SONGS = [
     guitar: 'Four open chords, slow tempo: an ideal first song. The G-to-D and D-to-Am changes are the ones to drill.',
     voice: 'A simple, singable melody and a sing-along chorus. Good for working on tuning and tone without range worries.',
     tags: { guitar: ['Open chords', 'Slow changes'], voice: ['Tuning', 'Tone'] } },
-  { id: 'hallelujah', vlevel: 'Intermediate', title: 'Hallelujah', artist: 'Leonard Cohen', year: 1984, credit: 'Widely learned from Jeff Buckley’s 1994 recording', capo: 0, bpm: 56, feel: '12/8', pattern: 'q', genre: 'Ballad', colors: ['#0B132B', '#3A506B', '#C9D6DF'],
+  { id: 'hallelujah', vlevel: 'Intermediate', title: 'Hallelujah', artist: 'Leonard Cohen', year: 1984, credit: 'Your chords: C, Am, F7, G, E7. Widely learned from Jeff Buckley’s 1994 recording', key: 'C', capo: 0, bpm: 56, beats: 2, feel: '12/8', pattern: 'sixeight', lineBars: 2, genre: 'Ballad', colors: ['#0B132B', '#3A506B', '#C9D6DF'],
     sections: [
-      { id: 'verse', name: 'Verse', bars: ['C', 'Am', 'C', 'Am', 'F', 'G', 'C', 'G'] },
-      { id: 'lift', name: 'Climb', bars: ['C', 'F', 'G', 'Am', 'F', 'G', 'E', 'Am'] },
-      { id: 'chorus', name: 'Chorus', bars: ['F', 'Am', 'F', 'C', 'G', 'C', 'G', 'C'] }],
-    form: ['verse', 'lift', 'chorus'],
-    guitar: 'The chords literally climb the key (C, F, G, Am) as the song describes it. Usually fingerpicked in a lilting 12/8.',
-    voice: 'Long, flowing lines with a slow build in intensity. Breath management and dynamic control matter more than range.',
-    tags: { guitar: ['12/8 feel', 'F chord', 'Fingerpicking'], voice: ['Long phrases', 'Dynamics'] } },
+      { id: 'intro', name: 'Intro', bars: ['C', 'Am', 'C', 'Am'] },
+      { id: 'verse', name: 'Verse', lines: [2, 2, 4, 3, 2, 3], bars: ['C', 'Am', 'C', 'Am', 'F7', 'G', 'C', 'Am', 'C', 'F7', 'G', 'Am', 'F7', 'G', 'E7', 'Am'] },
+      { id: 'chorus', name: 'Chorus', lines: [2, 4], bars: ['F7', 'Am', 'F7', 'C', 'G', 'C'] },
+      { id: 'outro', name: 'Ending', lines: [2, 4], bars: ['F7', 'Am', 'F7', 'C', 'G', 'C'] }],
+    form: ['intro', 'verse', 'chorus', 'verse', 'chorus', 'verse', 'chorus', 'verse', 'chorus', 'verse', 'chorus', 'outro'],
+    guitar: 'Your chords, no capo: C, Am, F7, G and E7, in C like the original. It’s a slow 6/8 sway: count “1-2-3, 4-5-6” and each chord gets one count of six. The verse is C → Am twice, then F7 → G (one strum) → C → Am. The climb is C → F7 → G (one strum), Am → F7, G → E7 → Am. The chorus is F7 → Am → F7 → C → G → C.',
+    voice: 'Long, flowing lines with a slow build: keep the first verses quiet and let it grow. Breath before each line; the “Hallelujah”s can open up and soar.',
+    tags: { guitar: ['6/8 sway', 'F7', 'One-strum G'], voice: ['Long phrases', 'Slow build'] },
+    sectionNotes: {
+      intro: 'C → Am → C → Am, one count of six each. Gentle.',
+      verse: 'C, Am / C, Am / F7, G (one strum, let it ring), C, Am / C, F7, G (one strum) / Am, F7 / G, E7, Am.',
+      chorus: 'F7, Am / F7, C → G → C on the last long “Hallelujah”.',
+      outro: 'The chorus one last time, slowing down. End on one C and let it ring.' },
+    sectionStrum: {
+      intro: { pattern: 'sixeight', text: 'Down on 1, down on 4, up on 6. Soft.' },
+      verse: { pattern: 'sixeight', text: 'Same sway, quiet. On the G marked “one strum”, hit it once and let it ring for the whole count of six.' },
+      chorus: { pattern: 'sixeight', text: 'Same sway, fuller. Let the last C ring.' },
+      outro: { pattern: 'q', text: 'Slow single strums, getting softer. Last C: one strum.' } },
+    tricks: [
+      { t: 'Your G is one strum', b: 'Twice in each verse (“…do ya” and “…the fifth”) the G is one strum, held. It gives the line space and makes the next chord land.' },
+      { t: 'The song tells you the chords', b: '“The fourth, the fifth”: in C, the fourth chord is F (your F7) and the fifth is G. “The minor fall, the major lift”: Am, then F7. You’re literally playing what he’s singing about.' },
+      { t: 'Small F7, no barre', b: 'F7 here is a small shape: index flat across strings 3, 5 and 6 at fret 1, middle finger on string 4 fret 2. Strum just strings 3 to 6.' },
+      { t: 'E7 → Am: shift over one string', b: 'E7: middle on string 2 fret 2, index on string 4 fret 1. For Am, slide both over one string toward string 6 (middle to string 3, index to string 5) and add your ring finger on string 4 fret 2. Practise G → E7 → Am slowly; it ends every verse.' },
+      { t: 'Count in sixes', b: 'Everything moves in sixes: “1-2-3, 4-5-6”. Tap your foot on 1 and 4. If a chord feels rushed, you’re probably counting in fours.' }] },
   { id: 'perfect', vlevel: 'Intermediate', title: 'Perfect', artist: 'Ed Sheeran', year: 2017, capo: 1, bpm: 63, feel: '12/8', pattern: 'q', genre: 'Pop ballad', colors: ['#5F0F40', '#9A031E', '#FB8B24'],
     sections: [
       { id: 'verse', name: 'Verse', bars: ['G', 'Em', 'C', 'D', 'G', 'Em', 'C', 'D'] },
@@ -10223,7 +10242,7 @@ function timeLyrics(song, text) {
   form.forEach((id) => { const s = song.sections.find((x) => x.id === id); if (!s) return; const dur = s.bars.length * N, lb = (s.lineBars || song.lineBars || 2) * N, ls = s.lines && s.lines.length ? s.lines.map((b) => b * N) : null; occ.push({ type: lyricSecType(s.id + ' ' + s.name), start: t, dur, lb, ls, exp: ls ? ls.length : dur / lb }); t += dur; });
   const vocal = (o) => o.type !== 'intro' && o.type !== 'inst';
   if (blocks.length < 2) { // one block: use the song's own line plan only if it fits exactly
-    const vs = occ.filter(vocal); if (!vs.some((o) => o.ls) || vs.reduce((a, o) => a + Math.round(o.exp), 0) !== lines.length) return even();
+    let vs = occ.filter(vocal); if (!vs.some((o) => o.ls)) return even(); { let c = 0, k = 0; while (k < vs.length && c < lines.length) c += Math.round(vs[k++].exp); if (c !== lines.length) return even(); vs = vs.slice(0, k); } // fits the song's sung lines exactly (fewer verses is fine)
     const res = []; vs.forEach((o) => { let off = 0; for (let m = 0; m < Math.round(o.exp); m++) { const L = o.ls ? o.ls[m] : o.lb; res.push({ t: lines[res.length], at: o.start + off, len: L, synced: false }); off += L; } }); return res;
   }
   const headTypes = new Set(blocks.map((b) => b.type).filter(Boolean));
@@ -11006,7 +11025,7 @@ document.addEventListener('click', (e) => {
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
 }
 
-const APP_VERSION = 31;
+const APP_VERSION = 32;
 // ===================== Song sheet: for players who already know their chords =====================
 // What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
 // String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
@@ -11031,7 +11050,7 @@ function songTricks(song, arr) {
   return out;
 }
 function strumGridHTML(pat) {
-  const counts = ['1', '&', '2', '&', '3', '&', '4', '&'];
+  const counts = pat.grid.length === 6 ? ['1', '2', '3', '4', '5', '6'] : ['1', '&', '2', '&', '3', '&', '4', '&'];
   return `<div class="sgrid" style="grid-template-columns:repeat(${pat.grid.length},1fr)">${[...pat.grid].map((c, i) => `<div class="sg ${c === 'D' ? 'd' : c === 'U' ? 'u' : 'r'}"><b>${c === 'D' ? '↓' : c === 'U' ? '↑' : '·'}</b><small>${counts[i]}</small></div>`).join('')}</div>`;
 }
 
