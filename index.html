@@ -6077,6 +6077,159 @@ const SONGS = [
       { t: 'E → Am is the same shape', b: 'E and Am are the same finger shape. For E it sits one string closer to string 1: index string 4 fret 1, middle string 2 fret 2, ring string 3 fret 2. Slide the whole shape one string toward string 6 for Am.' },
       { t: 'The strum: down, down-up', b: 'Each chord gets “down, down-up”: one down on the beat, then a quick down-up, and you’re on the next chord. Start at half speed with the Beat only backing, then speed up.' },
       { t: 'F too hard? Fmaj7', b: 'Tap Easier chords and F becomes Fmaj7: just leave string 6 open and don’t barre. It fits the soft sound of the song.' }] },
+  { id: 'love-somebody', vlevel: 'Beginner', title: 'Love Somebody', artist: 'Morgan Wallen', year: 2024, key: 'Fm', capo: 1, bpm: 122, feel: '4/4', pattern: 'folk', lineBars: 2, genre: 'Country pop', colors: ['#1C1C1C', '#B5651D', '#F2E3C6'],
+    sections: [
+      { id: 'intro', name: 'Intro', bars: ['Em', 'C', 'D', 'Bm'] },
+      { id: 'verse', name: 'Verse', bars: ['Em', 'C', 'D', 'Bm', 'Em', 'C', 'D', 'Bm', 'Em', 'C', 'D', 'Bm', 'Em', 'C', 'D', 'Bm'] },
+      { id: 'pre', name: 'Pre-chorus', bars: ['C', 'D', 'C', 'D'] },
+      { id: 'chorus', name: 'Chorus', lines: [2, 2, 2, 2, 2, 2, 4], bars: ['Em', 'C', 'D', 'Bm', 'Em', 'C', 'D', 'Bm', 'Em', 'C', 'D', 'Bm', 'Em', 'C', 'D', 'Bm'] },
+      { id: 'bridge', name: 'Bridge', bars: ['Em', 'C', 'D', 'Bm', 'Em', 'C', 'D', 'Bm'] },
+      { id: 'outro', name: 'Outro', lines: [4], bars: ['C', 'C', 'C', 'C'] }],
+    form: ['intro', 'verse', 'pre', 'chorus', 'verse', 'pre', 'chorus', 'bridge', 'chorus', 'outro'],
+    guitar: 'Capo 1, four chords for almost the whole song: Em → C → D → Bm, one bar each (they sound as Fm, D♭, E♭ and Cm, the record’s key of F minor). The pre-chorus just rocks C ↔ D. The song ends on C.',
+    voice: 'Easy, conversational verses, then the chorus lifts on “I just wanna love somebody”. Keep it relaxed and rhythmic: the song has a light Latin bounce.',
+    tags: { guitar: ['Capo 1', 'Four-chord loop', 'Bm (or Bm7)'], voice: ['Rhythmic verses', 'Catchy chorus'] },
+    sectionNotes: { intro: 'Em → C → D → Bm, one bar each.', verse: 'The same loop four times: Em, C, D, Bm.', pre: 'C ↔ D, building toward the chorus.', chorus: 'The loop again: two chords per sung line. “I just wanna love somebody” (Em → C), “who won’t leave a hole in my heart” (D → Bm).', bridge: 'The loop, lighter: let the “I just wanna love somebody” lines float.', outro: 'One last “I just wanna love somebody” on C, and let it ring.' },
+    sectionStrum: {
+      intro: { pattern: 'folk', text: 'Down, down-up, up-down-up, one pattern per chord. Light.' },
+      verse: { pattern: 'folk', text: 'Same strum, a bit softer. Keep the bounce.' },
+      pre: { pattern: 'folk', text: 'Same strum, building.' },
+      chorus: { pattern: 'folk', text: 'Full and open, same strum.' },
+      bridge: { pattern: 'q', text: 'Pull back: one down per beat, then build again into the last chorus.' },
+      outro: { pattern: 'q', text: 'A few slow down-strums on C, then let it ring.' } },
+    tricks: [
+      { t: 'One loop, the whole song', b: 'Em → C → D → Bm is nearly every bar of the song. Get that loop smooth and you can play all of it.' },
+      { t: 'Bm too hard? Bm7', b: 'Tap Easier chords and Bm becomes Bm7: no full barre, just two fingers. It fits the song’s relaxed sound.' },
+      { t: 'Em → C: two fingers move together', b: 'Em has your middle and ring on strings 2 and 3 at fret 2. For C, move them to string 2 fret 3 (ring) and string 3 fret 2 (middle), and add your index on string 5 fret 1.' },
+      { t: 'Capo 1 is the record’s key', b: 'The record is in F minor. Capo on fret 1 makes Em, C, D and Bm sound as Fm, D♭, E♭ and Cm. Move the capo if it sits too high or low for your voice.' }] },
+  { id: 'mistletoe', vlevel: 'Beginner', title: 'Mistletoe', artist: 'Justin Bieber', year: 2011, key: 'A', capo: 2, bpm: 81, feel: '4/4', pattern: 'gallop', lineBars: 1, genre: 'Christmas', colors: ['#7A0E1A', '#1F6E43', '#F5E6C8'],
+    sections: [
+      { id: 'intro', name: 'Intro', bars: ['G', 'D', 'Em', 'C'] },
+      { id: 'verse', name: 'Verse', lines: [1, 1, 1, 1, 1, 1, 1, 1], bars: ['G', 'D', 'Em', 'C', 'G', 'D', 'Em', 'C'] },
+      { id: 'chorus', name: 'Chorus', lines: [1, 1, 2], bars: ['G', 'D', 'Em', 'C'] },
+      { id: 'bridge', name: 'Bridge', lines: [1, 1, 2, 1, 1, 2], bars: ['G', 'D', 'Em', 'C', 'G', 'D', 'Em', 'C'] },
+      { id: 'outro', name: 'Outro', bars: ['G', 'D', 'Em', 'C', 'G'] }],
+    form: ['intro', 'verse', 'chorus', 'verse', 'chorus', 'bridge', 'verse', 'chorus', 'bridge', 'outro'],
+    guitar: 'Capo 2, four chords the whole way through: G → D → Em → C, one bar each (they sound as A, E, F#m and D, the record’s key of A). In the verse each sung line gets one chord; in “With you, shawty with you” and “Kiss me underneath the mistletoe” the Em and C share the last line.',
+    voice: 'Light, smooth and relaxed, with a little R&B lilt. Don’t push: it’s a laid-back song.',
+    tags: { guitar: ['Capo 2', 'Four chords', 'Island strum'], voice: ['Smooth', 'Laid-back'] },
+    sectionNotes: { intro: 'G → D → Em → C.', verse: 'One chord per line: G, D, Em, C, twice.', chorus: '“With you, shawty with you”: G, then D, then Em → C.', bridge: '“Kiss me underneath the mistletoe” (G), “show me baby…” (D), “oh, oh” (Em → C). Twice.', outro: 'The loop once more, ending on G.' },
+    sectionStrum: {
+      intro: { pattern: 'gallop', text: 'Island strum: down, down-up, up-down. Relaxed and bouncy.' },
+      verse: { pattern: 'gallop', text: 'Same strum, soft. Rest the side of your palm on the strings near the bridge for a muted, reggae-ish feel (optional).' },
+      chorus: { pattern: 'gallop', text: 'Same strum, open it up.' },
+      bridge: { pattern: 'gallop', text: 'Full and happy.' },
+      outro: { pattern: 'q', text: 'Slow downs, end on one G.' } },
+    tricks: [
+      { t: 'The four magic chords', b: 'G, D, Em and C are the most useful four chords on guitar, and this whole song is just those, in that order. Learn the loop and you’ve learned the song.' },
+      { t: 'G → D → Em: keep your ring finger', b: 'Play G with your ring finger on string 5 fret 3 (the thin-string side) and it can stay there for D. For Em, everything lifts except two fingers at fret 2 on strings 2 and 3.' },
+      { t: 'Capo 2 = the record’s key', b: 'The record is in A. With the capo on fret 2, G D Em C sound as A E F#m D.' }] },
+  { id: 'all-i-want-for-christmas', vlevel: 'Intermediate', title: 'All I Want for Christmas Is You', artist: 'Mariah Carey', year: 1994, key: 'G', capo: 0, bpm: 150, feel: '4/4', pattern: 'folk', lineBars: 2, genre: 'Christmas', colors: ['#B3001B', '#FFFFFF', '#1E5631'],
+    sections: [
+      { id: 'intro', name: 'Slow intro (no beat)', lines: [2, 2, 2, 2, 2, 2, 2, 2, 4], bars: ['G', 'G', 'G', 'G', 'C', 'C', 'Cm', 'Cm', 'G', 'B7', 'Em', 'Cm', 'G', 'E7', 'Am7', 'D', 'G', 'Em', 'C', 'D'] },
+      { id: 'verse', name: 'Verse', lines: [2, 2, 2, 2], bars: ['G', 'G', 'G', 'G', 'C', 'C', 'Cm', 'Cm'] },
+      { id: 'verse2', name: 'Verse (long)', lines: [2, 2, 2, 2, 2, 2, 2, 2], bars: ['G', 'G', 'G', 'G', 'C', 'C', 'Cm', 'Cm', 'G', 'G', 'G', 'G', 'C', 'C', 'Cm', 'Cm'] },
+      { id: 'chorus', name: 'Chorus', lines: [2, 2, 2, 2, 4], bars: ['G', 'B7', 'Em', 'Cm', 'G', 'E7', 'Am7', 'D', 'G', 'Em', 'C', 'D'] },
+      { id: 'bridge', name: 'Bridge', lines: [4, 4, 2, 2, 4, 4], bars: ['B7', 'B7', 'Em', 'Em', 'B7', 'B7', 'Em', 'Em', 'C', 'C', 'Cm', 'Cm', 'G', 'G', 'E7', 'E7', 'Am7', 'Am7', 'D', 'D'] },
+      { id: 'outro', name: 'Outro', lines: [4, 4, 4, 4], bars: ['G', 'Em', 'Am7', 'D', 'G', 'Em', 'Am7', 'D', 'G', 'Em', 'Am7', 'D', 'G', 'Em', 'Am7', 'D'] }],
+    form: ['intro', 'verse', 'chorus', 'verse2', 'chorus', 'bridge', 'verse', 'chorus', 'outro'],
+    guitar: 'No capo, key of G like the record. The verse is G → C → Cm (the Cm is the magic moment). The chorus: G → B7, Em → Cm, G → E7, Am7 → D, then the “you” tag G → Em → C → D. The bridge rocks B7 ↔ Em. The outro loops G → Em → Am7 → D.',
+    voice: 'Starts slow and free, then bursts into a happy, bouncy groove. Big range and runs on the record: sing it your way, and move to capo 2 or 3 if the chorus sits low.',
+    tags: { guitar: ['Cm surprise', 'B7', 'Slow intro'], voice: ['Big chorus', 'Have fun'] },
+    sectionNotes: {
+      intro: 'No steady beat here: strum once per chord and follow her voice. The chords: G, C, Cm, then G → B7 → Em → Cm, G → E7 → Am7 → D, G → Em → C → D.',
+      verse: 'G (two lines), C, then Cm.', verse2: 'The verse chords twice: G, G, C, Cm, G, G, C, Cm.',
+      chorus: 'G → B7, Em → Cm, G → E7, Am7 → D, then “you”: G → Em → C → D.',
+      bridge: 'B7 ↔ Em twice, then C, Cm, G → E7, Am7 → D.', outro: 'G → Em → Am7 → D, round and round.' },
+    sectionStrum: {
+      intro: { pattern: 'q', text: 'One strum per chord, let it ring, follow the singing.' },
+      verse: { pattern: 'folk', text: 'Bouncy folk strum once the drums come in.' },
+      verse2: { pattern: 'folk', text: 'Same bouncy strum.' },
+      chorus: { pattern: 'folk', text: 'Bigger and brighter.' },
+      bridge: { pattern: 'folk', text: 'Keep it driving.' },
+      outro: { pattern: 'folk', text: 'Full and happy until the end.' } },
+    tricks: [
+      { t: 'Play along: start when the drums start', b: 'The record opens slow with no beat. The app’s timing is only right once the band kicks in, so in Play along, wait for the drums (the second “I don’t want a lot for Christmas”) and use the ±1 beat nudge if needed.' },
+      { t: 'C → Cm is the whole sound', b: 'The jump from C to Cm is what makes it sound like the record. Cm here is a small shape with no full barre: tap it to see.' },
+      { t: 'B7 is easier than it looks', b: 'B7 is an open chord: four fingers, no barre. Tap it to see the shape, and practise G → B7 → Em slowly.' }] },
+  { id: 'feliz-navidad', vlevel: 'Beginner', title: 'Feliz Navidad', artist: 'José Feliciano', year: 1970, key: 'D', capo: 0, bpm: 148, feel: '4/4', pattern: 'gallop', lineBars: 2, genre: 'Christmas', colors: ['#C1121F', '#2D6A4F', '#FDF0D5'],
+    sections: [
+      { id: 'intro', name: 'Intro', bars: ['G', 'A', 'D', 'Bm', 'G', 'A', 'D', 'D'] },
+      { id: 'chorus', name: 'Chorus (Feliz Navidad)', lines: [2, 2, 4, 2, 2, 4], bars: ['G', 'A', 'D', 'Bm', 'G', 'A', 'D', 'D', 'G', 'A', 'D', 'Bm', 'G', 'A', 'D', 'D'] },
+      { id: 'verse', name: 'Verse (I wanna wish you…)', lines: [2, 2, 2, 2, 2, 2, 2, 2], bars: ['G', 'A', 'D', 'Bm', 'G', 'A', 'D', 'D', 'G', 'A', 'D', 'Bm', 'G', 'A', 'D', 'D'] },
+      { id: 'outro', name: 'Outro', bars: ['G', 'A', 'D', 'Bm', 'G', 'A', 'D', 'D'] }],
+    form: ['intro', 'chorus', 'verse', 'chorus', 'verse', 'chorus', 'verse', 'outro'],
+    guitar: 'No capo, key of D. The whole song is one loop: G → A → D → Bm, G → A → D, one bar each. Spanish part and English part use the same chords.',
+    voice: 'Joyful and bright. The Spanish lines are short and punchy; the English lines flow.',
+    tags: { guitar: ['One loop', 'Island strum', 'Bm (or Bm7)'], voice: ['Joyful', 'Two languages'] },
+    sectionNotes: { intro: 'The loop once.', chorus: '“Feliz Navidad” (G → A), “Feliz Navidad” (D → Bm), “Feliz Navidad, próspero año y felicidad” (G → A → D). Twice.', verse: 'The same loop: G → A, D → Bm, G → A, D.', outro: 'The loop, ending on D.' },
+    sectionStrum: {
+      intro: { pattern: 'gallop', text: 'Island strum: down, down-up, up-down. Bright and bouncy.' },
+      chorus: { pattern: 'gallop', text: 'Same strum, full.' },
+      verse: { pattern: 'gallop', text: 'Same strum.' },
+      outro: { pattern: 'q', text: 'End on one big D.' } },
+    tricks: [
+      { t: 'One loop, the whole song', b: 'G → A → D → Bm, then G → A → D. That’s it, for every line, Spanish and English.' },
+      { t: 'Bm too hard? Bm7', b: 'Tap Easier chords and Bm becomes Bm7, no barre.' },
+      { t: 'A → D: slide the shape', b: 'A has three fingers in a row at fret 2. For D, move your index to string 4 fret 2, ring to string 5 fret 3, and middle to string 6 fret 2.' }] },
+  { id: 'rockin-around', vlevel: 'Intermediate', title: 'Rockin’ Around the Christmas Tree', artist: 'Brenda Lee', year: 1958, key: 'Ab', capo: 1, bpm: 142, beats: 2, feel: '4/4', pattern: 'q', lineBars: 4, genre: 'Christmas', colors: ['#9B111E', '#0B6E4F', '#F4D35E'],
+    sections: [
+      { id: 'intro', name: 'Intro', bars: ['G', 'G', 'Em', 'Em', 'C', 'C', 'D', 'D'] },
+      { id: 'verse', name: 'Verse', lines: [4, 4, 4, 4], bars: ['G', 'G', 'G', 'G', 'D7', 'D7', 'D7', 'D7', 'Am7', 'D7', 'Am7', 'D7', 'Am7', 'D7', 'G', 'G'] },
+      { id: 'bridge', name: 'Bridge', lines: [8, 4, 4], bars: ['C', 'C', 'C', 'C', 'Bm', 'Bm', 'Bm', 'Bm', 'Em', 'Em', 'Em', 'Em', 'A7', 'A7', 'D7', 'D7'] },
+      { id: 'solo', name: 'Sax solo', bars: ['G', 'G', 'G', 'G', 'D7', 'D7', 'D7', 'D7', 'Am7', 'D7', 'Am7', 'D7', 'Am7', 'D7', 'G', 'G', 'G', 'G', 'G', 'G', 'D7', 'D7', 'D7', 'D7', 'Am7', 'D7', 'Am7', 'D7', 'Am7', 'D7', 'G', 'G'] },
+      { id: 'outro', name: 'Ending', lines: [8], bars: ['Em', 'Em', 'C', 'C', 'D7', 'D7', 'G', 'G'] }],
+    form: ['intro', 'verse', 'verse', 'bridge', 'verse', 'solo', 'bridge', 'verse', 'outro'],
+    guitar: 'Capo 1, G-family shapes (the record is in A♭). Verse: G (a whole line), D7 (a whole line), then Am7 ↔ D7 every two beats, landing on G. Bridge: C, Bm, Em, then A7 → D7.',
+    voice: 'Bright, bouncy, with a little rock-and-roll swing. Smile while you sing it.',
+    tags: { guitar: ['Capo 1', 'Swing', 'Am7 ↔ D7'], voice: ['Bouncy', 'Swing'] },
+    sectionNotes: { intro: 'G → Em → C → D, one bar each.', verse: '“Rockin’ around the Christmas tree” on G, “at the Christmas party hop” on D7, then Am7 ↔ D7 (two beats each) and land on G.', bridge: 'C (long), Bm (long), Em, then A7 → D7 to lead back in.', solo: 'The verse chords twice under the sax.', outro: 'The last line repeats: Em → C → D7 → G.' },
+    sectionStrum: {
+      intro: { pattern: 'q', text: 'Down on every beat with a little swing; mute lightly between strums for the 50s sound.' },
+      verse: { pattern: 'q', text: 'Steady downs, swung. On the Am7 ↔ D7 part, two strums each.' },
+      bridge: { pattern: 'q', text: 'Let the C and Bm ring a bit more.' },
+      solo: { pattern: 'q', text: 'Keep the groove going under the solo.' },
+      outro: { pattern: 'q', text: 'Finish on one G.' } },
+    tricks: [
+      { t: 'Am7 ↔ D7: one finger stays', b: 'Am7 and D7 both have your index on string 5, fret 1. Keep that finger down and move the others: this back-and-forth is the heart of the song.' },
+      { t: 'Capo 1 = the record’s key', b: 'G-shape chords with capo 1 sound in A♭, like Brenda Lee’s record.' },
+      { t: 'Bm in the bridge', b: 'Tap Easier chords for Bm7 if the barre is hard; it fits fine.' }] },
+  { id: 'jingle-bells', vlevel: 'Beginner', title: 'Jingle Bells', artist: 'Traditional (James Lord Pierpont, 1857)', year: 1857, key: 'G', capo: 0, bpm: 120, feel: '4/4', pattern: 'folk', lineBars: 2, genre: 'Christmas', colors: ['#B22222', '#228B22', '#FFD700'],
+    sections: [
+      { id: 'intro', name: 'Intro', bars: ['G', 'D7'] },
+      { id: 'verse', name: 'Verse', lines: [2, 2, 2, 2, 2, 2, 2, 2], bars: ['G', 'G', 'G', 'C', 'C', 'D7', 'D7', 'G', 'G', 'G', 'G', 'C', 'C', 'D7', 'D7', 'G'] },
+      { id: 'chorus', name: 'Chorus', lines: [2, 2, 2, 2, 2, 2, 2, 2], bars: ['G', 'G', 'G', 'G', 'C', 'G', 'A7', 'D7', 'G', 'G', 'G', 'G', 'C', 'G', 'D7', 'G'] }],
+    form: ['intro', 'verse', 'chorus', 'verse', 'chorus'],
+    lyrics: '[Verse 1]\nDashing through the snow\nIn a one-horse open sleigh\nO\u2019er the fields we go\nLaughing all the way\nBells on bobtail ring\nMaking spirits bright\nWhat fun it is to ride and sing\nA sleighing song tonight!\n\n[Chorus]\nJingle bells, jingle bells\nJingle all the way\nOh, what fun it is to ride\nIn a one-horse open sleigh, hey!\nJingle bells, jingle bells\nJingle all the way\nOh, what fun it is to ride\nIn a one-horse open sleigh\n\n[Verse 2]\nA day or two ago\nI thought I\u2019d take a ride\nAnd soon Miss Fanny Bright\nWas seated by my side\nThe horse was lean and lank\nMisfortune seemed his lot\nHe got into a drifted bank\nAnd we, we got upsot\n\n[Chorus]\nJingle bells, jingle bells\nJingle all the way\nOh, what fun it is to ride\nIn a one-horse open sleigh, hey!\nJingle bells, jingle bells\nJingle all the way\nOh, what fun it is to ride\nIn a one-horse open sleigh',
+    guitar: 'No capo, key of G: G, C, D7, plus one A7 in the chorus. The words are already in the app (the song is public domain).',
+    voice: 'Bright and bouncy. Great for practising clear, rhythmic singing.',
+    tags: { guitar: ['Three chords', 'Words included'], voice: ['Bouncy', 'Easy range'] },
+    sectionNotes: { intro: 'G, then D7 to count in.', verse: 'G for “Dashing through the snow”, C on “sleigh”, D7 on “go”, G on “way”. Then again, the same.', chorus: 'G for “Jingle bells, jingle bells, jingle all the way”, C → G for “Oh what fun it is to ride”, A7 → D7 for “one-horse open sleigh, hey!”. Second time ends D7 → G.' },
+    sectionStrum: {
+      intro: { pattern: 'q', text: 'Four downs per chord to count in.' },
+      verse: { pattern: 'folk', text: 'Folk strum: down, down-up, up-down-up.' },
+      chorus: { pattern: 'folk', text: 'Same strum, louder and happier.' } },
+    tricks: [
+      { t: 'G → C → D7: the classic three', b: 'Thousands of songs use just G, C and D7. This is the perfect one to lock them in.' },
+      { t: 'D7 is easier than D', b: 'D7 uses three fingers in a little triangle near the nut. Tap it to see.' },
+      { t: 'The words are already here', b: 'Jingle Bells is public domain (1857), so the lyrics are built in. Just press Play along and sing.' }] },
+  { id: 'silent-night', vlevel: 'Beginner', title: 'Silent Night', artist: 'Traditional (Franz Gruber, 1818)', year: 1818, key: 'C', capo: 0, bpm: 84, feel: '3/4', pattern: 'waltz', lineBars: 4, genre: 'Christmas', colors: ['#0B1D3A', '#3E5C8A', '#F0E6C8'],
+    sections: [
+      { id: 'intro', name: 'Intro', bars: ['C', 'G7', 'C', 'C'] },
+      { id: 'verse', name: 'Verse', lines: [4, 4, 4, 4, 4, 4], bars: ['C', 'C', 'C', 'C', 'G7', 'G7', 'C', 'C', 'F', 'F', 'C', 'C', 'F', 'F', 'C', 'C', 'G7', 'G7', 'C', 'C', 'C', 'G7', 'C', 'C'] }],
+    form: ['intro', 'verse', 'verse', 'verse'],
+    lyrics: '[Verse 1]\nSilent night, holy night\nAll is calm, all is bright\nRound yon virgin mother and child\nHoly infant so tender and mild\nSleep in heavenly peace\nSleep in heavenly peace\n\n[Verse 2]\nSilent night, holy night\nShepherds quake at the sight\nGlories stream from heaven afar\nHeavenly hosts sing Alleluia\nChrist the Savior is born\nChrist the Savior is born\n\n[Verse 3]\nSilent night, holy night\nSon of God, love\u2019s pure light\nRadiant beams from Thy holy face\nWith the dawn of redeeming grace\nJesus, Lord, at Thy birth\nJesus, Lord, at Thy birth',
+    guitar: 'No capo, key of C, three chords: C, G7 and F. A gentle waltz: count “1 2 3”. The words are already in the app (public domain).',
+    voice: 'Soft and smooth, long breaths. Great for practising gentle, steady tone.',
+    tags: { guitar: ['Three chords', '3/4 waltz', 'Words included'], voice: ['Soft', 'Long phrases'] },
+    sectionNotes: { intro: 'C → G7 → C.', verse: '“Silent night, holy night” (C), “All is calm, all is bright” (G7 → C), “Round yon virgin…” (F → C), “Holy infant…” (F → C), “Sleep in heavenly peace” (G7 → C), and again (C → G7 → C).' },
+    sectionStrum: {
+      intro: { pattern: 'waltz', text: 'Waltz: a strong down on 1, then lighter strums on 2 and 3.' },
+      verse: { pattern: 'waltz', text: 'Soft waltz strum, or pick the bass note on 1 and brush on 2 and 3.' } },
+    tricks: [
+      { t: 'Count in threes', b: '“1 2 3, 1 2 3”. Strong on 1. If it feels rushed you’re counting in fours.' },
+      { t: 'F too hard? Fmaj7', b: 'Tap Easier chords for Fmaj7, no barre. It sounds lovely here.' },
+      { t: 'The words are already here', b: 'Silent Night is public domain (1818), so the lyrics are built in.' }] },
   { id: 'nothing-left-to-lose', vlevel: 'Intermediate', title: 'Nothing Left to Lose', artist: 'Mat Kearney', year: 2006, key: 'E', capo: 2, bpm: 148, feel: '4/4', pattern: 'e', lineBars: 2, genre: 'Pop rock', colors: ['#1B263B', '#E76F51', '#F4A261'],
     sections: [
       { id: 'intro', name: 'Intro', bars: ['Bm7', 'Bm7', 'D', 'D', 'Bm7', 'Bm7', 'D', 'D'] },
@@ -11025,7 +11178,7 @@ document.addEventListener('click', (e) => {
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
 }
 
-const APP_VERSION = 32;
+const APP_VERSION = 33;
 // ===================== Song sheet: for players who already know their chords =====================
 // What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
 // String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
@@ -11184,6 +11337,7 @@ function lyricSheetHTML(song) {
   VIEWS.chart = (el, params) => {
     prev(el, params);
     const song = findSong(params.id); if (!song) return;
+    if (song.lyrics && !lyricsOf(song.id)) saveLyrics(song.id, song.lyrics, timeLyrics(song, song.lyrics)); // public-domain words come built in
     if (song.altId && !lyricsOf(song.id)) { const A = lyricsOf(song.altId); if (A && A.text) saveLyrics(song.id, A.text, timeLyrics(song, A.text)); } // the other version's words come along
     { // lyrics spaced by an older rule get re-spaced (unless you timed them yourself); hand-placed chords are kept
       const L = lyricsOf(song.id);
