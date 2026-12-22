@@ -1458,6 +1458,10 @@ class VCProcessor extends AudioWorkletProcessor {
 registerProcessor('vc-processor', VCProcessor);
 `;
 
+// iPhone sound mode. 'ambient' mixes with Apple Music/Spotify instead of stopping them (but follows the silent switch);
+// 'playback' takes over the phone's sound. Recording always needs 'play-and-record'.
+function mixMusic() { try { return !(typeof Store !== 'undefined' && Store.data && Store.data.profile && Store.data.profile.mixAudio === false); } catch (e) { return true; } }
+function setAudioSession(rec) { try { if (navigator.audioSession) navigator.audioSession.type = rec ? 'play-and-record' : (mixMusic() ? 'ambient' : 'playback'); } catch (e) {} }
 const Engine = {
   ctx: null, master: null, stream: null, src: null, node: null, sink: null,
   listeners: new Set(), micOn: false, mode: '', recording: false, recChunks: [],
@@ -1465,7 +1469,7 @@ const Engine = {
 
   async ensure() {
     if (!this.ctx) {
-      try { if (navigator.audioSession) navigator.audioSession.type = this.micOn ? 'play-and-record' : 'playback'; } catch (e) {}
+      setAudioSession(this.micOn);
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) throw new Error('This browser has no Web Audio support.');
       this.ctx = new AC({ latencyHint: 'interactive' });
@@ -1483,7 +1487,7 @@ const Engine = {
     if (this.micOn) return;
     if (!window.isSecureContext) throw Object.assign(new Error('insecure'), { name: 'InsecureContext' });
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw Object.assign(new Error('nomedia'), { name: 'NoMediaDevices' });
-    try { if (navigator.audioSession) navigator.audioSession.type = 'play-and-record'; } catch (e) {}
+    setAudioSession(true);
     this.stream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 },
     });
@@ -1531,7 +1535,7 @@ const Engine = {
     this._an = null;
     if (this.stream) this.stream.getTracks().forEach((t) => t.stop());
     this.stream = null; this.node = null; this.micOn = false; this.recording = false;
-    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    setAudioSession(false);
     this.releaseWake();
   },
 
@@ -9774,13 +9778,14 @@ const AudioUnlock = {
   done: false, el: null, spoke: false,
   run() {
     try { Engine.ensure().catch(() => {}); } catch (e) {}
-    if (!navigator.audioSession) { // older iPhones: a playing media element moves web audio off the ringer channel
+    if (!navigator.audioSession && !mixMusic()) { // older iPhones: a playing media element moves web audio off the ringer channel
       try { if (!this.el) { this.el = new Audio(silentWav()); this.el.setAttribute('playsinline', ''); this.el.loop = true; this.el.volume = 0.01; } this.el.play().catch(() => {}); } catch (e) {}
     }
-    if (!this.spoke && 'speechSynthesis' in window) { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); this.spoke = true; } catch (e) {} }
+    if (!this.spoke && !mixMusic() && 'speechSynthesis' in window) { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); this.spoke = true; } catch (e) {} }
     this.done = true;
   },
 };
+setAudioSession(false); // from the start: mix with the person's music instead of stopping it
 ['pointerdown', 'touchend', 'keydown'].forEach((ev) => document.addEventListener(ev, () => { if (!AudioUnlock.done || (Engine.ctx && Engine.ctx.state !== 'running')) AudioUnlock.run(); }, { capture: true, passive: true }));
 
 async function soundCheck(out) {
@@ -9920,6 +9925,13 @@ function tour(startAt) {
     });
   });
 }
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-mix]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const p = Store.data.profile; p.mixAudio = !mixMusic(); Store.save(); setAudioSession(Engine.micOn);
+  $$('[data-mix]').forEach((x) => { x.setAttribute('aria-pressed', mixMusic()); $('span', x).textContent = mixMusic() ? 'Keep my music playing: On' : 'Keep my music playing: Off'; });
+  if (typeof toast === 'function') toast(mixMusic() ? 'Your music keeps playing. App sounds follow the silent switch.' : 'The app takes over the sound (louder, ignores the silent switch).');
+}, true);
 const helpBtn = () => `<button class="helpbtn" data-help aria-label="How to use the app">?</button>`;
 document.addEventListener('click', (e) => { if (e.target.closest('[data-help]')) { e.preventDefault(); tour(); } });
 
@@ -11178,7 +11190,7 @@ document.addEventListener('click', (e) => {
   if (prevSP) VIEWS.spsong = (el, params) => { prevSP(el, params); const h = $('header', el) || el.firstElementChild; if (h && MyVoice.has()) h.insertAdjacentHTML('afterend', `<div class="gv-row">Guide melody: ${guideSwitch()}</div>`); };
 }
 
-const APP_VERSION = 33;
+const APP_VERSION = 34;
 // ===================== Song sheet: for players who already know their chords =====================
 // What to play, when, and how: every section bar by bar, the strum, the roadmap, and the tricks for this song.
 // String numbers follow the app's convention: string 1 is the thickest (low E), string 6 the thinnest.
@@ -11454,6 +11466,7 @@ function chordHowSheet(name, capo) {
       <div class="pa-bar" id="pabar">
         <div class="pa-src">${[song.audio ? ['mine', 'My recording'] : ['record', 'With the song'], ['guitar', 'Guitar backing'], ['click', 'Beat only']].map(([k, l]) => `<button data-src="${k}" aria-pressed="${src === k}">${l}</button>`).join('')}</div>
         <p class="pa-hint" id="pah"></p>
+        <button class="pill sm pa-mix" data-mix aria-pressed="${mixMusic()}">🎵 <span>${mixMusic() ? 'Keep my music playing: On' : 'Keep my music playing: Off'}</span></button>
         <div class="pa-ctl"><button class="pa-nudge" data-nudge="-1" hidden>−1 beat</button><button class="pa-go" id="pago">${icon('play')}<span>Play along</span></button><button class="pa-nudge" data-nudge="1" hidden>+1 beat</button></div>
       </div>`);
     const hint = () => {
